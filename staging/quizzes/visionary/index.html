@@ -20,7 +20,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Насколько вы Визионер?</title>
-<meta name="description" content="Квиз АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе.">
+<meta name="description" content="Тест АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -218,7 +218,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <h1>Насколько вы <span class="underline">Визионер?</span></h1>
   <p class="hook">Вы огонь без очага, очаг без огня или Визионер-архитектор?</p>
   <div class="row cta">
-    <button class="btn big-btn" id="go">Пройти квиз</button>
+    <button class="btn big-btn" id="go">Пройти тест</button>
     <span class="meta"><span>17 вопросов</span><span>5–7 минут</span></span>
   </div>
 
@@ -230,7 +230,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
       <span class="tag mean" style="left:1.5%;top:26%">Заботник</span>
     </div>
   </figure>
-  <p class="lead center">В команде нужны три роли лидера. Визионер видит, куда плыть, и зажигает людей. Этот квиз — про него</p>
+  <p class="lead center">В команде нужны три роли лидера. Визионер видит, куда плыть, и зажигает людей. Этот тест — про него</p>
 
   <h2 class="learn-h">Что вы узнаете</h2>
   <div class="learn">
@@ -239,7 +239,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     <div class="lc"><img src="../../assets/img/see.webp" alt="Пингвин на скале смотрит на рассвет"><div><h3><span class="hl mean">Вашу природу</span></h3><p>Наполняет ли вас эта роль или выжигает</p></div></div>
   </div>
   <div class="row" style="justify-content:center;margin-top:30px">
-    <button class="btn big-btn" id="go2">Пройти квиз</button>
+    <button class="btn big-btn" id="go2">Пройти тест</button>
   </div>
 </div>
 
@@ -286,7 +286,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     <div class="kicker" style="color:inherit;opacity:.75">Приглашение</div>
     <h3>У вас сильный уровень Визионера</h3>
     <p>Возможно, вам будет интересно почитать подробнее про лидера-Визионера, Руководителя и Заботника и другие материалы автора атма-центричного менеджмента Винай-Чайтаньи даса</p>
-    <p class="small" style="opacity:.8">Это закрытый канал для лидеров. Ссылку получают только те, кто прошёл квиз с уровнем выше базового</p>
+    <p class="small" style="opacity:.8">Это закрытый канал для лидеров. Ссылку получают только те, кто прошёл тест с уровнем выше базового</p>
     <a class="btn" id="tg" target="_blank" rel="noopener" style="margin-top:8px">Перейти в канал АЦМ</a>
   </section>
 
@@ -312,8 +312,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </section>
 
   <section class="card share">
-    <h3>Поделитесь квизом</h3>
-    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Скоро появятся квизы про Руководителя и Заботника</p>
+    <h3>Поделитесь тестом</h3>
+    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Скоро появятся тесты про Руководителя и Заботника</p>
     <div class="row" style="margin-top:16px">
       <a class="btn" id="shareTg" target="_blank" rel="noopener">Поделиться в Telegram</a>
       <button class="btn ghost" id="copy">Скопировать мой результат</button>
@@ -327,7 +327,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </div>
 </div>
 
-<footer>Квиз основан на карте навыков «Визионер» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас</footer>
+<footer>Тест основан на карте навыков «Визионер» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас</footer>
 </main>
 
 <script>
@@ -486,7 +486,7 @@ function pick(v){
 
 function makePrompt(k,ctx){const S=SK[k];
  return 'Ты — мой наставник по лидерству в подходе «Атма-центричный менеджмент» (АЦМ) для вайшнавских команд. '+
- 'Я прошёл квиз «Насколько вы Визионер?». '+ctx+' Хочу подтянуть навык «'+S.n+'»: '+S.d.charAt(0).toLowerCase()+S.d.slice(1)+'.\n\n'+
+ 'Я прошёл тест «Насколько вы Визионер?». '+ctx+' Хочу подтянуть навык «'+S.n+'»: '+S.d.charAt(0).toLowerCase()+S.d.slice(1)+'.\n\n'+
  'Создай для меня небольшую программу обучения на 4–6 недель и веди меня по ней:\n'+
  '1. Сначала задай 3–5 уточняющих вопросов по одному: о моём служении и команде, что я уже пробовал, сколько времени в неделю готов уделять.\n'+
  '2. Затем предложи план: модули по неделям, в каждом — короткая суть, практика в моём реальном проекте и вопрос для размышления. Опирайся на книги: '+S.b.map(b=>b[1]+' ('+b[0]+')').join(', ')+'. Покажи план и дождись моего согласия.\n'+
@@ -517,7 +517,7 @@ function finish(){
   let x=m==='start'&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с двух навыков ниже.':M.x;
   if(a1.some(a=>a&&a.v==='solo'))x+=' Часть вопросов про команду к вам пока не относится, поэтому оценка инструментов может быть занижена. Это нормально для начала пути.';
   if(Math.abs(S.fire-1.5)<.3||Math.abs(S.hearth-1.5)<.3)x+=' Вы близко к границе с соседней клеткой: пара ответов могла бы сдвинуть результат.';
-  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите квиз заново.';
+  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите тест заново.';
   $('lvlText').textContent=x;
   $('scaleCard').hidden=false;
   $('scales').innerHTML=['fire','hearth'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt=""><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div></div></div>'}).join('');
@@ -532,7 +532,7 @@ function finish(){
   $('lvl').textContent=natHead;$('lvlImg').src=img[0];$('lvlImg').alt=img[1];
   $('lvlText').textContent={high:'Признаки говорят, что роль ваша. Когда появится возможность задать направление команде, служению или даже маленькому проекту, берите: навыки этой роли растут только в деле.',
    mid:'Видение может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: умения увидеть точку Б и просто объяснить её.',
-   low:'Похоже, ваша сила в другой роли — Руководителя или Заботника. Квизы про них скоро появятся в канале. Минимум навыков Визионера всё равно пригодится любому лидеру.'}[nk];
+   low:'Похоже, ваша сила в другой роли — Руководителя или Заботника. Тесты про них скоро появятся в канале. Минимум навыков Визионера всё равно пригодится любому лидеру.'}[nk];
   $('scaleCard').hidden=true;
   $('natTitle').textContent='Ваша ли это роль';
   grow=[{k:'b'},{k:'d'}];ctx='Мой результат: «'+natHead+'». Опыта, где я задавал бы людям направление, пока нет — хочу подготовиться.';
@@ -550,7 +550,7 @@ function finish(){
    '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
    '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+PR[g.k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details></div></div>'}).join('');
 
- const txt='Прошёл квиз АЦМ «Насколько вы Визионер?»: '+share+'. А вы?';
+ const txt='Прошёл тест АЦМ «Насколько вы Визионер?»: '+share+'. А вы?';
  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
  // Результат для копирования: HTML (жирный, списки) + текст с **разметкой** для Telegram
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -558,7 +558,7 @@ function finish(){
  const head=(emo,t,extra)=>{P.push('',emo+' **'+t+'**'+(extra?' '+extra:''));H.push('<p><b>'+emo+' '+esc(t)+'</b>'+(extra?' '+esc(extra):'')+'</p>')};
  const para=t=>{P.push(t);H.push('<p>'+esc(t)+'</p>')};
  const list=items=>{items.forEach(x=>P.push('• '+x.p));H.push('<ul>'+items.map(x=>'<li>'+x.h+'</li>').join('')+'</ul>')};
- P.push('🧭 **Квиз «Насколько вы Визионер?»**');H.push('<p><b>🧭 Квиз «Насколько вы Визионер?»</b></p>');
+ P.push('🧭 **Тест «Насколько вы Визионер?»**');H.push('<p><b>🧭 Тест «Насколько вы Визионер?»</b></p>');
  head(lead?'🔥':'🌱',$('lvl').textContent);para($('lvlText').textContent);
  if(!$('scaleCard').hidden){head('📊','Огонь и очаг');
   list([...$('scales').querySelectorAll('.qual')].map(q=>{const n=q.querySelector('.name span').textContent,lv=q.querySelector('.val b').textContent,num=q.querySelector('.val').textContent.split('·')[1].trim();
@@ -571,7 +571,7 @@ function finish(){
   H.push('<p><b>'+(n+1)+'. '+esc(S.n)+'</b>'+esc(sc)+'<br>'+esc(S.d)+'</p><p><i>Что почитать:</i></p>');
   list(S.b.map(b=>({p:'**'+b[1]+'**, '+b[0]+' — '+b[2],h:'<b>'+esc(b[1])+'</b>, '+esc(b[0])+' — '+esc(b[2])})));
   P.push('','_Попробуйте:_ '+S.try);H.push('<p><i>Попробуйте:</i> '+esc(S.try)+'</p>')});
- P.push('','🔗 Пройти квиз: '+QUIZ_URL);H.push('<p>🔗 Пройти квиз: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
+ P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
  $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
  $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
