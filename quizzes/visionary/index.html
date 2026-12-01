@@ -2,6 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114796118', 'ym');
+
+    ym(114796118, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114796118" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Насколько вы Визионер?</title>
 <meta name="description" content="Квиз АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе.">
@@ -220,7 +234,6 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <div class="row" style="justify-content:center;margin-top:30px">
     <button class="btn big-btn" id="go2">Пройти квиз</button>
   </div>
-  <p class="small muted center" style="margin-top:12px">Ответы никуда не отправляются</p>
 </div>
 
 <!-- HOWTO -->
@@ -297,7 +310,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   </div>
 </div>
 
-<footer>Квиз основан на карте навыков «Визионер» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас</footer>
+<footer>Квиз основан на карте навыков «Визионер» атма-центричного менеджмента · сайт использует Яндекс.Метрику для обезличенной статистики · автор подхода — Винай-Чайтанья дас</footer>
 </main>
 
 <script>
@@ -306,6 +319,13 @@ const CHANNEL='https://t.me/+UiR5Wc06jrQwMDky'; // показывается то
 const QUIZ_URL='https://vchaunin.github.io/ACM/quizzes/visionary/';
 const HOME_URL=''; // адрес главной с тремя квизами; пока пусто — ведёт на старт этого квиза
 
+// ---- Аналитика (Яндекс.Метрика) ----
+const YM=114796118;
+const goal=(g,p)=>{try{ym(YM,'reachGoal',g,p)}catch(e){}};
+const vparams=p=>{try{ym(YM,'params',{visionary_quiz:p})}catch(e){}};
+const QL=['01 Видел направление раньше других','02 Рассказ об образе будущего','03 Почему приходят люди','04 Что вдохновляет севаков','05 Носители видения','06 Записанное видение','07 Стратегия','08 Отказы','09 Кому понятно видение','10 Куда и зачем идём','11 Задача и стратегия','12 Что без вас'];
+const QL2=['1 Сил больше после работы над видением','2 Ко мне приходят с вопросом «куда»','3 Вижу, как может быть лучше','4 Вижу целое, скучны детали'];
+const MODE_L={now:'Веду сейчас',past:'Вёл в прошлом',preach:'Проповедую без команды',none:'Нет опыта'};
 const GATE={q:'Был ли у вас опыт в роли того, кто задаёт людям направление?',o:[
  ['now','Да, сейчас веду проект, команду или направление'],
  ['past','Сейчас нет, но вёл или задавал направление команде в последние 5 лет, даже без должности'],
@@ -395,6 +415,7 @@ const qOpts=q=>mode==='preach'&&q.oPreach?q.oPreach:q.o;
 
 function render(){
  const f=flow[i];
+ vparams({'Дошли до шага':String(i+1).padStart(2,'0')+' из '+flow.length});
  $('prog').style.width=(i/flow.length*100)+'%';
  $('count').textContent=(i+1)+' из '+flow.length;
  $('back').disabled=i===0;
@@ -534,14 +555,27 @@ function finish(){
  $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
  $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
+
+ {const ans={};
+  if(lead)P1.forEach((q,j)=>{const x=a1[j];let t='—';
+   if(x){if(q.multi)t='групп: '+x.v.length;else if(q.count)t=COUNT.find(c=>c[0]===x.v)[1];else t=qOpts(q)[x.v][1]}
+   ans[QL[j]]=t});
+  P2.forEach((p,j)=>ans[QL2[j]]=a2[j]+'/5');
+  const sc={};
+  if(!$('scaleCard').hidden)$('scales').querySelectorAll('.qual').forEach(q=>sc[q.querySelector('.name span').textContent]=q.querySelector('.val b').textContent);
+  const R={'Путь':MODE_L[mode],'Результат':$('lvl').textContent,'Природа роли':$('natTitle').textContent==='Ваша ли это роль'?$('lvl').textContent:$('natTitle').textContent,'Приглашение в канал':invite?'да':'нет'};
+  if(sc['Сила видения'])R['Сила видения']=sc['Сила видения'];
+  if(sc['Инструменты'])R['Инструменты']=sc['Инструменты'];
+  vparams({'Итог':R,'Ответы':ans});
+  goal('quiz_finish',{result:$('lvl').textContent});}
  show('result');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const b of document.querySelectorAll('.track i'))b.style.width=b.dataset.w+'%'}));
 }
 
 function reset(){mode=null;a1=new Array(P1.length).fill(null);a2=new Array(P2.length).fill(null);i=0;buildFlow()}
-const startQuiz=()=>{reset();show('howto')};
+const startQuiz=()=>{reset();show('howto');goal('quiz_open')};
 $('go').addEventListener('click',startQuiz);$('go2').addEventListener('click',startQuiz);
-$('begin').addEventListener('click',()=>{show('quiz');render()});
+$('begin').addEventListener('click',()=>{goal('quiz_start');show('quiz');render()});
 $('again').addEventListener('click',()=>{reset();show('quiz');render()});
 $('home').addEventListener('click',e=>{if(!HOME_URL){e.preventDefault();reset();show('start')}});
 if(HOME_URL)$('home').href=HOME_URL;
@@ -553,17 +587,20 @@ document.addEventListener('keydown',e=>{
  if(n>=1&&n<=bs.length)pick(bs[n-1].dataset.v);
  if(e.key==='Enter'&&$('nextMulti'))$('nextMulti').click();
 });
-$('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+$('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;goal('copy_prompt',{skill:SK[b.dataset.copy].n});
  const k=b.dataset.copy,t=$('skills').querySelector('[data-t="'+k+'"]'),txt=b.closest('.claude').querySelector('pre').textContent;
  try{await navigator.clipboard.writeText(txt);t.textContent='Промпт скопирован — вставьте его в новый чат с ИИ-ассистентом'}
  catch(err){t.textContent='Не получилось скопировать автоматически: откройте «Посмотреть промпт» и скопируйте вручную'}});
-$('copy').addEventListener('click',async()=>{
+$('copy').addEventListener('click',async()=>{goal('copy_result');
  const t=$('copy').dataset.t,h=$('copy').dataset.h;
  try{
   if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<meta charset="utf-8">'+h],{type:'text/html'})})])}
   else await navigator.clipboard.writeText(t);$('toast').textContent='Результат скопирован целиком — сохраните его в заметки или отправьте себе'}
  catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
 });
+$('shareTg').addEventListener('click',()=>goal('share_telegram'));
+$('tg').addEventListener('click',()=>goal('channel_click'));
+$('again').addEventListener('click',()=>goal('quiz_again'));
 buildFlow();
 }
 </script>
