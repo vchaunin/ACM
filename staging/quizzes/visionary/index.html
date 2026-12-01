@@ -123,6 +123,11 @@ section.card h3{margin-bottom:10px}
 .ask li::before{content:counter(a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--hl-mean)}
 .ask q{font-weight:700;quotes:"«" "»"}
 section.card.invite{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+section.card.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,32px);align-items:center;background:color-mix(in srgb,var(--sun) 22%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+.read img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:40% 35%;border-radius:16px}
+.read h3{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.read .btn{margin-top:14px}
+@media(max-width:600px){section.card.read{grid-template-columns:1fr}}
 section.card.share{background:var(--ink);color:var(--bg)}
 .share .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
 .share .btn{background:var(--sun);color:#1d2b5a}
@@ -294,6 +299,16 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
   <section class="card">
     <h3 id="growTitle">Что развивать в ближайшие 3 месяца</h3>
     <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="card read">
+    <a href="../../visionary/" id="readImg" tabindex="-1" aria-hidden="true"><img src="../../visionary/img/hero.webp" alt="" loading="lazy"></a>
+    <div>
+      <div class="kicker" style="color:inherit;opacity:.75">Почитать</div>
+      <h3>Кто такой лидер-Визионер</h3>
+      <p>Качества, функции, пара с Руководителем и тень роли. Коротко и в картинках с пингвинами.</p>
+      <a class="btn" id="readVis" href="../../visionary/">Читать про Визионера →</a>
+    </div>
   </section>
 
   <section class="card share">
@@ -608,6 +623,7 @@ $('copy').addEventListener('click',async()=>{goal('copy_result');
  catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
 });
 $('shareTg').addEventListener('click',()=>goal('share_telegram'));
+$('readVis').addEventListener('click',()=>goal('read_visionary'));$('readImg').addEventListener('click',()=>goal('read_visionary'));
 $('tg').addEventListener('click',()=>goal('channel_click'));
 $('again').addEventListener('click',()=>goal('quiz_again'));
 if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
