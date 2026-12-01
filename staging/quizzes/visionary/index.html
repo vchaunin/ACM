@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    if(!/\/staging\//.test(location.pathname)){
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114796118', 'ym');
+
+    ym(114796118, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114796118" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Насколько вы Визионер?</title>
+<meta name="description" content="Квиз АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: тёплый, честный разговор лидера с лидером; без экзаменационного тона
+IDEA: страница скетчбука из презентации АЦМ — пингвины карандашом, маркерные подложки
+PICTURE: иллюстрации автора: корабль трёх ролей, три панели «Увидеть / Осмыслить / Зажечь»
+COLOUR and TYPE: бумага + тёмно-синие чернила, три маркера (голубой, жёлтый, розовый), солнечный акцент; Caveat + Manrope
+LAYOUT: одна спокойная колонка, один вопрос на экран, результат — длинный лист
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#141b31);--paper:light-dark(#ffffff,#1c2542);--ink:light-dark(#1d2b5a,#eef0f7);--soft:light-dark(#5a6488,#a9b1cc);
+--line:light-dark(#e6e1d4,#2c3658);--sun:light-dark(#f2a71b,#f5b947);
+--hl-see:light-dark(#bfdcf4,#2d4f78);--hl-mean:light-dark(#fbe089,#6b5a1e);--hl-fire:light-dark(#f8c8cf,#6e3443);
+--see:#3f86c8;--mean:#e3a812;--fire:#e0607a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1,h2,h3,.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;letter-spacing:0;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,8vw,68px)}
+h2{font-size:clamp(34px,5.5vw,46px)}
+h3{font-size:30px}
+p{margin:.6em 0}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.hl{display:inline;padding:0 .18em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.see{background:var(--hl-see)}.hl.mean{background:var(--hl-mean)}.hl.fire{background:var(--hl-fire)}
+.underline{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 70%,transparent) 62%,color-mix(in srgb,var(--sun) 70%,transparent) 90%,transparent 90%)}
+.frame{background:var(--paper);border-radius:18px;padding:8px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(29,43,90,.35)}
+.frame img{display:block;width:100%;height:auto;border-radius:12px}
+.btn{appearance:none;border:0;cursor:pointer;font:600 17px/1 Manrope,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible,.lk:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.btn{transition:none}}
+
+/* start */
+.hero{margin:18px 0 22px}
+.lead{font-size:clamp(17px,2.2vw,19px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
+.three figure{margin:0;text-align:center}
+.three img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.three figcaption{margin-top:8px;font-family:Caveat,cursive;font-size:28px;font-weight:700}
+.three .sub{display:block;font:500 13px/1.3 Manrope,sans-serif;color:var(--soft);margin-top:2px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:14px}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .3s}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.back{appearance:none;background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.back:disabled{visibility:hidden}
+.qtag{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;padding:0 .3em;border-radius:.3em;margin-bottom:10px}
+.qhint{font-size:15px;color:var(--soft);margin:10px 0 22px}
+.q h2{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,28px);line-height:1.3}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;text-align:left;cursor:pointer;width:100%;font:500 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:60px;transition:border-color .15s,background .15s}
+@media(hover:hover){.opt:hover{border-color:var(--soft)}}
+.opt::first-letter{text-transform:uppercase}
+.opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,var(--paper))}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.likert .opt{text-align:center;padding:0;min-height:0}.opt.lk::first-letter{text-transform:none}
+.lk{appearance:none;cursor:pointer;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 22px Manrope,sans-serif}
+@media(hover:hover){.lk:hover{border-color:var(--soft)}}
+.lk.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.3;color:var(--soft);margin-top:10px}.lends span:nth-child(1){grid-column:1/3}.lends span:nth-child(2){grid-column:3;text-align:center;white-space:nowrap}.lends span:nth-child(3){grid-column:4/6;text-align:right}
+
+/* result */
+.res-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+.kicker{font-size:15px;color:var(--soft);margin-bottom:6px}
+.big{font-size:clamp(44px,6.4vw,62px)}
+.scale{margin:22px 0 6px;position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--hl-fire),var(--hl-mean) 50%,var(--hl-see))}
+.scale b{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.pct{font-size:14px;color:var(--soft);margin-top:8px}
+section.card{background:var(--paper);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line)}
+section.card h3{margin-bottom:10px}
+.qual{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.qual:first-of-type{border-top:0}
+.qual img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.qual .name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px}
+.qual .name span:first-child{font-family:Caveat,cursive;font-weight:700;font-size:28px}
+.qual .val{font-size:13.5px;color:var(--soft)}
+.track{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.qual p{margin:0;font-size:15px;color:var(--soft)}
+.pull{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.skills{display:grid;gap:12px;margin-top:12px}
+.skill{padding:14px 16px;border-radius:14px;background:var(--bg)}
+.skill b{display:block;margin-bottom:2px}
+.ask{counter-reset:a;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:14px}
+.ask li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+.ask li::before{content:counter(a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--hl-mean)}
+.ask q{font-weight:700;quotes:"«" "»"}
+section.card.invite{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+section.card.share{background:var(--ink);color:var(--bg)}
+.share .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.share .btn{background:var(--sun);color:#1d2b5a}
+.share .btn.ghost{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bg) 35%,transparent)}
+.toast{font-size:14px;min-height:20px;margin-top:8px}
+footer{margin-top:36px;font-size:14px;color:var(--soft);text-align:center}
+footer a{color:inherit}
+@media(max-width:600px){
+ .res-head{grid-template-columns:1fr;gap:14px}
+ .res-head .frame{order:-1}
+ .three{gap:8px}.three figcaption{font-size:23px}.three .sub{display:none}
+ .likert{gap:6px}.lk{height:56px;font-size:20px}
+ .btn{width:100%}
+}
+
+.opt.multi{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center}
+.opt.multi::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid var(--soft);background:var(--paper)}
+.opt.multi.sel::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--ink)}
+.next{margin-top:18px}
+.sect{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;padding:0 .3em;border-radius:.3em;margin-bottom:10px}
+.sect.nat{background:color-mix(in srgb,var(--sun) 30%,transparent)}.sect.pre{background:var(--line)}
+.past{font-size:14px;color:var(--soft);margin:-2px 0 12px}
+.rule{background:var(--paper);border-radius:16px;padding:14px 18px;margin:18px 0;box-shadow:inset 0 0 0 1px var(--line);font-size:16px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 6px}
+.lvls span{height:12px;border-radius:9px;background:var(--line)}
+.lvls span.on{background:var(--ink)}.lvls span.need{box-shadow:0 0 0 2px var(--sun)}
+.lvls-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--soft);line-height:1.25}
+.lvls-l b{color:var(--ink)}
+.signs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.signs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+.signs li i{font-style:normal;width:36px;height:30px;font-size:12.5px!important;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line)}
+.signs li i.y{background:var(--hl-mean)}.signs li i.p{background:color-mix(in srgb,var(--hl-mean) 45%,var(--line))}
+.dots{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}.dots li{padding-left:4px}
+.risk{margin-top:14px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--hl-fire) 55%,transparent);font-size:15px}
+.skill h4{margin:0 0 4px;font-size:18px}
+.skill .why{font-size:15px;color:var(--soft);margin:4px 0 10px}
+.skill .lab{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--soft)}
+.skill ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:15.5px}
+.skill{padding:18px 20px}
+.books{margin:6px 0 0;padding-left:20px;display:grid;gap:8px}
+.books li{font-size:15px}
+.books li{line-height:1.45}.skill .books b{display:inline;margin:0}.claude{margin-top:16px;padding:16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.claude p{font-size:15px;color:var(--soft);margin:4px 0 12px}
+.claude .btn{min-height:46px;font-size:15.5px;padding:0 20px}
+.claude details{margin-top:10px;font-size:14px}.claude summary{cursor:pointer;color:var(--soft)}
+.claude pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);padding:12px;border-radius:10px;max-height:260px;overflow:auto}
+.skill h4 .val{font-weight:500;font-size:14px;color:var(--soft)}
+
+/* start v2 */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hook{font-size:clamp(19px,2.6vw,23px);margin:14px 0 0;max-width:34ch;text-wrap:balance}
+.cta{margin-top:24px;gap:18px}
+.cta .meta{margin:0}
+.big-btn{min-height:58px;padding:0 34px;font-size:18px}
+.bleed{margin:40px calc(50% - 50vw) 0;padding:0}
+.ship-in{position:relative;max-width:1440px;margin:0 auto}
+.ship-in img{display:block;width:100%;height:auto}
+.tag{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:700;font-size:clamp(17px,2.6vw,34px);line-height:1.1;padding:.05em .35em;border-radius:.3em;color:#1d2b5a;white-space:nowrap;box-shadow:0 2px 0 rgba(29,43,90,.15)}
+.tag.fire{background:#f8c8cf}.tag.see{background:#bfdcf4}.tag.mean{background:#fbe089}
+.center{text-align:center;margin-inline:auto}
+.lead.center{max-width:46ch;margin-top:22px}
+.learn-h{margin-top:46px;text-align:center}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.lc{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35)}
+.lc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.lc>div{padding:14px 16px 18px}
+.lc h3{font-size:28px;margin-bottom:6px}
+.lc p{margin:0;font-size:15.5px;color:var(--soft)}
+.howto{background:var(--paper);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.howto p:first-child{margin-top:0}.howto p:last-child{margin-bottom:0}
+@media(max-width:600px){
+ .learn{grid-template-columns:1fr}
+ .lc{display:grid;grid-template-columns:110px minmax(0,1fr)}
+ .lc img{height:100%;aspect-ratio:auto}
+ .lc>div{padding:12px 14px}
+ .lc h3{font-size:25px}
+ .cta .meta{width:100%;justify-content:center}
+ .bleed{margin-top:30px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- START -->
+<div class="screen on" id="start">
+  <div class="kicker">Атма-центричный менеджмент · три роли лидера</div>
+  <h1>Насколько вы <span class="underline">Визионер?</span></h1>
+  <p class="hook">Вы огонь без очага, очаг без огня или Визионер-архитектор?</p>
+  <div class="row cta">
+    <button class="btn big-btn" id="go">Пройти квиз</button>
+    <span class="meta"><span>17 вопросов</span><span>5–7 минут</span></span>
+  </div>
+
+  <figure class="bleed ship">
+    <div class="ship-in">
+      <img src="../../assets/img/ship.webp" width="1280" height="539" alt="Три пингвина на корабле: Визионер на носу смотрит на замок вдали, Руководитель держит штурвал и карту, Заботник укрывает пледом промокшего товарища">
+      <span class="tag fire" style="left:71.5%;top:4%">Визионер</span>
+      <span class="tag see" style="left:25%;top:15%">Руководитель</span>
+      <span class="tag mean" style="left:1.5%;top:26%">Заботник</span>
+    </div>
+  </figure>
+  <p class="lead center">В команде нужны три роли лидера. Визионер видит, куда плыть, и зажигает людей. Этот квиз — про него</p>
+
+  <h2 class="learn-h">Что вы узнаете</h2>
+  <div class="learn">
+    <div class="lc"><img src="../../assets/img/lantern.webp" alt="Пингвин с фонарём на холме, вокруг команда"><div><h3><span class="hl fire">Силу видения</span></h3><p>Насколько глубоко вы видите и как это зажигает людей</p></div></div>
+    <div class="lc"><img src="../../assets/img/mean.webp" alt="Пингвин у флипчарта рисует путь к вершине"><div><h3><span class="hl see">Инструменты</span></h3><p>Оформлено ли ваше видение так, чтобы жить и без вас</p></div></div>
+    <div class="lc"><img src="../../assets/img/see.webp" alt="Пингвин на скале смотрит на рассвет"><div><h3><span class="hl mean">Вашу природу</span></h3><p>Наполняет ли вас эта роль или выжигает</p></div></div>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:30px">
+    <button class="btn big-btn" id="go2">Пройти квиз</button>
+  </div>
+</div>
+
+<!-- HOWTO -->
+<div class="screen" id="howto">
+  <h2>Как отвечать</h2>
+  <div class="howto">
+    <p><b>Это честный разговор с собой.</b> Здесь видно, какой ответ «сильнее», и это нормально: вы отвечаете не для оценки, а чтобы понять, где вы сейчас.</p>
+    <p><b>Если сомневаетесь между двумя вариантами, выбирайте более скромный</b></p>
+    <p>Если опыта пока мало, отвечайте о том, что есть сейчас, а не о том, как бы вы сделали. Честный нулевой вариант — тоже хороший ответ</p>
+    <p>В нескольких вопросах нужно представить, что ответили бы ваши севаки. Отвечайте, как думаете на самом деле</p>
+  </div>
+  <div class="row" style="margin-top:24px"><button class="btn big-btn" id="begin">Понятно, начать</button></div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz">
+  <div class="top">
+    <button class="back" id="back" aria-label="Назад">← Назад</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="q" id="q" aria-live="polite"></div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="result">
+  <div class="res-head">
+    <div>
+      <div class="kicker" id="kick">Ваш результат</div>
+      <h2 class="big" id="lvl"></h2>
+      <p id="lvlText"></p>
+    </div>
+    <div class="frame"><img id="lvlImg" alt=""></div>
+  </div>
+
+  <section class="card" id="scaleCard">
+    <h3>Огонь и очаг</h3>
+    <p class="small muted" style="margin-top:0">Сила видения — насколько глубоко вы видите и как это зажигает людей. Инструменты — насколько видение оформлено и живёт без вас.</p>
+    <div id="scales"></div>
+  </section>
+
+  <section class="card invite" id="invite" hidden>
+    <div class="kicker" style="color:inherit;opacity:.75">Приглашение</div>
+    <h3>У вас сильный уровень Визионера</h3>
+    <p>Возможно, вам будет интересно почитать подробнее про лидера-Визионера, Руководителя и Заботника и другие материалы автора атма-центричного менеджмента Винай-Чайтаньи даса</p>
+    <p class="small" style="opacity:.8">Это закрытый канал для лидеров. Ссылку получают только те, кто прошёл квиз с уровнем выше базового</p>
+    <a class="btn" id="tg" target="_blank" rel="noopener" style="margin-top:8px">Перейти в канал АЦМ</a>
+  </section>
+
+  <section class="card">
+    <h3 id="natTitle">Ваша ли это роль</h3>
+    <p id="natText"></p>
+    <ul class="signs" id="signs"></ul>
+  </section>
+
+  <section class="card">
+    <h3 id="growTitle">Что развивать в ближайшие 3 месяца</h3>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="card share">
+    <h3>Поделитесь квизом</h3>
+    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Скоро появятся квизы про Руководителя и Заботника</p>
+    <div class="row" style="margin-top:16px">
+      <a class="btn" id="shareTg" target="_blank" rel="noopener">Поделиться в Telegram</a>
+      <button class="btn ghost" id="copy">Скопировать мой результат</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <div class="row" style="justify-content:center;margin-top:26px">
+    <button class="btn ghost" id="again">Пройти заново</button>
+    <a class="btn" id="home" href="#">На главную</a>
+  </div>
+</div>
+
+<footer>Квиз основан на карте навыков «Визионер» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас</footer>
+</main>
+
+<script>
+{
+const CHANNEL='https://t.me/+UiR5Wc06jrQwMDky'; // показывается только тем, у кого хотя бы одна шкала на уровне «Сильный» и выше
+const QUIZ_URL='https://vchaunin.github.io/ACM/quizzes/visionary/';
+const HOME_URL=''; // адрес главной с тремя квизами; пока пусто — ведёт на старт этого квиза
+
+// ---- Аналитика (Яндекс.Метрика) ----
+const YM=114796118;
+const IS_STAGING=/\/staging\//.test(location.pathname);
+const goal=(g,p)=>{try{ym(YM,'reachGoal',g,p)}catch(e){}};
+const vparams=p=>{try{ym(YM,'params',{visionary_quiz:p})}catch(e){}};
+const QL=['01 Видел направление раньше других','02 Рассказ об образе будущего','03 Почему приходят люди','04 Что вдохновляет севаков','05 Носители видения','06 Записанное видение','07 Стратегия','08 Отказы','09 Кому понятно видение','10 Куда и зачем идём','11 Задача и стратегия','12 Что без вас'];
+const QL2=['П1 Сил больше после работы над видением','П2 Ко мне приходят с вопросом «куда»','П3 Вижу, как может быть лучше','П4 Вижу целое, скучны детали'];
+// Адрес веб-приложения Google Apps Script, которое пишет строку в лист «Квиз — ответы»
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxjoduS1uM4rXdn7v5XUqsWm6EVE1dKcozhzeQz7pmpSYCFUnkXY-WgpHHAOgp760HH/exec';
+const MODE_L={now:'Веду сейчас',past:'Вёл в прошлом',preach:'Проповедую без команды',none:'Нет опыта'};
+const GATE={q:'Был ли у вас опыт в роли того, кто задаёт людям направление?',o:[
+ ['now','Да, сейчас веду проект, команду или направление'],
+ ['past','Сейчас нет, но вёл или задавал направление команде в последние 5 лет, даже без должности'],
+ ['preach','Вдохновляю людей лекциями, проповедью и разговорами, но не веду конкретную команду'],
+ ['none','Нет, последние 5 лет такого опыта не было']]};
+const COUNT=[['x','Не могу даже предположить',0],['solo','Пока некого спросить — служу один или вдвоём',0],['0','Ни один',0],['1','Один',1],['2','Двое',2],['3','Все трое',3]];
+const IMAGINE='Представьте, что вы спросили трёх севаков. Отвечайте, как думаете на самом деле';
+// k: 'fire' — сила видения, 'hearth' — инструменты; s: навык карты
+const P1=[
+ {k:'fire',s:'b',q:'Бывало ли, что вы видели направление, которое другие считали ненужным или невозможным, а через пару лет оно стало очевидным?',o:[
+  [0,'не припомню'],[1,'один раз, в небольшом деле'],[2,'несколько раз'],[3,'это повторяется, и ко мне приходят за таким взглядом']]},
+ {k:'fire',s:'d',q:'Когда вы рассказываете людям, каким станет ваше служение или проект через несколько лет, что обычно происходит?',o:[
+  [0,'я говорю общими словами, люди вежливо кивают'],[1,'образ понятен, но от разговора к разговору звучит по-разному'],[2,'образ ясный и каждый раз один и тот же, люди хотят в этом участвовать'],[3,'после разговора люди меняют своё служение, чтобы идти туда']]},
+ {k:'fire',s:'f',q:'Когда люди приходят в ваше служение, как часто причина — именно то, куда вы ведёте, а не программа, друзья или ваш статус?',o:[
+  [0,'почти никогда'],[1,'иногда'],[2,'часто'],[3,'это главная причина, о ней говорят сами пришедшие']]},
+ {k:'fire',s:'f',count:1,q:'«Что тебя вдохновляет в служении?» Сколько из трёх с горящими глазами скажут о том, ради чего существует ваш проект?'},
+ {k:'fire',s:'f',q:'Сколько человек, кроме вас, могут сами рассказать новичку о видении?',o:[
+  [0,'никто'],[1,'один'],[2,'2–3 человека'],[3,'больше трёх, и они есть в разных командах']]},
+ {k:'hearth',s:'b',q:'Есть ли у вас записанное видение?',o:[
+  [0,'нет, оно меняется от разговора к разговору'],[1,'не записано, но когда я о нём говорю, оно звучит ясно и почти одинаково'],[1,'записано, но общее: подойдёт и соседнему проекту'],[2,'записано, конкретное, на 2–5 лет, и из него понятно, от чего мы отказываемся'],[3,'записано, и по нему принимают решения без меня']]},
+ {k:'hearth',s:'c',q:'Что у вас есть помимо видения?',preach:'Речь о стратегии вашего служения: куда и зачем вы ездите и что хотите изменить.',o:[
+  [0,'список дел и мероприятий'],[1,'план или дорожная карта по срокам'],[2,'1–3 стратставки, и я могу объяснить, какой главный узел они развязывают'],[3,'стратегия попадает: за последний год большинство ставок дали результат']]},
+ {k:'hearth',s:'c',q:'Сколько вещей вы можете назвать, от которых отказались ради видения и стратегии?',o:[
+  [0,'ни одной'],[1,'одну'],[2,'две и больше, и люди о них знают'],[3,'люди сами отсекают идеи, которые не ведут к главному']]},
+ {k:'hearth',s:'e',multi:1,q:'Отметьте группы, которые слышали ваше видение и стратегию и задавали по ним вопросы.',o:[
+  'Команда','Старшие или кураторы','Спонсоры или партнёры','Люди, которым служим']},
+ {k:'hearth',s:'e',count:1,q:'«Куда и зачем мы идём?» Сколько из трёх ответят своими словами, не цитатой, так, что суть совпадёт с видением?'},
+ {k:'hearth',s:'g',count:1,q:'«Как твоя текущая задача связана со стратегией?» Сколько из трёх ответят внятно?'},
+ {k:'hearth',s:'e',q:'Что происходит с энтузиазмом и делами, когда вы уезжаете на месяц?',
+  qPreach:'Что происходит в общине или проекте через месяц после вашего визита?',
+  oPreach:[[0,'всё вернулось как было'],[1,'осталось воодушевление, но без дел'],[2,'кто-то начал новое служение'],[3,'люди сами продолжают и опираются на то, что вы говорили']],
+  o:[[0,'всё замирает или гаснет почти сразу'],[1,'держится пару недель, потом спадает'],[2,'дела идут, но важные решения ждут меня'],[3,'люди сами продолжают и принимают решения, опираясь на видение']]}
+];
+const P2=[
+ 'После работы над видением и смыслом у меня сил больше, чем до неё',
+ 'Когда команда теряет направление, люди сами приходят ко мне с вопросом «куда и зачем мы идём?»',
+ 'Там, где другие считают «и так нормально», я обычно вижу, как может быть намного лучше',
+ 'Мне легко увидеть целое, но скучно доводить детали до конца'];
+const sgn=v=>(v-1)/4;
+const SCALE={fire:{n:'Сила видения',img:'../../assets/img/fire.webp',c:'var(--fire)'},hearth:{n:'Инструменты',img:'../../assets/img/mean.webp',c:'var(--see)'}};
+const MX={
+ arch:{t:'Визионер-архитектор',img:['../../assets/img/ship.webp','Три пингвина ведут корабль к замку'],x:'Ваше видение и зажигает, и живёт без вас. Следующий шаг уровня «Мастер» — растить смену и помогать другим лидерам упаковать их огонь в очаг.'},
+ fire:{t:'Огонь без очага',img:['../../assets/img/lantern.webp','Пингвин с фонарём на холме, вокруг команда'],x:'Вы зажигаете людей так, как умеют немногие. Но сейчас видение живёт в вас, а не в командах, и огонь держится на вашем присутствии. Инструменты — не бюрократия, а очаг для вашего огня: так видение будет работать и без вас. Не обязательно делать всё самому: найдите соавтора или Руководителя, который запишет видение из ваших лекций, разложит его на стратставки и принесёт вам на правку. Присмотритесь, кто вокруг любит планы, порядок и доводить дела до конца.'},
+ hearth:{t:'Очаг без огня',img:['../../assets/img/mean.webp','Пингвин у флипчарта с аккуратным планом'],x:'Видение оформлено аккуратно, но пока не зажигает: документ сам по себе людей не ведёт. Добавьте живого — истории о плодах служения, разговоры о смысле, слово тем, кто горит.'},
+ start:{t:'Начало пути',img:['../../assets/img/sketch.webp','Пингвин огромным карандашом рисует замок в луче света'],x:'Начните с самого главного: увидеть точку Б и научиться рассказывать о ней. Огонь и очаг растут вместе.'}
+};
+const SK={
+ b:{n:'Образ будущего',d:'Видение, которое конкретно: понятно, что изменится и для кого, и от чего вы отказываетесь',
+  try:'Напишите один абзац: каким станет ваше служение через 3 года — что изменится и для кого. Подставьте в него название соседнего проекта: если подходит и ему, конкретизируйте.',
+  b:[['Джим Коллинз и Джерри Поррас','«Построенные навечно»','главы про ядро идеологии (ценности и предназначение) и про «большую дерзкую цель» — как сформулировать цель на 10–30 лет, которая сама зовёт людей'],
+     ['Саймон Синек','«Начни с “почему”»','идея «золотого круга»: люди идут не за тем, что вы делаете, а за тем, зачем. Проверьте, с чего вы обычно начинаете рассказ о проекте']]},
+ c:{n:'Стратегия и выбор главного',d:'Найти главный узел, выбрать под него 1–3 стратставки и честно сказать, от чего отказываемся',
+  try:'Сформулируйте главный узел одной фразой: что больше всего мешает дойти до точки Б? Затем составьте список «в этом полугодии не делаем».',
+  b:[['Ричард Румельт','«Хорошая стратегия, плохая стратегия»','«ядро стратегии» из трёх частей — диагноз, направляющая политика, согласованные действия — и признаки плохой стратегии: пустые слова и цели вместо выбора'],
+     ['Ричард Румельт','The Crux','как найти «главный узел» — ту часть проблемы, которая и важнее всего, и решаема вашими силами'],
+     ['Грег МакКеон','«Эссенциализм»','принцип «если не точно да, значит нет» и главы о том, как отказывать, не разрушая отношений']]},
+ d:{n:'Объяснять просто',d:'Одна устойчивая формулировка видения на 1–2 минуты и живая история, которая показывает точку Б',
+  try:'Найдите одну историю конкретного человека, для которого ваше служение что-то изменило, и начинайте с неё разговор о видении.',
+  b:[['Чип и Дэн Хиз','Made to Stick','шесть принципов «прилипающих» идей: простота, неожиданность, конкретность, достоверность, эмоции, истории. Особенно глава про «проклятие знания»: почему эксперту трудно говорить просто']]},
+ e:{n:'Делать видение общим',d:'Чтобы видение стало пониманием команды, а не словами лидера, и жило, когда вас нет рядом',
+  try:'Вынесите видение на встречу команды как черновик и спросите: «Что здесь не так?» Честно скажите, что меняете, а что нет и почему.',
+  b:[['Питер Сенге','«Пятая дисциплина»','глава «Общее видение»: разница между подчинением и вовлечённостью и как из личных видений людей складывается общее'],
+     ['Джон Коттер','«Впереди перемен»','шаги о создании видения и его донесении: главная ошибка — недооценить, сколько раз и какими способами видение нужно повторять']]},
+ f:{n:'Зажигать смыслом и примером',d:'Показывать людям плоды их служения и растить тех, кто сам рассказывает о видении',
+  try:'Раз в месяц открывайте встречу одной историей о плодах служения и выберите двух севаков, которые будут рассказывать о видении новичкам.',
+  b:[['Джеймс Кузес и Барри Познер','The Leadership Challenge','практики «Вдохновлять общим видением» и «Показывать пример»: как говорить о будущем через общие устремления людей, а не через свои планы'],
+     ['Дэниел Пинк','«Драйв»','три источника внутренней мотивации — автономия, мастерство и цель. Обратите внимание на главу про цель: почему смысл работает сильнее поощрения']]},
+ g:{n:'Доводить до дела вместе с Руководителем',d:'Чтобы видение превращалось в ставки и задачи, а не жило отдельно от работы',
+  try:'Если Руководителя пока нет, начните с того, чтобы найти или вырастить такого человека: присмотритесь, кто вокруг любит планы, порядок и доводить дела до конца. Если он есть, договоритесь: новая идея сначала идёт к нему, его «нет» по ресурсам принимается. И для каждой стратставки запишите 1–2 задачи на месяц.',
+  b:[['Джино Уикман и Марк Винтерс','Rocket Fuel','чем Визионер отличается от Интегратора и правила их пары: не давать команде задач в обход Интегратора, а при разногласиях последнее слово — за ним'],
+     ['Крис МакЧесни, Шон Кови, Джим Хьюлинг','«4 дисциплины исполнения»','почему стратегия тонет в текучке и как это лечат: одна-две крайне важные цели, опережающие показатели, наглядное табло и короткие еженедельные встречи']]}
+};
+const LV=['Старт','База','Сильный','Мастер'];
+
+const $=id=>document.getElementById(id);
+let mode=null,a1=new Array(P1.length).fill(null),a2=new Array(P2.length).fill(null),flow=[],i=0,timer=null;
+
+function buildFlow(){
+ flow=[{t:'gate'}];
+ if(mode!=='none'){P1.forEach((_,j)=>flow.push({t:'p1',j}))}
+ P2.forEach((_,j)=>flow.push({t:'p2',j}));
+}
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo({top:0})}
+const opt=(v,html,sel,multi)=>'<button class="opt'+(multi?' multi':'')+(sel?' sel':'')+'" data-v="'+v+'">'+html+'</button>';
+const qText=q=>mode==='preach'&&q.qPreach?q.qPreach:q.q;
+const qOpts=q=>mode==='preach'&&q.oPreach?q.oPreach:q.o;
+
+function render(){
+ const f=flow[i];
+ vparams({'Дошли до шага':String(i+1).padStart(2,'0')+' из '+flow.length});
+ $('prog').style.width=(i/flow.length*100)+'%';
+ $('count').textContent=(i+1)+' из '+flow.length;
+ $('back').disabled=i===0;
+ let note='';
+ if(f.t==='p1'){
+  if(mode==='past')note='<p class="past">Вспоминаете команду, которую вели раньше. «Сейчас» и «последние месяцы» — это тот период.</p>';
+  if(mode==='preach')note='<p class="past">«Проект» — это ваше служение и проекты, которые вдохновляются вами. «Севаки» — люди, которые служат под вашим вдохновением.</p>';
+ }
+ let h='';
+ if(f.t==='gate'){
+  h='<h2>'+GATE.q+'</h2><p class="qhint">Подойдёт и прошлый опыт, и проповедь без своей команды</p><div class="opts">'+GATE.o.map(o=>opt(o[0],o[1],mode===o[0])).join('')+'</div>';
+ }else if(f.t==='p1'){
+  const q=P1[f.j],cur=a1[f.j];
+  h=note;
+  if(q.count){
+   h+='<p class="qhint" style="margin:0 0 8px">'+IMAGINE+'</p><h2>'+q.q+'</h2><div class="opts" style="margin-top:22px">'+COUNT.map(o=>opt(o[0],o[1],cur&&cur.v===o[0])).join('')+'</div>';
+  }else if(q.multi){
+   const v=cur?cur.v:[];
+   h+='<h2>'+q.q+'</h2><p class="qhint">Можно отметить несколько. Если пока некому — просто нажмите «Дальше»</p><div class="opts">'+q.o.map((o,n)=>opt(n,o,v.includes(n),1)).join('')+'</div><button class="btn next" id="nextMulti">Дальше</button>';
+  }else{
+   h+='<h2>'+qText(q)+'</h2><p class="qhint">'+(mode==='preach'&&q.preach?q.preach+' ':'')+'Выберите вариант, который точнее всего описывает, как есть</p><div class="opts">'+qOpts(q).map((o,n)=>opt(n,o[1],cur&&cur.v===n)).join('')+'</div>';
+  }
+ }else{
+  h='<h2>'+P2[f.j]+'</h2><p class="qhint">Насколько это про вас?</p><div class="likert">'+[1,2,3,4,5].map(n=>'<button class="opt lk'+(a2[f.j]===n?' sel':'')+'" data-v="'+n+'" aria-label="'+n+' из 5">'+n+'</button>').join('')+'</div><div class="lends"><span>совсем не про меня</span><span>по-разному</span><span>точно про меня</span></div>';
+ }
+ $('q').innerHTML=h;
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ const nm=$('nextMulti');if(nm)nm.addEventListener('click',()=>{if(!a1[flow[i].j])a1[flow[i].j]={v:[],s:0};advance()});
+}
+
+function advance(){if(i<flow.length-1){i++;render()}else finish()}
+
+function pick(v){
+ if(timer)return;
+ const f=flow[i];
+ if(f.t==='p1'&&P1[f.j].multi){
+  const n=+v,cur=a1[f.j]?a1[f.j].v.slice():[];
+  const at=cur.indexOf(n);if(at<0)cur.push(n);else cur.splice(at,1);
+  a1[f.j]={v:cur,s:[0,0,1,2,3][cur.length]};
+  render();return;
+ }
+ if(f.t==='gate'){if(mode!==v){mode=v;buildFlow()}}
+ else if(f.t==='p1'){const q=P1[f.j];a1[f.j]=q.count?{v,s:COUNT.find(c=>c[0]===v)[2]}:{v:+v,s:qOpts(q)[+v][0]}}
+ else a2[f.j]=+v;
+ for(const b of $('q').querySelectorAll('.opt'))b.classList.toggle('sel',String(b.dataset.v)===String(v));
+ timer=setTimeout(()=>{timer=null;advance()},260);
+}
+
+function makePrompt(k,ctx){const S=SK[k];
+ return 'Ты — мой наставник по лидерству в подходе «Атма-центричный менеджмент» (АЦМ) для вайшнавских команд. '+
+ 'Я прошёл квиз «Насколько вы Визионер?». '+ctx+' Хочу подтянуть навык «'+S.n+'»: '+S.d.charAt(0).toLowerCase()+S.d.slice(1)+'.\n\n'+
+ 'Создай для меня небольшую программу обучения на 4–6 недель и веди меня по ней:\n'+
+ '1. Сначала задай 3–5 уточняющих вопросов по одному: о моём служении и команде, что я уже пробовал, сколько времени в неделю готов уделять.\n'+
+ '2. Затем предложи план: модули по неделям, в каждом — короткая суть, практика в моём реальном проекте и вопрос для размышления. Опирайся на книги: '+S.b.map(b=>b[1]+' ('+b[0]+')').join(', ')+'. Покажи план и дождись моего согласия.\n'+
+ '3. После согласия веди меня по плану по одному шагу: давай задание, жди мой отчёт о практике, давай обратную связь и только потом переходи дальше.\n'+
+ '4. В конце каждого занятия пиши короткую сводку: где мы сейчас в плане и что следующее.\n'+
+ '5. Когда я напишу «давай продолжим обучение», напомни, где мы остановились, и продолжи со следующего шага. Если я вставлю сводку в новый чат — продолжи с неё.\n\n'+
+ 'Говори просто и по-русски, учитывай вайшнавский контекст: служение, севаки, старшие. Не перегружай теорией — главное практика.'}
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const fmt=x=>x.toFixed(1).replace('.',',');
+const lvlIdx=x=>x<.75?0:x<1.5?1:x<2.4?2:3;
+
+function finish(){
+ const lead=mode!=='none';
+ const nat=Math.round(a2.reduce((s,v)=>s+sgn(v),0)*2)/2;
+ const nk=nat>=3?'high':nat>=1.5?'mid':'low';
+ const natHead={high:'Визионер по природе',mid:'Визионер — ваша вторая роль',low:'Визионер — не ваша природная роль'}[nk];
+ const natText='Признаков роли: '+String(nat).replace('.',',')+' из 4. '+{high:'Это ваша роль: растите её навыки до уровня «Сильный» и дальше.',mid:'Это ваша вторая роль: держите навыки крепко и опирайтесь на них, когда нужно направление.',low:'Держите навыки хотя бы на уровне «База» и ищите партнёра-Визионера.'}[nk];
+ $('kick').textContent=mode==='past'?'Ваш результат · по прошлому опыту':'Ваш результат';
+ let share,grow,invite=false,ctx='';
+ if(lead){
+  const sc=a1.map(x=>x?x.s:0);
+  const S={};for(const k of ['fire','hearth'])S[k]=avg(P1.map((q,j)=>q.k===k?sc[j]:null).filter(x=>x!==null));
+  const hiF=S.fire>=1.5,hiH=S.hearth>=1.5;
+  const m=hiF&&hiH?'arch':hiF?'fire':hiH?'hearth':'start';
+  const M=MX[m];invite=m!=='start';
+  ctx='Мой результат: «'+M.t+'», сила видения — «'+LV[lvlIdx(S.fire)]+'», инструменты — «'+LV[lvlIdx(S.hearth)]+'»'+(mode==='preach'?'. Я не веду свою команду, а вдохновляю людей лекциями и проповедью':'')+(mode==='past'?'. Сейчас я не веду команду, но вёл раньше':'')+'.';
+  $('lvl').textContent=M.t;$('lvlImg').src=M.img[0];$('lvlImg').alt=M.img[1];
+  let x=m==='start'&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с двух навыков ниже.':M.x;
+  if(a1.some(a=>a&&a.v==='solo'))x+=' Часть вопросов про команду к вам пока не относится, поэтому оценка инструментов может быть занижена. Это нормально для начала пути.';
+  if(Math.abs(S.fire-1.5)<.3||Math.abs(S.hearth-1.5)<.3)x+=' Вы близко к границе с соседней клеткой: пара ответов могла бы сдвинуть результат.';
+  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите квиз заново.';
+  $('lvlText').textContent=x;
+  $('scaleCard').hidden=false;
+  $('scales').innerHTML=['fire','hearth'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt=""><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div></div></div>'}).join('');
+  const weak=S.fire<S.hearth?'fire':'hearth';
+  const per={};P1.forEach((q,j)=>{if(q.k===weak)(per[q.s]=per[q.s]||[]).push(sc[j])});
+  grow=Object.keys(per).map(k=>[k,avg(per[k])]).sort((a,b)=>a[1]-b[1]).filter((x,n)=>n<2&&(x[1]<3||n===0)).map(([k,v])=>({k,v}));
+  $('growTitle').textContent=Math.min(S.fire,S.hearth)>=2.4?'Куда расти дальше':'Что развивать в ближайшие 3 месяца — '+(weak==='fire'?'сила видения':'инструменты');
+  $('natTitle').textContent=natHead;
+  share=M.t+' (сила видения — «'+LV[lvlIdx(S.fire)]+'», инструменты — «'+LV[lvlIdx(S.hearth)]+'»)';
+ }else{
+  const img={high:['../../assets/img/lantern.webp','Пингвин с фонарём на холме, вокруг команда'],mid:['../../assets/img/sketch.webp','Пингвин огромным карандашом рисует замок в луче света'],low:['../../assets/img/ship.webp','Три пингвина-лидера на одном корабле']}[nk];
+  $('lvl').textContent=natHead;$('lvlImg').src=img[0];$('lvlImg').alt=img[1];
+  $('lvlText').textContent={high:'Признаки говорят, что роль ваша. Когда появится возможность задать направление команде, служению или даже маленькому проекту, берите: навыки этой роли растут только в деле.',
+   mid:'Видение может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: умения увидеть точку Б и просто объяснить её.',
+   low:'Похоже, ваша сила в другой роли — Руководителя или Заботника. Квизы про них скоро появятся в канале. Минимум навыков Визионера всё равно пригодится любому лидеру.'}[nk];
+  $('scaleCard').hidden=true;
+  $('natTitle').textContent='Ваша ли это роль';
+  grow=[{k:'b'},{k:'d'}];ctx='Мой результат: «'+natHead+'». Опыта, где я задавал бы людям направление, пока нет — хочу подготовиться.';
+  $('growTitle').textContent='С чего начать';
+  share=natHead;
+ }
+ $('natText').textContent=natText;
+ $('signs').innerHTML=P2.map((s,j)=>{const v=a2[j];return '<li><i class="'+(v>=4?'y':v===3?'p':'n')+'">'+v+'/5</i><span>'+s+'</span></li>'}).join('');
+ const PR={};grow.forEach(g=>PR[g.k]=makePrompt(g.k,ctx));
+ $('skills').innerHTML=grow.map(g=>{const S=SK[g.k];
+  return '<div class="skill"><h4>'+S.n+(g.v!==undefined?' <span class="val">· у вас '+fmt(g.v)+' из 3</span>':'')+'</h4><p class="why">'+S.d+'</p>'+
+   '<div class="lab">Что почитать и на что обратить внимание:</div><ul class="books">'+S.b.map(b=>'<li><b>'+b[1]+'</b>, '+b[0]+' — '+b[2]+'</li>').join('')+'</ul>'+
+   '<div class="lab">Попробуйте в ближайший месяц:</div><p style="margin:0;font-size:15.5px">'+S.try+'</p>'+
+   '<div class="claude"><b>Учиться с ИИ-помощником</b><p>Скопируйте промпт и вставьте его в ИИ-ассистент, которым пользуетесь. Он задаст пару вопросов, предложит план и будет вести по нему. Вернуться можно в любой момент: напишите в том же чате «давай продолжим обучение»</p>'+
+   '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
+   '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+PR[g.k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details></div></div>'}).join('');
+
+ const txt='Прошёл квиз АЦМ «Насколько вы Визионер?»: '+share+'. А вы?';
+ $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
+ // Результат для копирования: HTML (жирный, списки) + текст с **разметкой** для Telegram
+ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const P=[],H=[];
+ const head=(emo,t,extra)=>{P.push('',emo+' **'+t+'**'+(extra?' '+extra:''));H.push('<p><b>'+emo+' '+esc(t)+'</b>'+(extra?' '+esc(extra):'')+'</p>')};
+ const para=t=>{P.push(t);H.push('<p>'+esc(t)+'</p>')};
+ const list=items=>{items.forEach(x=>P.push('• '+x.p));H.push('<ul>'+items.map(x=>'<li>'+x.h+'</li>').join('')+'</ul>')};
+ P.push('🧭 **Квиз «Насколько вы Визионер?»**');H.push('<p><b>🧭 Квиз «Насколько вы Визионер?»</b></p>');
+ head(lead?'🔥':'🌱',$('lvl').textContent);para($('lvlText').textContent);
+ if(!$('scaleCard').hidden){head('📊','Огонь и очаг');
+  list([...$('scales').querySelectorAll('.qual')].map(q=>{const n=q.querySelector('.name span').textContent,lv=q.querySelector('.val b').textContent,num=q.querySelector('.val').textContent.split('·')[1].trim();
+   return {p:n+' — **'+lv+'** ('+num+')',h:esc(n)+' — <b>'+esc(lv)+'</b> ('+esc(num)+')'}}))}
+ head('🌿',$('natTitle').textContent);para($('natText').textContent);
+ list(P2.map((p,j)=>({p:'**'+a2[j]+'/5** — '+p,h:'<b>'+a2[j]+'/5</b> — '+esc(p)})));
+ head('📚',$('growTitle').textContent);
+ grow.forEach((g,n)=>{const S=SK[g.k],sc=g.v!==undefined?' (у вас '+fmt(g.v)+' из 3)':'';
+  P.push('','**'+(n+1)+'. '+S.n+'**'+sc,S.d,'','_Что почитать:_');
+  H.push('<p><b>'+(n+1)+'. '+esc(S.n)+'</b>'+esc(sc)+'<br>'+esc(S.d)+'</p><p><i>Что почитать:</i></p>');
+  list(S.b.map(b=>({p:'**'+b[1]+'**, '+b[0]+' — '+b[2],h:'<b>'+esc(b[1])+'</b>, '+esc(b[0])+' — '+esc(b[2])})));
+  P.push('','_Попробуйте:_ '+S.try);H.push('<p><i>Попробуйте:</i> '+esc(S.try)+'</p>')});
+ P.push('','🔗 Пройти квиз: '+QUIZ_URL);H.push('<p>🔗 Пройти квиз: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
+ $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
+ $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+ $('toast').textContent='';
+
+ {const ans={};
+  if(lead)P1.forEach((q,j)=>{const x=a1[j];let t='—';
+   if(x){if(q.multi)t='групп: '+x.v.length;else if(q.count)t=COUNT.find(c=>c[0]===x.v)[1];else t=qOpts(q)[x.v][1]}
+   ans[QL[j]]=t});
+  P2.forEach((p,j)=>ans[QL2[j]]=a2[j]+'/5');
+  const sc={};
+  if(!$('scaleCard').hidden)$('scales').querySelectorAll('.qual').forEach(q=>sc[q.querySelector('.name span').textContent]=q.querySelector('.val b').textContent);
+  const R={'Путь':MODE_L[mode],'Результат':$('lvl').textContent,'Природа роли':$('natTitle').textContent==='Ваша ли это роль'?$('lvl').textContent:$('natTitle').textContent,'Приглашение в канал':invite?'да':'нет'};
+  if(sc['Сила видения'])R['Сила видения']=sc['Сила видения'];
+  if(sc['Инструменты'])R['Инструменты']=sc['Инструменты'];
+  vparams({'Итог':R,'Ответы':ans});
+  if(SHEET_URL&&!IS_STAGING){const row={'Путь':R['Путь'],'Результат':lead?R['Результат']:'Нет опыта','Природа роли':R['Природа роли'],'Сила видения':R['Сила видения']||'','Инструменты':R['Инструменты']||'','Приглашение в канал':R['Приглашение в канал']};
+   if(lead)P1.forEach((q,j)=>row[QL[j]]=ans[QL[j]]);
+   P2.forEach((p,j)=>row[QL2[j]]=a2[j]);
+   try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}}
+  goal('quiz_finish',{result:$('lvl').textContent});}
+ show('result');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const b of document.querySelectorAll('.track i'))b.style.width=b.dataset.w+'%'}));
+}
+
+function reset(){mode=null;a1=new Array(P1.length).fill(null);a2=new Array(P2.length).fill(null);i=0;buildFlow()}
+const startQuiz=()=>{reset();show('howto');goal('quiz_open')};
+$('go').addEventListener('click',startQuiz);$('go2').addEventListener('click',startQuiz);
+$('begin').addEventListener('click',()=>{goal('quiz_start');show('quiz');render()});
+$('again').addEventListener('click',()=>{reset();show('quiz');render()});
+$('home').addEventListener('click',e=>{if(!HOME_URL){e.preventDefault();reset();show('start')}});
+if(HOME_URL)$('home').href=HOME_URL;
+$('back').addEventListener('click',()=>{if(i>0&&!timer){i--;render()}});
+$('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.v)});
+document.addEventListener('keydown',e=>{
+ if(!$('quiz').classList.contains('on'))return;
+ const n=parseInt(e.key,10),bs=$('q').querySelectorAll('.opt');
+ if(n>=1&&n<=bs.length)pick(bs[n-1].dataset.v);
+ if(e.key==='Enter'&&$('nextMulti'))$('nextMulti').click();
+});
+$('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;goal('copy_prompt',{skill:SK[b.dataset.copy].n});
+ const k=b.dataset.copy,t=$('skills').querySelector('[data-t="'+k+'"]'),txt=b.closest('.claude').querySelector('pre').textContent;
+ try{await navigator.clipboard.writeText(txt);t.textContent='Промпт скопирован — вставьте его в новый чат с ИИ-ассистентом'}
+ catch(err){t.textContent='Не получилось скопировать автоматически: откройте «Посмотреть промпт» и скопируйте вручную'}});
+$('copy').addEventListener('click',async()=>{goal('copy_result');
+ const t=$('copy').dataset.t,h=$('copy').dataset.h;
+ try{
+  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<meta charset="utf-8">'+h],{type:'text/html'})})])}
+  else await navigator.clipboard.writeText(t);$('toast').textContent='Результат скопирован целиком — сохраните его в заметки или отправьте себе'}
+ catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
+});
+$('shareTg').addEventListener('click',()=>goal('share_telegram'));
+$('tg').addEventListener('click',()=>goal('channel_click'));
+$('again').addEventListener('click',()=>goal('quiz_again'));
+if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
+buildFlow();
+}
+</script>
+</body>
+</html>

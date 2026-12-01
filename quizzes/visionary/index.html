@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
+    if(!/\/staging\//.test(location.pathname)){
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
@@ -12,6 +13,7 @@
     })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114796118', 'ym');
 
     ym(114796118, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/114796118" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
@@ -321,6 +323,7 @@ const HOME_URL=''; // адрес главной с тремя квизами; п
 
 // ---- Аналитика (Яндекс.Метрика) ----
 const YM=114796118;
+const IS_STAGING=/\/staging\//.test(location.pathname);
 const goal=(g,p)=>{try{ym(YM,'reachGoal',g,p)}catch(e){}};
 const vparams=p=>{try{ym(YM,'params',{visionary_quiz:p})}catch(e){}};
 const QL=['01 Видел направление раньше других','02 Рассказ об образе будущего','03 Почему приходят люди','04 Что вдохновляет севаков','05 Носители видения','06 Записанное видение','07 Стратегия','08 Отказы','09 Кому понятно видение','10 Куда и зачем идём','11 Задача и стратегия','12 Что без вас'];
@@ -569,7 +572,7 @@ function finish(){
   if(sc['Сила видения'])R['Сила видения']=sc['Сила видения'];
   if(sc['Инструменты'])R['Инструменты']=sc['Инструменты'];
   vparams({'Итог':R,'Ответы':ans});
-  if(SHEET_URL){const row={'Путь':R['Путь'],'Результат':lead?R['Результат']:'Нет опыта','Природа роли':R['Природа роли'],'Сила видения':R['Сила видения']||'','Инструменты':R['Инструменты']||'','Приглашение в канал':R['Приглашение в канал']};
+  if(SHEET_URL&&!IS_STAGING){const row={'Путь':R['Путь'],'Результат':lead?R['Результат']:'Нет опыта','Природа роли':R['Природа роли'],'Сила видения':R['Сила видения']||'','Инструменты':R['Инструменты']||'','Приглашение в канал':R['Приглашение в канал']};
    if(lead)P1.forEach((q,j)=>row[QL[j]]=ans[QL[j]]);
    P2.forEach((p,j)=>row[QL2[j]]=a2[j]);
    try{fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)}).catch(()=>{})}catch(e){}}
@@ -607,6 +610,7 @@ $('copy').addEventListener('click',async()=>{goal('copy_result');
 $('shareTg').addEventListener('click',()=>goal('share_telegram'));
 $('tg').addEventListener('click',()=>goal('channel_click'));
 $('again').addEventListener('click',()=>goal('quiz_again'));
+if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
 buildFlow();
 }
 </script>
