@@ -43,7 +43,6 @@ body{margin:0;background:#F7F1E6}
 .sp{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:clamp(28px,3.5vw,64px);align-items:center;max-width:1440px;margin:0 auto;padding:clamp(20px,3vh,40px) max(4vw,20px)}
 .sp.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
 .sp.rev .art{order:2}
-.sp.sq,.sp.rev.sq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sp.sq .art{max-width:620px;justify-self:center}
 .art{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
 .sp.rev .art{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 78%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}
 .defn{margin:0;font:400 clamp(28px,calc(2vw + 12px),46px)/1.2 Kurale,Georgia,serif;color:#1B2440;text-wrap:balance}
@@ -57,7 +56,7 @@ body{margin:0;background:#F7F1E6}
 @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @supports (animation-timeline: view()){@media (prefers-reduced-motion: no-preference){.rise{animation:rise linear both;animation-timeline:view();animation-range:entry 10% entry 50%}}}
 @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media(max-width:820px){.intro{text-align:left!important}.k1{display:none}.hint{display:none!important}.defn{font-size:27px}.sp,.sp.rev{grid-template-columns:minmax(0,1fr);gap:8px;padding:48px 0 56px}.sp.rev .art{order:0}.sp.sq,.sp.rev.sq{grid-template-columns:minmax(0,1fr)}.sp>div{padding:0 20px}.art,.sp.rev .art{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 5%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 5%,#000 80%,transparent 100%)}.ttl{font-size:34px}.ttl.long{font-size:28px}.lst{font-size:19px}.hero{height:auto!important;overflow:visible!important}.hero-i{position:static!important;height:400px!important;object-position:55% 40%!important}.hero-g{display:none}.hero-t{position:static!important;margin:-24px 20px 0}.hero-t span{color:#B85A22!important}.hero-t h1{color:#1B2440!important}.hero-t *{text-shadow:none!important}.hero-t .hero-d{color:#1B2440!important;font-size:24px!important}.kick{font-size:15px}}
+@media(max-width:820px){.intro{text-align:left!important}.k1{display:none}.hint{display:none!important}.defn{font-size:27px}.sp,.sp.rev{grid-template-columns:minmax(0,1fr);gap:8px;padding:48px 0 56px}.sp.rev .art{order:0}.sp>div{padding:0 20px}.art,.sp.rev .art{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 5%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 5%,#000 80%,transparent 100%)}.ttl{font-size:34px}.ttl.long{font-size:28px}.lst{font-size:19px}.hero{height:auto!important;overflow:visible!important}.hero-i{position:static!important;height:400px!important;object-position:55% 40%!important}.hero-g{display:none}.hero-t{position:static!important;margin:-24px 20px 0}.hero-t span{color:#B85A22!important}.hero-t h1{color:#1B2440!important}.hero-t *{text-shadow:none!important}.hero-t .hero-d{color:#1B2440!important;font-size:24px!important}.kick{font-size:15px}}
 </style>
 </head>
 <body>
@@ -242,8 +241,8 @@ body{margin:0;background:#F7F1E6}
 </section>
 <div class="sep"></div>
 
-<section class="sp rev sq">
-<img decoding="async" class="art" src="img/carer.webp" alt="В уютном коворкинге руководитель с планшетом задумчиво слушает заботника в красном шарфе, который мягко останавливает его ладонью и показывает на уставшего пингвина под пледом">
+<section class="sp rev">
+<img decoding="async" class="art" src="img/carer-wide.webp" alt="В уютном коворкинге руководитель с планшетом задумчиво слушает заботника в красном шарфе, который мягко останавливает его ладонью и показывает на уставшего пингвина под пледом">
 <div class="rise">
 <span class="kick">Пара</span>
 <h2 class="ttl">Или с Заботником</h2>
