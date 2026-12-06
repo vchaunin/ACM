@@ -20,11 +20,11 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Насколько вы Визионер?</title>
-<meta name="description" content="Тест АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе.">
+<meta name="description" content="17 вопросов о том, как вы видите будущее, формулируете смысл и зажигаете людей. В результате — ваш профиль, природа роли и два навыка для роста с книгами и ИИ-наставником.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Насколько вы Визионер?">
-<meta property="og:description" content="Тест АЦМ: насколько развиты ваши навыки Визионера и ваша ли это роль по природе. 17 вопросов, 5–7 минут.">
-<meta property="og:image" content="https://vchaunin.github.io/ACM/quizzes/visionary/preview.jpg">
+<meta property="og:title" content="Насколько вы Визионер? Тест для лидеров">
+<meta property="og:description" content="17 вопросов о том, как вы видите будущее, формулируете смысл и зажигаете людей. В результате — ваш профиль, природа роли и два навыка для роста с книгами и ИИ-наставником.">
+<meta property="og:image" content="https://vchaunin.github.io/ACM/quizzes/visionary/preview-v2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://vchaunin.github.io/ACM/quizzes/visionary/">
@@ -559,7 +559,7 @@ function finish(){
    '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
    '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+PR[g.k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details></div></div>'}).join('');
 
- const txt='Прошёл тест АЦМ «Насколько вы Визионер?»: '+share+'. А вы?';
+ const txt='Мой результат в тесте АЦМ «Насколько вы Визионер?»: '+share+'. Интересно, что получится у вас: 17 вопросов, 5–7 минут';
  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
  // Результат для копирования: HTML (жирный, списки) + текст с **разметкой** для Telegram
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
@@ -581,7 +581,7 @@ function finish(){
   list(S.b.map(b=>({p:'**'+b[1]+'**, '+b[0]+' — '+b[2],h:'<b>'+esc(b[1])+'</b>, '+esc(b[0])+' — '+esc(b[2])})));
   P.push('','_Попробуйте:_ '+S.try);H.push('<p><i>Попробуйте:</i> '+esc(S.try)+'</p>')});
  P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
- $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
+ $('copy').dataset.t=P.join('\n');$('copy').dataset.h=P.map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|:|$)/g,'$1<i>$2</i>')).join('<br>');
  $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
 
