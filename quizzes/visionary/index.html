@@ -320,7 +320,7 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
   <section class="card share">
     <h3>Поделитесь тестом</h3>
-    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Скоро появятся тесты про Руководителя и Заботника</p>
+    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Есть тест про Руководителя, скоро появится про Заботника</p>
     <div class="row" style="margin-top:16px">
       <a class="btn" id="shareTg" target="_blank" rel="noopener">Поделиться в Telegram</a>
       <button class="btn ghost" id="copy">Скопировать мой результат</button>
@@ -333,6 +333,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
     <a class="btn" id="home" href="#">На главную</a>
   </div>
 </div>
+
+<div id="acm-nav" data-current="test-visionary"></div>
 
 <footer>Тест основан на карте навыков «Визионер» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас<br><a href="../../privacy/">Политика обработки персональных данных</a> · <a href="../../cookies/">Согласие на cookie</a></footer>
 </main>
@@ -637,6 +639,7 @@ if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестов
 buildFlow();
 }
 </script>
+<script src="../../assets/roles-nav.js" defer></script>
 <script src="../../assets/consent.js" defer></script>
 </body>
 </html>
