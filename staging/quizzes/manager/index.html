@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    if(!/\/staging\//.test(location.pathname)){
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114796118', 'ym');
+
+    ym(114796118, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+    }
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114796118" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Насколько вы Руководитель? · Тест АЦМ</title>
+<meta name="description" content="Тест АЦМ: насколько развиты ваши навыки Руководителя и ваша ли это роль по природе.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Насколько вы Руководитель?">
+<meta property="og:description" content="Тест АЦМ: насколько развиты ваши навыки Руководителя и ваша ли это роль по природе. 18 вопросов, 6–8 минут.">
+<meta property="og:image" content="https://vchaunin.github.io/ACM/quizzes/visionary/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vchaunin.github.io/ACM/quizzes/manager/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/*
+VOICE: тёплый, честный разговор лидера с лидером; без экзаменационного тона
+IDEA: страница скетчбука из презентации АЦМ — пингвины карандашом, маркерные подложки
+PICTURE: иллюстрации автора: корабль трёх ролей, три панели «Увидеть / Осмыслить / Зажечь»
+COLOUR and TYPE: бумага + тёмно-синие чернила, три маркера (голубой, жёлтый, розовый), солнечный акцент; Caveat + Manrope
+LAYOUT: одна спокойная колонка, один вопрос на экран, результат — длинный лист
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#141b31);--paper:light-dark(#ffffff,#1c2542);--ink:light-dark(#1d2b5a,#eef0f7);--soft:light-dark(#5a6488,#a9b1cc);
+--line:light-dark(#e6e1d4,#2c3658);--sun:light-dark(#f2a71b,#f5b947);
+--hl-see:light-dark(#bfdcf4,#2d4f78);--hl-mean:light-dark(#fbe089,#6b5a1e);--hl-fire:light-dark(#f8c8cf,#6e3443);
+--see:#3f86c8;--mean:#e3a812;--fire:#e0607a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1,h2,h3,.hand{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;letter-spacing:0;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,8vw,68px)}
+h2{font-size:clamp(34px,5.5vw,46px)}
+h3{font-size:30px}
+p{margin:.6em 0}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+h1:has(.hl),h2:has(.hl),h3:has(.hl){line-height:1.3}
+.hl{display:inline;padding:.02em .18em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.see{background:var(--hl-see)}.hl.mean{background:var(--hl-mean)}.hl.fire{background:var(--hl-fire)}
+.underline{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 70%,transparent) 62%,color-mix(in srgb,var(--sun) 70%,transparent) 90%,transparent 90%)}
+.frame{background:var(--paper);border-radius:18px;padding:8px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(29,43,90,.35)}
+.frame img{display:block;width:100%;height:auto;border-radius:12px}
+.btn{appearance:none;border:0;cursor:pointer;font:600 17px/1 Manrope,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible,.lk:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}.btn{transition:none}}
+
+/* start */
+.hero{margin:18px 0 22px}
+.lead{font-size:clamp(17px,2.2vw,19px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:26px 0 30px}
+.three figure{margin:0;text-align:center}
+.three img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;display:block}
+.three figcaption{margin-top:8px;font-family:Caveat,cursive;font-size:28px;font-weight:700}
+.three .sub{display:block;font:500 13px/1.3 Manrope,sans-serif;color:var(--soft);margin-top:2px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:14px}
+
+/* quiz */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .3s}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.back{appearance:none;background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.back:disabled{visibility:hidden}
+.qtag{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;padding:0 .3em;border-radius:.3em;margin-bottom:10px}
+.qhint{font-size:15px;color:var(--soft);margin:10px 0 22px}
+.q h2{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,28px);line-height:1.3}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;text-align:left;cursor:pointer;width:100%;font:500 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:60px;transition:border-color .15s,background .15s}
+@media(hover:hover){.opt:hover{border-color:var(--soft)}}
+.opt::first-letter{text-transform:uppercase}
+.opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,var(--paper))}
+.likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.likert .opt{text-align:center;padding:0;min-height:0}.opt.lk::first-letter{text-transform:none}
+.lk{appearance:none;cursor:pointer;height:64px;border-radius:16px;border:2px solid var(--line);background:var(--paper);color:var(--ink);font:700 22px Manrope,sans-serif}
+@media(hover:hover){.lk:hover{border-color:var(--soft)}}
+.lk.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.3;color:var(--soft);margin-top:10px}.lends span:nth-child(1){grid-column:1/3}.lends span:nth-child(2){grid-column:3;text-align:center;white-space:nowrap}.lends span:nth-child(3){grid-column:4/6;text-align:right}
+
+/* result */
+.res-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+.kicker{font-size:15px;color:var(--soft);margin-bottom:6px}
+.big{font-size:clamp(44px,6.4vw,62px)}
+.scale{margin:22px 0 6px;position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--hl-fire),var(--hl-mean) 50%,var(--hl-see))}
+.scale b{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);transition:left .8s cubic-bezier(.2,.8,.2,1)}
+.scale-l{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.pct{font-size:14px;color:var(--soft);margin-top:8px}
+section.card{background:var(--paper);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line)}
+section.card h3{margin-bottom:10px}
+.qual{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.qual:first-of-type{border-top:0}
+.qual img{width:72px;height:72px;object-fit:cover;border-radius:12px}
+.qual .name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px}
+.qual .name span:first-child{font-family:Caveat,cursive;font-weight:700;font-size:28px}
+.qual .val{font-size:13.5px;color:var(--soft)}
+.track{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
+.track i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.qual p{margin:0;font-size:15px;color:var(--soft)}
+.pull{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.skills{display:grid;gap:12px;margin-top:12px}
+.skill{padding:14px 16px;border-radius:14px;background:var(--bg)}
+.skill b{display:block;margin-bottom:2px}
+.ask{counter-reset:a;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:14px}
+.ask li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+.ask li::before{content:counter(a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--hl-mean)}
+.ask q{font-weight:700;quotes:"«" "»"}
+section.card.invite{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+section.card.read{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,32px);align-items:center;background:color-mix(in srgb,var(--sun) 22%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+.read img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:40% 35%;border-radius:16px}
+.read h3{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.read .btn{margin-top:14px}
+@media(max-width:600px){section.card.read{grid-template-columns:1fr}}
+section.card.share{background:var(--ink);color:var(--bg)}
+.share .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.share .btn{background:var(--sun);color:#1d2b5a}
+.share .btn.ghost{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bg) 35%,transparent)}
+.toast{font-size:14px;min-height:20px;margin-top:8px}
+footer{margin-top:36px;font-size:14px;color:var(--soft);text-align:center}
+footer a{color:inherit}
+@media(max-width:600px){
+ .res-head{grid-template-columns:1fr;gap:14px}
+ .res-head .frame{order:-1}
+ .three{gap:8px}.three figcaption{font-size:23px}.three .sub{display:none}
+ .likert{gap:6px}.lk{height:56px;font-size:20px}
+ .btn{width:100%}
+}
+
+.opt.multi{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;align-items:center}
+.opt.multi::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid var(--soft);background:var(--paper)}
+.opt.multi.sel::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;border-color:var(--ink)}
+.next{margin-top:18px}
+.sect{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;padding:0 .3em;border-radius:.3em;margin-bottom:10px}
+.sect.nat{background:color-mix(in srgb,var(--sun) 30%,transparent)}.sect.pre{background:var(--line)}
+.past{font-size:14px;color:var(--soft);margin:-2px 0 12px}
+.rule{background:var(--paper);border-radius:16px;padding:14px 18px;margin:18px 0;box-shadow:inset 0 0 0 1px var(--line);font-size:16px}
+.lvls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:20px 0 6px}
+.lvls span{height:12px;border-radius:9px;background:var(--line)}
+.lvls span.on{background:var(--ink)}.lvls span.need{box-shadow:0 0 0 2px var(--sun)}
+.lvls-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px;color:var(--soft);line-height:1.25}
+.lvls-l b{color:var(--ink)}
+.signs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+.signs li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+.signs li i{font-style:normal;width:36px;height:30px;font-size:12.5px!important;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--line)}
+.signs li i.y{background:var(--hl-mean)}.signs li i.p{background:color-mix(in srgb,var(--hl-mean) 45%,var(--line))}
+.dots{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}.dots li{padding-left:4px}
+.risk{margin-top:14px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--hl-fire) 55%,transparent);font-size:15px}
+.skill h4{margin:0 0 4px;font-size:18px}
+.skill .why{font-size:15px;color:var(--soft);margin:4px 0 10px}
+.skill .lab{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--soft)}
+.skill ul{margin:0;padding-left:20px;display:grid;gap:5px;font-size:15.5px}
+.skill{padding:18px 20px}
+.books{margin:6px 0 0;padding-left:20px;display:grid;gap:8px}
+.books li{font-size:15px}
+.books li{line-height:1.45}.skill .books b{display:inline;margin:0}.claude{margin-top:16px;padding:16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.claude p{font-size:15px;color:var(--soft);margin:4px 0 12px}
+.claude .btn{min-height:46px;font-size:15.5px;padding:0 20px}
+.claude details{margin-top:10px;font-size:14px}.claude summary{cursor:pointer;color:var(--soft)}
+.claude pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);padding:12px;border-radius:10px;max-height:260px;overflow:auto}
+.skill h4 .val{font-weight:500;font-size:14px;color:var(--soft)}
+
+/* start v2 */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .3 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hook{font-size:clamp(19px,2.6vw,23px);margin:14px 0 0;max-width:34ch;text-wrap:balance}
+.cta{margin-top:24px;gap:18px}
+.cta .meta{margin:0}
+.big-btn{min-height:58px;padding:0 34px;font-size:18px}
+.bleed{margin:40px calc(50% - 50vw) 0;padding:0}
+.ship-in{position:relative;max-width:1440px;margin:0 auto}
+.ship-in img{display:block;width:100%;height:auto}
+.tag{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:700;font-size:clamp(17px,2.6vw,34px);line-height:1.1;padding:.05em .35em;border-radius:.3em;color:#1d2b5a;white-space:nowrap;box-shadow:0 2px 0 rgba(29,43,90,.15)}
+.tag.fire{background:#f8c8cf}.tag.see{background:#bfdcf4}.tag.mean{background:#fbe089}
+.center{text-align:center;margin-inline:auto}
+.lead.center{max-width:46ch;margin-top:22px}
+.learn-h{margin-top:46px;text-align:center}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.lc{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35)}
+.lc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.lc>div{padding:14px 16px 18px}
+.lc h3{font-size:28px;margin-bottom:6px}
+.lc p{margin:0;font-size:15.5px;color:var(--soft)}
+.howto{background:var(--paper);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:inset 0 0 0 1px var(--line)}
+.howto p:first-child{margin-top:0}.howto p:last-child{margin-bottom:0}
+@media(max-width:600px){
+ .learn{grid-template-columns:1fr}
+ .lc{display:grid;grid-template-columns:110px minmax(0,1fr)}
+ .lc img{height:100%;aspect-ratio:auto}
+ .lc>div{padding:12px 14px}
+ .lc h3{font-size:25px}
+ .cta .meta{width:100%;justify-content:center}
+ .bleed{margin-top:30px}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<!-- START -->
+<div class="screen on" id="start">
+  <div class="kicker">Атма-центричный менеджмент · три роли лидера</div>
+  <h1>Насколько вы <span class="underline">Руководитель?</span></h1>
+  <p class="hook">Вы несущая стена, тёплый хаос или невидимый архитектор?</p>
+  <div class="row cta">
+    <button class="btn big-btn" id="go">Пройти тест</button>
+    <span class="meta"><span>18 вопросов</span><span>6–8 минут</span></span>
+  </div>
+
+  <figure class="bleed ship">
+    <div class="ship-in">
+      <img src="../../assets/img/ship.webp" width="1280" height="539" alt="Три пингвина на корабле: Визионер на носу смотрит на замок вдали, Руководитель держит штурвал и карту, Заботник укрывает пледом промокшего товарища">
+      <span class="tag fire" style="left:71.5%;top:4%">Визионер</span>
+      <span class="tag see" style="left:25%;top:15%">Руководитель</span>
+      <span class="tag mean" style="left:1.5%;top:26%">Заботник</span>
+    </div>
+  </figure>
+  <p class="lead center">В команде нужны три роли лидера. Руководитель — архитектор среды сотрудничества и проводник самоорганизации команды. Этот тест — про него</p>
+
+  <h2 class="learn-h">Что вы узнаете</h2>
+  <div class="learn">
+    <div class="lc"><img src="../../assets/img/m-both.webp" alt="Пингвин с чек-листом в метро"><div><h3><span class="hl see">Опоры</span></h3><p>Есть ли у команды ритм, ясность и приоритеты</p></div></div>
+    <div class="lc"><img src="../../assets/img/m-strategy.webp" alt="Команда пингвинов вместе склонилась над чертежом"><div><h3><span class="hl fire" style="font-size:.86em">Самоорганизацию</span></h3><p>Может ли команда решать и развиваться без вас</p></div></div>
+    <div class="lc"><img src="../../assets/img/m-pair.webp" alt="Пингвин уверенно ведёт мотоцикл с коляской"><div><h3><span class="hl mean">Вашу природу</span></h3><p>Наполняет ли вас эта роль или выжигает</p></div></div>
+  </div>
+  <div class="row" style="justify-content:center;margin-top:30px">
+    <button class="btn big-btn" id="go2">Пройти тест</button>
+  </div>
+</div>
+
+<!-- HOWTO -->
+<div class="screen" id="howto">
+  <h2>Как отвечать</h2>
+  <div class="howto">
+    <p><b>Результат увидите только вы.</b> Ответы сохраняются без имени и контактов, только для общей статистики. Поэтому приукрашивать незачем: честный ответ даст честную картину и точные советы.</p>
+    <p><b>Это разговор с собой, а не экзамен.</b> Здесь видно, какой ответ «сильнее», и это нормально: вы отвечаете не для оценки, а чтобы понять, где вы сейчас.</p>
+    <p><b>Если сомневаетесь между двумя вариантами, выбирайте более скромный</b></p>
+    <p>Если опыта пока мало, отвечайте о том, что есть сейчас, а не о том, как бы вы сделали. Честный нулевой вариант — тоже хороший ответ</p>
+    <p>В нескольких вопросах нужно представить, что ответили бы ваши севаки. Отвечайте, как думаете на самом деле</p>
+  </div>
+  <div class="row" style="margin-top:24px"><button class="btn big-btn" id="begin">Понятно, начать</button></div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="quiz">
+  <div class="top">
+    <button class="back" id="back" aria-label="Назад">← Назад</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="q" id="q" aria-live="polite"></div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="result">
+  <div class="res-head">
+    <div>
+      <div class="kicker" id="kick">Ваш результат</div>
+      <h2 class="big" id="lvl"></h2>
+      <p id="lvlText"></p>
+      <p id="shadow" class="small" hidden style="margin-top:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--fire) 14%,transparent)"></p>
+    </div>
+    <div class="frame"><img id="lvlImg" alt=""></div>
+  </div>
+
+  <section class="card" id="scaleCard">
+    <h3>Опоры и самоорганизация</h3>
+    <p class="small muted" style="margin-top:0">Опоры — есть ли у команды ритм, ясность и приоритеты. Самоорганизация — может ли команда решать и развиваться без вас.</p>
+    <div id="scales"></div>
+  </section>
+
+  <section class="card invite" id="invite" hidden>
+    <div class="kicker" style="color:inherit;opacity:.75">Приглашение</div>
+    <h3>У вас сильный уровень Руководителя</h3>
+    <p>Возможно, вам будет интересно почитать подробнее про лидера-Визионера, Руководителя и Заботника и другие материалы автора атма-центричного менеджмента Винай-Чайтаньи даса</p>
+    <p class="small" style="opacity:.8">Это закрытый канал для лидеров. Ссылку получают только те, кто прошёл тест с уровнем выше базового</p>
+    <a class="btn" id="tg" target="_blank" rel="noopener" style="margin-top:8px">Перейти в канал АЦМ</a>
+  </section>
+
+  <section class="card">
+    <h3 id="natTitle">Ваша ли это роль</h3>
+    <p id="natText"></p>
+    <ul class="signs" id="signs"></ul>
+  </section>
+
+  <section class="card">
+    <h3 id="growTitle">Что развивать в ближайшие 3 месяца</h3>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="card share">
+    <h3>Поделитесь тестом</h3>
+    <p class="muted">Пусть его пройдут лидеры вашей команды — а потом сравните результаты. Скоро появится тест про Заботника</p>
+    <div class="row" style="margin-top:16px">
+      <a class="btn" id="shareTg" target="_blank" rel="noopener">Поделиться в Telegram</a>
+      <button class="btn ghost" id="copy">Скопировать мой результат</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <div class="row" style="justify-content:center;margin-top:26px">
+    <button class="btn ghost" id="again">Пройти заново</button>
+    <a class="btn" id="home" href="#">На главную</a>
+  </div>
+</div>
+
+<div id="acm-nav" data-current="test-manager"></div>
+
+<footer>Тест основан на карте навыков «Руководитель» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас<br><a href="../../privacy/">Политика обработки персональных данных</a> · <a href="../../cookies/">Согласие на cookie</a></footer>
+</main>
+
+<script>
+{
+const CHANNEL='https://t.me/+UiR5Wc06jrQwMDky'; // показывается только тем, у кого хотя бы одна шкала на уровне «Сильный» и выше
+const QUIZ_URL='https://vchaunin.github.io/ACM/quizzes/manager/';
+const HOME_URL=''; // адрес главной с тремя тестами; пока пусто — ведёт на старт этого теста
+
+// ---- Аналитика (Яндекс.Метрика) ----
+const YM=114796118;
+const IS_STAGING=/\/staging\//.test(location.pathname);
+const goal=(g,p)=>{try{ym(YM,'reachGoal',g,Object.assign({quiz:'manager'},p||{}))}catch(e){}};
+const vparams=p=>{try{ym(YM,'params',{manager_quiz:p})}catch(e){}};
+const QL=['01 Регулярные встречи','02 Отменённые синхронизации','03 Как узнать, кто что делает','04 Стратегия','05 Идея не по стратегии','06 Ясность ролей','07 Решения на согласовании','08 Новичок предлагает по-другому','09 Кого научил','10 Доля речи на синхронизации','11 Процессные эксперименты','12 Последнее напряжение'];
+const QL2=['П1 Сил больше после наладки процесса','П2 Приходят с вопросом «как организовать?»','П3 Радует, когда справляются без меня','П4 Интереснее настраивать работу команды'];
+// Запись в Google Таблицу для этого теста пока не подключена (нужен отдельный лист)
+const SHEET_URL='';
+const MODE_L={now:'Организую сейчас',past:'Организовывал в прошлом',help:'Помогаю лидеру',none:'Нет опыта'};
+const GATE={q:'Был ли у вас опыт в роли того, кто организует работу команды?',o:[
+ ['now','Да, сейчас организую работу команды от 4 человек, проекта или направления'],
+ ['past','Сейчас нет, но организовывал работу команды в последние 5 лет, даже без должности'],
+ ['help','Помогаю лидеру организовывать работу (координатор, правая рука), но команду не веду'],
+ ['none','Нет, последние 5 лет такого опыта не было']]};
+const STAGE={q:'На какой стадии ваш проект?',hint:'В баллы не входит: помогает точнее подобрать советы',o:[
+ ['idea','Идея: есть вдохновлённые люди, но ещё ничего не запущено'],
+ ['baby','Первые шаги: всё держится на 2–5 людях, каждый делает всё'],
+ ['grow','Быстрый рост: люди приходят сами, появляются новые направления'],
+ ['teen','Наведение порядка: жалобы на хаос, непонятно, кто за что отвечает'],
+ ['prime','Зрелый проект: роли понятны, новое продолжает приживаться'],
+ ['stale','Застой: «мы всегда так делали», новое не приживается']]};
+const STAGE_L=Object.fromEntries(STAGE.o.map(o=>[o[0],o[1].split(':')[0]]));
+const COUNT=[['x','Не могу даже предположить',0],['solo','Пока некого спросить — служу один или вдвоём',0],['0','Ни один',0],['1','Один',1],['2','Двое',2],['3','Все трое',3]];
+const IMAGINE='Представьте, что вы спросили трёх севаков. Отвечайте, как думаете на самом деле';
+// k: 'base' — опоры, 'self' — самоорганизация; s: навык карты; shadow: вариант-тень (Бюрократ)
+const P1=[
+ {k:'base',s:'r',multi:1,q:'Какие встречи у вашей команды проходят регулярно?',
+  hint:'Встреча по синхронизации — короткая регулярная встреча, где команда сверяет, кто что делает. Ретроспектива — встреча, где команда обсуждает, как ей работается и что улучшить. Демо-день — команда показывает, что сделала. Встреча 1-1 — регулярный разговор лидера с одним севаком о его служении, состоянии и росте.',
+  o:['Санги или неформальное общение','Встречи по синхронизации у доски задач','Ретроспективы','Демо-дни','Встречи 1-1'],sc:[0,0,1,2,2,3]},
+ {k:'base',s:'r',q:'Сколько встреч по синхронизации за последний месяц отменили из-за «срочного»?',
+  hint:'Планёрка или встреча по статусу работ — это тоже встреча по синхронизации',o:[
+  [0,'таких регулярных встреч пока нет'],[1,'две и больше'],[2,'одну'],[3,'ни одной']]},
+ {k:'base',s:'r',q:'Новый севак хочет понять, кто что делает и где что застряло. Как он это узнаёт?',o:[
+  [0,'спрашивает меня'],[1,'смотрит доску задач, но на ней не всё актуально, поэтому всё равно уточняет у меня'],[2,'за минуту видит всё по доске'],[3,'по доске, которую команда ведёт сама, без моих напоминаний']]},
+ {k:'base',s:'p',q:'Что у вас со стратегией?',hint:'Стратставка — одно из 1–3 главных направлений, в которые команда вкладывает силы в этом году',o:[
+  [0,'есть список дел и мероприятий'],[1,'стратегия записана, но за последний месяц к ней почти не обращались'],[2,'за последний месяц команда не раз опиралась на стратставки, когда принимала решения'],[3,'команда сама проверяет каждую новую задачу вопросом «это работает на нашу ставку?»']]},
+ {k:'base',s:'p',q:'Приходит хорошая идея, но не по стратегии: от старших, от Визионера или от севака. Как было в последний раз?',o:[
+  [0,'взялись: отказать было неудобно'],[1,'взялись частично, я отказался только от явно лишнего'],[2,'я сказал «не сейчас», объяснил через ресурсы, и идея ушла в список «на потом»'],[3,'команда сама решила, что это не на нашу ставку']]},
+ {k:'base',s:'c',count:1,q:'Вы спрашиваете у трёх севаков: «Зачем в команде твоя роль и за какие два главных дела ты отвечаешь?» Сколько из них ответят чётко, не задумываясь?'},
+ {k:'self',s:'l',q:'Сколько решений за последнюю неделю ждали вашего согласования?',o:[
+  [0,'почти все'],[1,'больше половины'],[2,'меньше половины'],[3,'единицы, остальное команда решила сама']]},
+ {k:'self',s:'e',q:'Новый севак предлагает делать часть работы по-другому. Что обычно происходит?',o:[
+  [0,'объясняю, как у нас принято и почему так сложилось'],[0,'у нас на всё есть понятные правила, новичку достаточно их выучить',1],[2,'предлагаю обсудить с командой и попробовать как эксперимент'],[3,'команда сама обсуждает и решает, пробовать ли, а я подключаюсь, если позовут']]},
+ {k:'self',s:'d',q:'Кого и какому навыку вы научили за последние три месяца?',o:[
+  [0,'никого: быстрее и надёжнее сделать самому'],[1,'объяснял новичкам основы, когда спрашивали'],[2,'могу назвать человека и навык, и потом передал ему эту задачу, не забирая обратно'],[3,'севаки сами учат друг друга, кто-то уже ведёт своё направление']]},
+ {k:'self',s:'f',q:'Вспомните последнюю встречу по синхронизации. Сколько времени говорили вы?',hint:'Планёрка или встреча по статусу работ — это тоже встреча по синхронизации. Если не засекали, прикиньте',o:[
+  [0,'больше половины'],[1,'около половины'],[2,'меньше трети'],[3,'почти только открыл и закрыл, вёл кто-то из севаков']]},
+ {k:'self',s:'e',q:'Процессные эксперименты за последние два месяца:',hint:'Процессный эксперимент — команда договаривается на время попробовать новый способ работы и потом решает, оставить его или отменить',o:[
+  [0,'не было, работаем, как привыкли'],[1,'что-то поменяли, но итог не подводили'],[2,'провели эксперимент и решили, оставить его или отменить'],[3,'команда сама предложила и провела эксперимент, без моей подсказки']]},
+ {k:'self',s:'m',q:'Когда в команде было последнее заметное напряжение, что произошло?',o:[
+  [0,'узнал, когда человек уже ушёл или сорвался, или все сделали вид, что ничего нет'],[1,'заметил и поговорил с каждой стороной отдельно'],[2,'заметил ещё до открытого конфликта и провёл встречу сторон'],[3,'стороны разобрались сами, мне рассказали потом']]}
+];
+const P2=[
+ 'После того как я наладил процесс в команде, сил у меня больше, чем до этого',
+ 'Когда работа буксует, ко мне сами приходят с вопросом «как нам это организовать?»',
+ 'Меня искренне радует, когда команда справляется без меня: значит, среда построена хорошо',
+ 'Мне интереснее настраивать, как команда работает вместе, чем придумывать новые направления'];
+const sgn=v=>(v-1)/4;
+const SCALE={base:{n:'Опоры',img:'../../assets/img/m-both.webp',c:'var(--see)'},self:{n:'Самоорганизация',img:'../../assets/img/m-strategy.webp',c:'var(--fire)'}};
+const MX={
+ arch:{t:'Невидимый архитектор',img:['../../assets/img/m-pair.webp','Руководитель уверенно ведёт мотоцикл, Визионер в коляске показывает на рассвет'],x:'Лучший АЦМ-Руководитель — тот, кого перестают замечать: доски и встречи по синхронизации живут, конфликты решаются, а команда уверена, что сама всё так придумала. Похоже, вы близко к этому. Команда держит курс на стратставки, а вы свободны для главного: вместе с Визионером смотреть, куда проект растёт через год, и переводить замысел в стратегию. Следующий шаг уровня «Мастер» — выстраивать ритм для нескольких команд и растить новых Руководителей.'},
+ wall:{t:'Несущая стена',img:['../../assets/img/m-both.webp','Пингвин в метро в час пик с чек-листом и подзорной трубой в руках'],x:'Вы держите проект: при вас есть порядок, ритм и ясность, и это огромная ценность. Так часто бывает у опытных лидеров, которые многое построили своими руками. Но сейчас всё держится на вас: решения ждут вашего согласования, встречи ведёте вы. Если без вас всё встаёт, вы пока не архитектор, а несущая стена. Следующий шаг — понемногу передавать команде операционку: решения, распределение задач, ведение встреч. Освободившееся время — на стратегический уровень: вместе с Визионером переводить замысел в стратставки и видеть, куда проект растёт через год. Отпускать контроль страшно, но без этого самоорганизации не будет.'},
+ warm:{t:'Тёплый хаос',img:['../../assets/img/m-convey.webp','Пингвин увлечённо рассказывает аудитории, у каждого своё облачко мыслей'],x:'В вашей команде доверие и свобода: люди решают сами, им хорошо вместе. Так часто бывает у добродушных лидеров, которые держат команду отношениями. Но опор мало: задачи зависают, договорённости размыты, и команда «влипает» в конфликты из-за зависших задач и ошибок коммуникации. А без стратегии силы растекаются по хорошим идеям: много делается, но непонятно, что главное. Свободе нужны опоры: 1–3 стратставки, доска задач, короткая регулярная встреча по синхронизации и ясное «кто, что, когда».'},
+ start:{t:'Начало пути',img:['../../assets/img/sketch.webp','Пингвин огромным карандашом рисует замок в луче света'],x:'Начните с самого простого: доски задач и короткой регулярной встречи по синхронизации. Опоры и самоорганизация растут вместе.'}
+};
+const SHADOW='Осторожно с тенью роли — Бюрократом: когда процесс становится важнее результата, инициатива гаснет в регламентах, и лучшие уходят туда, где можно действовать. Спросите себя про каждое правило: зачем оно нам сейчас?';
+const SK={
+ r:{n:'Ритм и прозрачность',d:'Живые регулярные встречи и доска задач, по которой любой видит, кто что делает и где застряло',
+  try:'Заведите одну доску задач и короткую еженедельную встречу по синхронизации у неё. Через месяц спросите команду: что на этой встрече полезно, а что лишнее?',
+  early:'Не стройте полный ритм сразу: доски задач и короткой еженедельной встречи по синхронизации вашему проекту сейчас достаточно.',
+  stale:'Пройдитесь по всем регулярным встречам с вопросом «зачем она нам сейчас?» и вместе с командой уберите или перезапустите те, что стали ритуалом.',
+  b:[['Эстер Дерби и Диана Ларсен','«Agile-ретроспективы»','пять шагов хорошей ретроспективы и готовые упражнения для каждого'],
+     ['Дэвид Андерсон','«Канбан»','как сделать работу видимой на доске и почему ограничение незавершённых задач ускоряет команду']]},
+ p:{n:'Стратегия и приоритеты',d:'Вместе с Визионером переводить замысел в 1–3 стратставки и спокойно говорить «нет» тому, что на них не работает',
+  try:'Вместе с Визионером запишите 1–3 стратставки на полгода. Заведите список «на потом» и в следующий раз, когда придёт хорошая, но нестратегичная идея, отправьте её туда.',
+  b:[['Крис МакЧесни, Шон Кови, Джим Хьюлинг','«4 дисциплины исполнения»','почему стратегия тонет в текучке: одна-две крайне важные цели, опережающие показатели, наглядное табло и короткие еженедельные встречи'],
+     ['Грег МакКеон','«Эссенциализм»','принцип «если не точно да, значит нет» и как отказывать, не разрушая отношений']]},
+ c:{n:'Ясность ролей и договорённостей',d:'Превращать размытое в «кто, что, когда», чтобы у каждой роли были ясны предназначение и главные функции',
+  try:'Вместе с каждым севаком запишите его роль в двух строках: зачем она нужна команде и за какие 2–3 дела он отвечает. После каждой встречи фиксируйте решения: кто, что, к какому сроку.',
+  b:[['Патрик Ленсиони','«Пять пороков команды»','как отсутствие ясности и обязательств подтачивает доверие и что с этим делать'],
+     ['Брайан Робертсон','«Холакратия»','глава о ролях: предназначение, зоны ответственности и функции']]},
+ l:{n:'Отпускать контроль',d:'Передавать команде решения: кто какие задачи берёт и как их делать',
+  try:'Выпишите решения, которые за неделю прошли через вас. Выберите два типа решений и передайте их команде, договорившись о рамках: что команда решает сама, а когда зовёт вас.',
+  b:[['Дэвид Маркет','«Разверните корабль!»','как передавать решения вниз и учить людей говорить «я намерен…» вместо «можно мне…»'],
+     ['Роберт Гринлиф','«Лидер-слуга»','почему лидер служит команде, а не команда лидеру']]},
+ e:{n:'Развивать процесс экспериментами',d:'Улучшать работу маленькими шагами на решение команды, а не революциями сверху',
+  try:'На ближайшей встрече предложите команде один процессный эксперимент на месяц: что пробуем, как поймём, что сработало. Через месяц вместе решите, оставить его или отменить.',
+  b:[['Эстер Дерби и Диана Ларсен','«Agile-ретроспективы»','как по итогам ретроспективы выбирать одно-два изменения и доводить их до проверки'],
+     ['Майк Ротер','«Тойота Ката»','как улучшать процесс маленькими экспериментами по циклу «план — проба — проверка»']]},
+ d:{n:'Развивать севаков',d:'Учить людей до того, как передать им ответственность, и подбирать стиль под зрелость человека в задаче',
+  try:'Выберите одного севака и один навык. Месяц учите его по шагам: сначала показываете, потом делаете вместе, потом он сам, а вы рядом. После этого передайте задачу и не забирайте обратно.',
+  b:[['Кен Бланшар','«Ситуационное лидерство»','четыре стиля — директивный, наставнический, поддерживающий, делегирующий — и как выбирать их под человека и задачу'],
+     ['Джон Уитмор','«Коучинг высокой эффективности»','как помогать человеку найти решение самому, а не давать готовое']]},
+ f:{n:'Фасилитировать встречи',d:'Организовывать общение так, чтобы команда сама приходила к хорошим решениям: говорить мало, слушать много, давать слово каждому',
+  try:'На ближайшей встрече по синхронизации задайте вопрос и сначала дайте всем 2 минуты подумать молча и записать, а потом выслушайте каждого. Сами говорите последним.',
+  b:[['Сэм Кейнер','«Руководство фасилитатора»','как вести группу через расхождение мнений к решению, которое поддерживают все'],
+     ['Анри Липмановиц и Кит МакКандлесс','«Освобождающие структуры»','простые форматы встреч, в которых высказывается каждый, а не 2–3 самых громких']]},
+ m:{n:'Гасить и медиировать конфликты',d:'Замечать скрытое напряжение заранее и помогать людям услышать потребности друг друга',
+  try:'Когда заметите напряжение, не ждите, пока оно станет конфликтом: поговорите с каждым по отдельности, а потом проведите короткую встречу, где каждый назовёт, что ему важно.',
+  b:[['Маршалл Розенберг','«Ненасильственное общение»','четыре шага: наблюдение, чувства, потребности, просьба — и как через них слышать другого'],
+     ['Эми Эдмондсон','«Бесстрашная организация»','как создать среду, где не страшно сказать «я ошибся» или «это не сработает»']]}
+};
+const LV=['Старт','База','Сильный','Мастер'];
+
+const $=id=>document.getElementById(id);
+let mode=null,stage=null,a1=new Array(P1.length).fill(null),a2=new Array(P2.length).fill(null),flow=[],i=0,timer=null;
+
+function buildFlow(){
+ flow=[{t:'gate'}];
+ if(mode&&mode!=='none'){flow.push({t:'stage'});P1.forEach((_,j)=>flow.push({t:'p1',j}))}
+ P2.forEach((_,j)=>flow.push({t:'p2',j}));
+}
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo({top:0})}
+const opt=(v,html,sel,multi)=>'<button class="opt'+(multi?' multi':'')+(sel?' sel':'')+'" data-v="'+v+'">'+html+'</button>';
+const hintP=t=>t?'<p class="qhint">'+t+'</p>':'';
+
+function render(){
+ const f=flow[i];
+ vparams({'Дошли до шага':String(i+1).padStart(2,'0')+' из '+flow.length});
+ $('prog').style.width=(i/flow.length*100)+'%';
+ $('count').textContent=(i+1)+' из '+flow.length;
+ $('back').disabled=i===0;
+ let note='';
+ if(f.t==='p1'||f.t==='stage'){
+  if(mode==='past')note='<p class="past">Вспоминаете команду, которую вели раньше. «Сейчас» и «последние месяцы» — это тот период.</p>';
+  if(mode==='help')note='<p class="past">«Команда» — люди, с которыми вы организуете работу. «Ваши решения» — те, что проходят через вас.</p>';
+ }
+ let h='';
+ if(f.t==='gate'){
+  h='<h2>'+GATE.q+'</h2><p class="qhint">Подойдёт и прошлый опыт, и роль помощника лидера</p><div class="opts">'+GATE.o.map(o=>opt(o[0],o[1],mode===o[0])).join('')+'</div>';
+ }else if(f.t==='stage'){
+  h=note+'<h2>'+STAGE.q+'</h2><p class="qhint">'+STAGE.hint+'</p><div class="opts">'+STAGE.o.map(o=>opt(o[0],o[1],stage===o[0])).join('')+'</div>';
+ }else if(f.t==='p1'){
+  const q=P1[f.j],cur=a1[f.j];
+  h=note;
+  if(q.count){
+   h+='<p class="qhint" style="margin:0 0 8px">'+IMAGINE+'</p><h2>'+q.q+'</h2><div class="opts" style="margin-top:22px">'+COUNT.map(o=>opt(o[0],o[1],cur&&cur.v===o[0])).join('')+'</div>';
+  }else if(q.multi){
+   const v=cur?cur.v:[];
+   h+='<h2>'+q.q+'</h2>'+hintP(q.hint)+'<p class="qhint">Можно отметить несколько. Если пока ничего нет — просто нажмите «Дальше»</p><div class="opts">'+q.o.map((o,n)=>opt(n,o,v.includes(n),1)).join('')+'</div><button class="btn next" id="nextMulti">Дальше</button>';
+  }else{
+   h+='<h2>'+q.q+'</h2>'+hintP(q.hint)+'<p class="qhint">Выберите вариант, который точнее всего описывает, как есть</p><div class="opts">'+q.o.map((o,n)=>opt(n,o[1],cur&&cur.v===n)).join('')+'</div>';
+  }
+ }else{
+  h='<h2>'+P2[f.j]+'</h2><p class="qhint">Насколько это про вас?</p><div class="likert">'+[1,2,3,4,5].map(n=>'<button class="opt lk'+(a2[f.j]===n?' sel':'')+'" data-v="'+n+'" aria-label="'+n+' из 5">'+n+'</button>').join('')+'</div><div class="lends"><span>совсем не про меня</span><span>по-разному</span><span>точно про меня</span></div>';
+ }
+ $('q').innerHTML=h;
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ const nm=$('nextMulti');if(nm)nm.addEventListener('click',()=>{if(!a1[flow[i].j])a1[flow[i].j]={v:[],s:0};advance()});
+}
+
+function advance(){if(i<flow.length-1){i++;render()}else finish()}
+
+function pick(v){
+ if(timer)return;
+ const f=flow[i];
+ if(f.t==='p1'&&P1[f.j].multi){
+  const q=P1[f.j],n=+v,cur=a1[f.j]?a1[f.j].v.slice():[];
+  const at=cur.indexOf(n);if(at<0)cur.push(n);else cur.splice(at,1);
+  a1[f.j]={v:cur,s:q.sc[cur.length]};
+  render();return;
+ }
+ if(f.t==='gate'){if(mode!==v){mode=v;buildFlow()}}
+ else if(f.t==='stage')stage=v;
+ else if(f.t==='p1'){const q=P1[f.j];if(q.count)a1[f.j]={v,s:COUNT.find(c=>c[0]===v)[2]};else{const o=q.o[+v];a1[f.j]={v:+v,s:o[0],shadow:!!o[2]}}}
+ else a2[f.j]=+v;
+ for(const b of $('q').querySelectorAll('.opt'))b.classList.toggle('sel',String(b.dataset.v)===String(v));
+ timer=setTimeout(()=>{timer=null;advance()},260);
+}
+
+function makePrompt(k,ctx){const S=SK[k];
+ return 'Ты — мой наставник по лидерству в подходе «Атма-центричный менеджмент» (АЦМ) для вайшнавских команд. '+
+ 'Я прошёл тест «Насколько вы Руководитель?». '+ctx+' Хочу подтянуть навык «'+S.n+'»: '+S.d.charAt(0).toLowerCase()+S.d.slice(1)+'.\n\n'+
+ 'Создай для меня небольшую программу обучения на 4–6 недель и веди меня по ней:\n'+
+ '1. Сначала задай 3–5 уточняющих вопросов по одному: о моём служении и команде, что я уже пробовал, сколько времени в неделю готов уделять.\n'+
+ '2. Затем предложи план: модули по неделям, в каждом — короткая суть, практика в моём реальном проекте и вопрос для размышления. Опирайся на книги: '+S.b.map(b=>b[1]+' ('+b[0]+')').join(', ')+'. Покажи план и дождись моего согласия.\n'+
+ '3. После согласия веди меня по плану по одному шагу: давай задание, жди мой отчёт о практике, давай обратную связь и только потом переходи дальше.\n'+
+ '4. В конце каждого занятия пиши короткую сводку: где мы сейчас в плане и что следующее.\n'+
+ '5. Когда я напишу «давай продолжим обучение», напомни, где мы остановились, и продолжи со следующего шага. Если я вставлю сводку в новый чат — продолжи с неё.\n\n'+
+ 'Говори просто и по-русски, учитывай вайшнавский контекст: служение, севаки, старшие. Не перегружай теорией — главное практика.'}
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const fmt=x=>x.toFixed(1).replace('.',',');
+const lvlIdx=x=>x<.75?0:x<1.5?1:x<2.4?2:3;
+const tryFor=k=>{const S=SK[k];if(k==='r'&&(stage==='idea'||stage==='baby'))return S.early;if(k==='r'&&stage==='stale')return S.stale;return S.try};
+
+function finish(){
+ const lead=mode!=='none';
+ const nat=Math.round(a2.reduce((s,v)=>s+sgn(v),0)*2)/2;
+ const nk=nat>=3?'high':nat>=1.5?'mid':'low';
+ const natHead={high:'Руководитель по природе',mid:'Руководитель — ваша вторая роль',low:'Руководитель — не ваша природная роль'}[nk];
+ const natText='Признаков роли: '+String(nat).replace('.',',')+' из 4. '+{high:'Это ваша роль: растите её навыки до уровня «Сильный» и дальше.',mid:'Это ваша вторая роль: держите навыки крепко и опирайтесь на них, когда команде нужны опоры.',low:'Держите навыки хотя бы на уровне «База» и ищите партнёра-Руководителя.'}[nk];
+ $('kick').textContent=mode==='past'?'Ваш результат · по прошлому опыту':'Ваш результат';
+ let share,grow,invite=false,ctx='',shadow=false;
+ if(lead){
+  const sc=a1.map(x=>x?x.s:0);
+  const S={};for(const k of ['base','self'])S[k]=avg(P1.map((q,j)=>q.k===k?sc[j]:null).filter(x=>x!==null));
+  const hiB=S.base>=1.5,hiS=S.self>=1.5;
+  const m=hiB&&hiS?'arch':hiB?'wall':hiS?'warm':'start';
+  const M=MX[m];invite=m!=='start';
+  shadow=a1.some(a=>a&&a.shadow)||(stage==='stale'&&hiB);
+  ctx='Мой результат: «'+M.t+'», опоры — «'+LV[lvlIdx(S.base)]+'», самоорганизация — «'+LV[lvlIdx(S.self)]+'»'+(stage?'. Стадия проекта: '+STAGE_L[stage].toLowerCase():'')+(mode==='help'?'. Я не веду команду сам, а помогаю лидеру организовывать работу':'')+(mode==='past'?'. Сейчас я не веду команду, но вёл раньше':'')+'.';
+  $('lvl').textContent=M.t;$('lvlImg').src=M.img[0];$('lvlImg').alt=M.img[1];
+  let x=m==='start'&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с двух навыков ниже.':M.x;
+  if(a1.some(a=>a&&a.v==='solo'))x+=' Часть вопросов про команду к вам пока не относится, поэтому оценка может быть занижена. Это нормально для начала пути.';
+  if(Math.abs(S.base-1.5)<.3||Math.abs(S.self-1.5)<.3)x+=' Вы близко к границе с соседним результатом: пара ответов могла бы его сдвинуть.';
+  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите тест заново.';
+  $('lvlText').textContent=x;
+  $('scaleCard').hidden=false;
+  $('scales').innerHTML=['base','self'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt=""><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div></div></div>'}).join('');
+  const weak=S.base<S.self?'base':'self';
+  const per={};P1.forEach((q,j)=>{if(q.k===weak)(per[q.s]=per[q.s]||[]).push(sc[j])});
+  grow=Object.keys(per).map(k=>[k,avg(per[k])]).sort((a,b)=>a[1]-b[1]).filter((x,n)=>n<2&&(x[1]<3||n===0)).map(([k,v])=>({k,v}));
+  if(stage==='stale'&&!grow.some(g=>g.k==='r'))grow=[{k:'r',v:avg(P1.map((q,j)=>q.s==='r'?sc[j]:null).filter(x=>x!==null))},grow[0]].filter(Boolean);
+  $('growTitle').textContent=Math.min(S.base,S.self)>=2.4?'Куда расти дальше':'Что развивать в ближайшие 3 месяца — '+(weak==='base'?'опоры':'самоорганизация');
+  $('natTitle').textContent=natHead;
+  share=M.t+' (опоры — «'+LV[lvlIdx(S.base)]+'», самоорганизация — «'+LV[lvlIdx(S.self)]+'»)';
+ }else{
+  const img={high:['../../assets/img/m-pair.webp','Руководитель уверенно ведёт мотоцикл'],mid:['../../assets/img/m-strategy.webp','Команда пингвинов склонилась над чертежом'],low:['../../assets/img/ship.webp','Три пингвина-лидера на одном корабле']}[nk];
+  $('lvl').textContent=natHead;$('lvlImg').src=img[0];$('lvlImg').alt=img[1];
+  $('lvlText').textContent={high:'Признаки говорят, что роль ваша. Когда появится возможность организовать работу команды, служения или даже маленького проекта, берите: навыки этой роли растут только в деле.',
+   mid:'Роль Руководителя может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: доски задач и короткой регулярной встречи по синхронизации.',
+   low:'Похоже, ваша сила в другой роли — Визионера или Заботника. Минимум навыков Руководителя всё равно пригодится любому лидеру.'}[nk];
+  $('scaleCard').hidden=true;
+  $('natTitle').textContent='Ваша ли это роль';
+  grow=[{k:'r'},{k:'c'}];ctx='Мой результат: «'+natHead+'». Опыта, где я организовывал бы работу команды, пока нет — хочу подготовиться.';
+  $('growTitle').textContent='С чего начать';
+  share=natHead;
+ }
+ $('shadow').hidden=!shadow;$('shadow').textContent=shadow?SHADOW:'';
+ $('natText').textContent=natText;
+ $('signs').innerHTML=P2.map((s,j)=>{const v=a2[j];return '<li><i class="'+(v>=4?'y':v===3?'p':'n')+'">'+v+'/5</i><span>'+s+'</span></li>'}).join('');
+ const PR={};grow.forEach(g=>PR[g.k]=makePrompt(g.k,ctx));
+ $('skills').innerHTML=grow.map(g=>{const S=SK[g.k];
+  return '<div class="skill"><h4>'+S.n+(g.v!==undefined?' <span class="val">· у вас '+fmt(g.v)+' из 3</span>':'')+'</h4><p class="why">'+S.d+'</p>'+
+   '<div class="lab">Что почитать и на что обратить внимание:</div><ul class="books">'+S.b.map(b=>'<li><b>'+b[1]+'</b>, '+b[0]+' — '+b[2]+'</li>').join('')+'</ul>'+
+   '<div class="lab">Попробуйте в ближайший месяц:</div><p style="margin:0;font-size:15.5px">'+tryFor(g.k)+'</p>'+
+   '<div class="claude"><b>Учиться с ИИ-помощником</b><p>Скопируйте промпт и вставьте его в ИИ-ассистент, которым пользуетесь. Он задаст пару вопросов, предложит план и будет вести по нему. Вернуться можно в любой момент: напишите в том же чате «давай продолжим обучение»</p>'+
+   '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
+   '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+PR[g.k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details></div></div>'}).join('');
+
+ const txt='Прошёл тест АЦМ «Насколько вы Руководитель?»: '+share+'. А вы?';
+ $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
+ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ const P=[],H=[];
+ const head=(emo,t,extra)=>{P.push('',emo+' **'+t+'**'+(extra?' '+extra:''));H.push('<p><b>'+emo+' '+esc(t)+'</b>'+(extra?' '+esc(extra):'')+'</p>')};
+ const para=t=>{P.push(t);H.push('<p>'+esc(t)+'</p>')};
+ const list=items=>{items.forEach(x=>P.push('• '+x.p));H.push('<ul>'+items.map(x=>'<li>'+x.h+'</li>').join('')+'</ul>')};
+ P.push('🧭 **Тест «Насколько вы Руководитель?»**');H.push('<p><b>🧭 Тест «Насколько вы Руководитель?»</b></p>');
+ head(lead?'🏗':'🌱',$('lvl').textContent);para($('lvlText').textContent);
+ if(shadow)para(SHADOW);
+ if(!$('scaleCard').hidden){head('📊','Опоры и самоорганизация');
+  list([...$('scales').querySelectorAll('.qual')].map(q=>{const n=q.querySelector('.name span').textContent,lv=q.querySelector('.val b').textContent,num=q.querySelector('.val').textContent.split('·')[1].trim();
+   return {p:n+' — **'+lv+'** ('+num+')',h:esc(n)+' — <b>'+esc(lv)+'</b> ('+esc(num)+')'}}))}
+ head('🌿',$('natTitle').textContent);para($('natText').textContent);
+ list(P2.map((p,j)=>({p:'**'+a2[j]+'/5** — '+p,h:'<b>'+a2[j]+'/5</b> — '+esc(p)})));
+ head('📚',$('growTitle').textContent);
+ grow.forEach((g,n)=>{const S=SK[g.k],sc=g.v!==undefined?' (у вас '+fmt(g.v)+' из 3)':'';
+  P.push('','**'+(n+1)+'. '+S.n+'**'+sc,S.d,'','_Что почитать:_');
+  H.push('<p><b>'+(n+1)+'. '+esc(S.n)+'</b>'+esc(sc)+'<br>'+esc(S.d)+'</p><p><i>Что почитать:</i></p>');
+  list(S.b.map(b=>({p:'**'+b[1]+'**, '+b[0]+' — '+b[2],h:'<b>'+esc(b[1])+'</b>, '+esc(b[0])+' — '+esc(b[2])})));
+  P.push('','_Попробуйте:_ '+tryFor(g.k));H.push('<p><i>Попробуйте:</i> '+esc(tryFor(g.k))+'</p>')});
+ P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
+ $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
+ $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+ $('toast').textContent='';
+
+ {const ans={};
+  if(lead)P1.forEach((q,j)=>{const x=a1[j];let t='—';
+   if(x){if(q.multi)t='встреч: '+x.v.length;else if(q.count)t=COUNT.find(c=>c[0]===x.v)[1];else t=q.o[x.v][1]}
+   ans[QL[j]]=t});
+  P2.forEach((p,j)=>ans[QL2[j]]=a2[j]+'/5');
+  const sc={};
+  if(!$('scaleCard').hidden)$('scales').querySelectorAll('.qual').forEach(q=>sc[q.querySelector('.name span').textContent]=q.querySelector('.val b').textContent);
+  const R={'Путь':MODE_L[mode],'Стадия':stage?STAGE_L[stage]:'—','Результат':$('lvl').textContent,'Природа роли':$('natTitle').textContent==='Ваша ли это роль'?$('lvl').textContent:$('natTitle').textContent,'Тень Бюрократа':shadow?'да':'нет','Приглашение в канал':invite?'да':'нет'};
+  if(sc['Опоры'])R['Опоры']=sc['Опоры'];
+  if(sc['Самоорганизация'])R['Самоорганизация']=sc['Самоорганизация'];
+  vparams({'Итог':R,'Ответы':ans});
+  goal('quiz_finish',{result:$('lvl').textContent});}
+ show('result');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const b of document.querySelectorAll('.track i'))b.style.width=b.dataset.w+'%'}));
+}
+
+function reset(){mode=null;stage=null;a1=new Array(P1.length).fill(null);a2=new Array(P2.length).fill(null);i=0;buildFlow()}
+const startQuiz=()=>{reset();show('howto');goal('quiz_open')};
+$('go').addEventListener('click',startQuiz);$('go2').addEventListener('click',startQuiz);
+$('begin').addEventListener('click',()=>{goal('quiz_start');show('quiz');render()});
+$('again').addEventListener('click',()=>{reset();show('quiz');render()});
+$('home').addEventListener('click',e=>{if(!HOME_URL){e.preventDefault();reset();show('start')}});
+if(HOME_URL)$('home').href=HOME_URL;
+$('back').addEventListener('click',()=>{if(i>0&&!timer){i--;render()}});
+$('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.v)});
+document.addEventListener('keydown',e=>{
+ if(!$('quiz').classList.contains('on'))return;
+ const n=parseInt(e.key,10),bs=$('q').querySelectorAll('.opt');
+ if(n>=1&&n<=bs.length)pick(bs[n-1].dataset.v);
+ if(e.key==='Enter'&&$('nextMulti'))$('nextMulti').click();
+});
+$('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;goal('copy_prompt',{skill:SK[b.dataset.copy].n});
+ const k=b.dataset.copy,t=$('skills').querySelector('[data-t="'+k+'"]'),txt=b.closest('.claude').querySelector('pre').textContent;
+ try{await navigator.clipboard.writeText(txt);t.textContent='Промпт скопирован — вставьте его в новый чат с ИИ-ассистентом'}
+ catch(err){t.textContent='Не получилось скопировать автоматически: откройте «Посмотреть промпт» и скопируйте вручную'}});
+$('copy').addEventListener('click',async()=>{goal('copy_result');
+ const t=$('copy').dataset.t,h=$('copy').dataset.h;
+ try{
+  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<meta charset="utf-8">'+h],{type:'text/html'})})])}
+  else await navigator.clipboard.writeText(t);$('toast').textContent='Результат скопирован целиком — сохраните его в заметки или отправьте себе'}
+ catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
+});
+$('shareTg').addEventListener('click',()=>goal('share_telegram'));
+$('tg').addEventListener('click',()=>goal('channel_click'));
+$('again').addEventListener('click',()=>goal('quiz_again'));
+if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
+buildFlow();
+}
+</script>
+<script src="../../assets/roles-nav.js" defer></script>
+<script src="../../assets/consent.js" defer></script>
+</body>
+</html>
