@@ -6,7 +6,7 @@
    {r:'Визионер',d:'видит образ будущего и зажигает им людей',c:'#E8833A',img:'assets/img/nav-visionary.webp',pos:'50% 50%',mp:'38% 50%',
     a:[{id:'test-visionary',t:'Пройти тест',u:'quizzes/visionary/'},{id:'page-visionary',t:'Читать описание',u:'visionary/'}]},
    {r:'Руководитель',d:'строит среду, где команда работает сама',c:'#3D7FB8',img:'assets/img/nav-manager.webp',pos:'50% 50%',mp:'50% 50%',
-    a:[{id:'test-manager',t:'Пройти тест',u:'quizzes/manager/'},{id:'page-manager',t:'Читать описание',u:''}]},
+    a:[{id:'test-manager',t:'Пройти тест',u:'quizzes/manager/'},{id:'page-manager',t:'Читать описание',u:'manager/'}]},
    {r:'Заботник',d:'бережёт людей и отношения в команде',c:'#6FA36B',img:'assets/img/nav-carer.webp',pos:'50% 50%',mp:'52% 50%',
     a:[{id:'test-carer',t:'Пройти тест',u:''},{id:'page-carer',t:'Читать описание',u:''}]}];
   var css='#acm-nav{container-type:inline-size;margin:44px 0 8px;font-family:Manrope,system-ui,sans-serif;text-align:left}'+
