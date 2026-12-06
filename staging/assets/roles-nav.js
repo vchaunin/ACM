@@ -10,21 +10,21 @@
    {r:'Заботник',d:'бережёт людей и отношения в команде',c:'#6FA36B',img:'assets/img/nav-carer.webp',pos:'50% 50%',mp:'30% 50%',
     a:[{id:'test-carer',t:'Пройти тест',u:''},{id:'page-carer',t:'Читать описание',u:''}]}];
   var css='#acm-nav{container-type:inline-size;margin:44px 0 8px;font-family:Manrope,system-ui,sans-serif;text-align:left}'+
-  '#acm-nav .an-h{font:700 clamp(30px,3.2vw,38px)/1.2 Caveat,cursive;margin:0 0 18px;text-align:center;color:#1B2440}'+
+  '#acm-nav .an-h{font:700 clamp(30px,3.2vw,38px)/1.2 Caveat,cursive;margin:0 0 18px;text-align:center;color:var(--ink,#1B2440)}'+
   '#acm-nav .an-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}'+
-  '#acm-nav .an-col{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid #E6DCCB}'+
-  '#acm-nav .an-col.mine{border-color:#1B2440;box-shadow:0 0 0 1.5px #1B2440}'+
-  '#acm-nav .an-col.soon{background:#FBF8F2}#acm-nav .an-col.soon .an-img{filter:saturate(.55);opacity:.75}'+
+  '#acm-nav .an-col{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:var(--paper,#fff);border:1.5px solid var(--line,#E6DCCB);color:var(--ink,#1B2440)}'+
+  '#acm-nav .an-col.mine{border-color:var(--ink,#1B2440);box-shadow:0 0 0 1.5px var(--ink,#1B2440)}'+
+  '#acm-nav .an-col.soon{background:color-mix(in srgb,var(--paper,#fff) 70%,var(--bg,#F3EEE4))}#acm-nav .an-col.soon .an-img{filter:saturate(.55);opacity:.75}'+
   '#acm-nav .an-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#F6EFE3;mix-blend-mode:multiply}#acm-nav .an-pic{background:#F6EFE3;border-bottom:1px solid #EFE6D6}'+
   '#acm-nav .an-top{padding:12px 14px 4px}'+
   '#acm-nav .an-r{font:700 30px/1.05 Caveat,cursive}'+
-  '#acm-nav .an-d{font-size:14px;line-height:1.35;color:#5B5346;margin-top:4px}'+
+  '#acm-nav .an-d{font-size:14px;line-height:1.35;color:var(--soft,#5B5346);margin-top:4px}'+
   '#acm-nav .an-acts{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;margin-top:auto}'+
-  '#acm-nav .an-a{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;color:#1B2440;background:#F3EEE4;transition:background .15s}'+
-  '#acm-nav a.an-a:hover{background:#E9E1D2}#acm-nav a.an-a:focus-visible{outline:3px solid #1B2440;outline-offset:2px}'+
+  '#acm-nav .an-a{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;color:var(--ink,#1B2440);background:color-mix(in srgb,var(--ink,#1B2440) 7%,var(--paper,#fff));transition:background .15s}'+
+  '#acm-nav a.an-a:hover{background:color-mix(in srgb,var(--ink,#1B2440) 13%,var(--paper,#fff))}#acm-nav a.an-a:focus-visible{outline:3px solid var(--ink,#1B2440);outline-offset:2px}'+
   '#acm-nav a.an-a::after{content:"→";font-weight:800}'+
-  '#acm-nav .an-a.cur{background:#1B2440;color:#fff}#acm-nav .an-a.cur::after{content:"Вы здесь";font-size:12px;font-weight:700;opacity:.85}'+
-  '#acm-nav .an-a.soon{background:transparent;border:1.5px dashed #D9CCB6;color:#8A7F70;font-weight:600}#acm-nav .an-a.soon::after{content:"скоро";font-size:12px}'+
+  '#acm-nav .an-a.cur{background:var(--ink,#1B2440);color:var(--paper,#fff)}#acm-nav .an-a.cur::after{content:"Вы здесь";font-size:12px;font-weight:700;opacity:.85}'+
+  '#acm-nav .an-a.soon{background:transparent;border:1.5px dashed var(--line,#D9CCB6);color:var(--soft,#8A7F70);opacity:.85;font-weight:600}#acm-nav .an-a.soon::after{content:"скоро";font-size:12px}'+
   '@container (max-width:760px){#acm-nav .an-row{grid-template-columns:minmax(0,1fr);gap:12px}'+
   '#acm-nav .an-col{display:grid;grid-template-columns:clamp(120px,30%,200px) minmax(0,1fr);grid-template-rows:auto 1fr}'+
   '#acm-nav .an-pic{grid-row:1/3;border-bottom:0;border-right:1px solid #EFE6D6}#acm-nav .an-img{height:100%;aspect-ratio:auto;object-position:var(--mp)!important}'+
