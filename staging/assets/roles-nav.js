@@ -3,38 +3,38 @@
   var box=document.getElementById('acm-nav');if(!box)return;
   var cur=box.getAttribute('data-current')||'';
   var R=[
-   {r:'Визионер',d:'видит образ будущего и зажигает им людей',c:'#E8833A',img:'assets/img/see.webp',pos:'50% 30%',
+   {r:'Визионер',d:'видит образ будущего и зажигает им людей',c:'#E8833A',img:'assets/img/nav-visionary.webp',pos:'50% 50%',mp:'38% 50%',
     a:[{id:'test-visionary',t:'Пройти тест',u:'quizzes/visionary/'},{id:'page-visionary',t:'Читать описание',u:'visionary/'}]},
-   {r:'Руководитель',d:'строит среду, где команда работает сама',c:'#3D7FB8',img:'assets/img/m-pair.webp',pos:'50% 40%',
+   {r:'Руководитель',d:'строит среду, где команда работает сама',c:'#3D7FB8',img:'assets/img/nav-manager.webp',pos:'50% 50%',mp:'22% 50%',
     a:[{id:'test-manager',t:'Пройти тест',u:'quizzes/manager/'},{id:'page-manager',t:'Читать описание',u:''}]},
-   {r:'Заботник',d:'бережёт людей и отношения в команде',c:'#6FA36B',img:'assets/img/ship.webp',pos:'0% 70%',
+   {r:'Заботник',d:'бережёт людей и отношения в команде',c:'#6FA36B',img:'assets/img/nav-carer.webp',pos:'50% 50%',mp:'30% 50%',
     a:[{id:'test-carer',t:'Пройти тест',u:''},{id:'page-carer',t:'Читать описание',u:''}]}];
-  var css='#acm-nav{margin:44px 0 8px;font-family:Manrope,system-ui,sans-serif;text-align:left}'+
+  var css='#acm-nav{container-type:inline-size;margin:44px 0 8px;font-family:Manrope,system-ui,sans-serif;text-align:left}'+
   '#acm-nav .an-h{font:700 clamp(30px,3.2vw,38px)/1.2 Caveat,cursive;margin:0 0 18px;text-align:center;color:#1B2440}'+
   '#acm-nav .an-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}'+
   '#acm-nav .an-col{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:1.5px solid #E6DCCB}'+
   '#acm-nav .an-col.mine{border-color:#1B2440;box-shadow:0 0 0 1.5px #1B2440}'+
-  '#acm-nav .an-col.soon{background:#FBF8F2}#acm-nav .an-col.soon .an-img{filter:grayscale(.85);opacity:.6}'+
-  '#acm-nav .an-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}'+
+  '#acm-nav .an-col.soon{background:#FBF8F2}#acm-nav .an-col.soon .an-img{filter:saturate(.55);opacity:.75}'+
+  '#acm-nav .an-img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#F6EFE3;mix-blend-mode:multiply}#acm-nav .an-pic{background:#F6EFE3;border-bottom:1px solid #EFE6D6}'+
   '#acm-nav .an-top{padding:12px 14px 4px}'+
   '#acm-nav .an-r{font:700 30px/1.05 Caveat,cursive}'+
   '#acm-nav .an-d{font-size:14px;line-height:1.35;color:#5B5346;margin-top:4px}'+
   '#acm-nav .an-acts{display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;margin-top:auto}'+
-  '#acm-nav .an-a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;color:#1B2440;background:#F3EEE4;transition:background .15s}'+
+  '#acm-nav .an-a{white-space:nowrap;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;text-decoration:none;color:#1B2440;background:#F3EEE4;transition:background .15s}'+
   '#acm-nav a.an-a:hover{background:#E9E1D2}#acm-nav a.an-a:focus-visible{outline:3px solid #1B2440;outline-offset:2px}'+
   '#acm-nav a.an-a::after{content:"→";font-weight:800}'+
   '#acm-nav .an-a.cur{background:#1B2440;color:#fff}#acm-nav .an-a.cur::after{content:"Вы здесь";font-size:12px;font-weight:700;opacity:.85}'+
   '#acm-nav .an-a.soon{background:transparent;border:1.5px dashed #D9CCB6;color:#8A7F70;font-weight:600}#acm-nav .an-a.soon::after{content:"скоро";font-size:12px}'+
-  '@media(max-width:700px){#acm-nav .an-row{grid-template-columns:minmax(0,1fr);gap:12px}'+
-  '#acm-nav .an-col{display:grid;grid-template-columns:110px minmax(0,1fr);grid-template-rows:auto 1fr}'+
-  '#acm-nav .an-img{grid-row:1/3;height:100%;aspect-ratio:auto}'+
+  '@container (max-width:760px){#acm-nav .an-row{grid-template-columns:minmax(0,1fr);gap:12px}'+
+  '#acm-nav .an-col{display:grid;grid-template-columns:clamp(120px,30%,200px) minmax(0,1fr);grid-template-rows:auto 1fr}'+
+  '#acm-nav .an-pic{grid-row:1/3;border-bottom:0;border-right:1px solid #EFE6D6}#acm-nav .an-img{height:100%;aspect-ratio:auto;object-position:var(--mp)!important}'+
   '#acm-nav .an-top{padding:10px 12px 0}#acm-nav .an-r{font-size:26px}#acm-nav .an-d{font-size:13px}'+
   '#acm-nav .an-acts{padding:8px 12px 12px;gap:6px}#acm-nav .an-a{min-height:40px;font-size:14px;padding:0 12px}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var h='<h2 class="an-h">Три роли лидера</h2><div class="an-row">';
   R.forEach(function(x){
     var mine=x.a.some(function(a){return a.id===cur}),live=x.a.some(function(a){return a.u});
-    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><img class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+'">'+
+    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><div class="an-pic"><img class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+';--mp:'+x.mp+'"></div>'+
        '<div class="an-top"><div class="an-r" style="color:'+x.c+'">'+x.r+'</div><div class="an-d">'+x.d+'</div></div><div class="an-acts">';
     x.a.forEach(function(a){
       if(a.id===cur)h+='<span class="an-a cur" aria-current="page">'+a.t+'</span>';
