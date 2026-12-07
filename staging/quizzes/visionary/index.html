@@ -105,6 +105,11 @@ section.card h3{margin-bottom:10px}
 .track{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px}
 .track i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .qual p{margin:0;font-size:15px;color:var(--soft)}
+#scales{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:6px}
+#scales .qual{display:flex;flex-direction:column;gap:12px;padding:0;border:0;align-items:stretch}
+#scales .qual img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+#scales .qual .name span:first-child{font-size:32px}
+@media(max-width:600px){#scales{grid-template-columns:minmax(0,1fr);gap:28px}}
 .pull{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .pill{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
 .skills{display:grid;gap:12px;margin-top:12px}
@@ -270,7 +275,6 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
   <section class="card" id="scaleCard">
     <h3>Огонь и очаг</h3>
-    <p class="small muted" style="margin-top:0">Сила видения — насколько глубоко вы видите и как это зажигает людей. Инструменты — насколько видение оформлено и живёт без вас.</p>
     <div id="scales"></div>
   </section>
 
@@ -379,7 +383,7 @@ const P2=[
  'Там, где другие считают «и так нормально», я обычно вижу, как может быть намного лучше',
  'Мне легко увидеть целое, но скучно доводить детали до конца'];
 const sgn=v=>(v-1)/4;
-const SCALE={fire:{n:'Сила видения',img:'../../assets/img/fire.webp',c:'var(--fire)'},hearth:{n:'Инструменты',img:'../../assets/img/mean.webp',c:'var(--see)'}};
+const SCALE={fire:{n:'Сила видения',img:'../../assets/img/vision-dream.webp',alt:'Пингвин за чертёжным столом мечтает о роботе-пингвине',pos:'50% 50%',d:'Насколько глубоко вы видите и как это зажигает людей',c:'var(--fire)'},hearth:{n:'Инструменты',img:'../../assets/img/mean.webp',alt:'Пингвин у флипчарта рисует путь к вершине',pos:'50% 22%',d:'Насколько видение оформлено и живёт без вас',c:'var(--see)'}};
 const MX={
  arch:{t:'Визионер-архитектор',img:['../../assets/img/ship.webp','Три пингвина ведут корабль к замку'],x:'Ваше видение и зажигает, и живёт без вас. Следующий шаг уровня «Мастер» — растить смену и помогать другим лидерам упаковать их огонь в очаг.'},
  fire:{t:'Огонь без очага',img:['../../assets/img/lantern.webp','Пингвин с фонарём на холме, вокруг команда'],x:'Вы зажигаете людей так, как умеют немногие. Но сейчас видение живёт в вас, а не в командах, и огонь держится на вашем присутствии. Инструменты — не бюрократия, а очаг для вашего огня: так видение будет работать и без вас. Не обязательно делать всё самому: найдите соавтора или Руководителя, который запишет видение из ваших лекций, разложит его на стратставки и принесёт вам на правку. Присмотритесь, кто вокруг любит планы, порядок и доводить дела до конца.'},
@@ -514,7 +518,7 @@ function finish(){
   if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите тест заново.';
   $('lvlText').textContent=x;
   $('scaleCard').hidden=false;
-  $('scales').innerHTML=['fire','hearth'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt=""><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div></div></div>'}).join('');
+  $('scales').innerHTML=['fire','hearth'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt="'+SCALE[k].alt+'" style="object-position:'+SCALE[k].pos+'"><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div><p>'+SCALE[k].d+'</p></div></div>'}).join('');
   const weak=S.fire<S.hearth?'fire':'hearth';
   const per={};P1.forEach((q,j)=>{if(q.k===weak)(per[q.s]=per[q.s]||[]).push(sc[j])});
   grow=Object.keys(per).map(k=>[k,avg(per[k])]).sort((a,b)=>a[1]-b[1]).filter((x,n)=>n<2&&(x[1]<3||n===0)).map(([k,v])=>({k,v}));
