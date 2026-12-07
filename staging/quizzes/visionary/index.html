@@ -87,7 +87,17 @@ h1:has(.hl),h2:has(.hl),h3:has(.hl){line-height:1.3}
 .lends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.3;color:var(--soft);margin-top:10px}.lends span:nth-child(1){grid-column:1/3}.lends span:nth-child(2){grid-column:3;text-align:center;white-space:nowrap}.lends span:nth-child(3){grid-column:4/6;text-align:right}
 
 /* result */
-.res-head{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+.res-hero{position:relative;margin-top:8px;border-radius:20px;overflow:hidden;background:#1c2542}
+.res-hero img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.res-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(17,23,43,.92) 0%,rgba(17,23,43,.7) 28%,rgba(17,23,43,.25) 52%,rgba(17,23,43,0) 68%);pointer-events:none}
+.res-t{position:absolute;left:clamp(18px,3.4vw,32px);right:clamp(18px,3.4vw,32px);bottom:clamp(14px,2.8vw,28px);z-index:1}
+.res-t .kicker{color:rgba(255,255,255,.82);margin-bottom:2px}
+.res-t .big{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.res-main{font-size:clamp(19px,2.6vw,22px);line-height:1.5;margin:20px 0 0}
+.res-notes{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.res-notes:empty{display:none}
+.res-notes li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--soft)}
+.res-notes li::before{content:"i";flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font:700 11px/1 Manrope,sans-serif}
 .kicker{font-size:15px;color:var(--soft);margin-bottom:6px}
 .big{font-size:clamp(44px,6.4vw,62px)}
 .scale{margin:22px 0 6px;position:relative;height:14px;border-radius:9px;background:linear-gradient(90deg,var(--hl-fire),var(--hl-mean) 50%,var(--hl-see))}
@@ -133,8 +143,8 @@ section.card.share{background:var(--ink);color:var(--bg)}
 footer{margin-top:36px;font-size:14px;color:var(--soft);text-align:center}
 footer a{color:inherit}
 @media(max-width:600px){
- .res-head{grid-template-columns:1fr;gap:14px}
- .res-head .frame{order:-1}
+ .res-hero img{aspect-ratio:4/3}
+ .res-t .big{font-size:40px}
  .three{gap:8px}.three figcaption{font-size:23px}.three .sub{display:none}
  .likert{gap:6px}.lk{height:56px;font-size:20px}
  .btn{width:100%}
@@ -264,14 +274,15 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
 <!-- RESULT -->
 <div class="screen" id="result">
-  <div class="res-head">
-    <div>
+  <div class="res-hero">
+    <img id="lvlImg" alt="">
+    <div class="res-t">
       <div class="kicker" id="kick">Ваш результат</div>
       <h2 class="big" id="lvl"></h2>
-      <p id="lvlText"></p>
     </div>
-    <div class="frame"><img id="lvlImg" alt=""></div>
   </div>
+  <p class="res-main" id="lvlText"></p>
+  <ul class="res-notes" id="lvlNotes"></ul>
 
   <section class="card" id="scaleCard">
     <h3>Огонь и очаг</h3>
@@ -385,9 +396,9 @@ const P2=[
 const sgn=v=>(v-1)/4;
 const SCALE={fire:{n:'Сила видения',img:'../../assets/img/vision-dream.webp',alt:'Пингвин за чертёжным столом мечтает о роботе-пингвине',pos:'50% 50%',d:'Насколько глубоко вы видите и как это зажигает людей',c:'var(--fire)'},hearth:{n:'Инструменты',img:'../../assets/img/mean.webp',alt:'Пингвин у флипчарта рисует путь к вершине',pos:'50% 22%',d:'Насколько видение оформлено и живёт без вас',c:'var(--see)'}};
 const MX={
- arch:{t:'Визионер-архитектор',img:['../../assets/img/ship.webp','Три пингвина ведут корабль к замку'],x:'Ваше видение и зажигает, и живёт без вас. Следующий шаг уровня «Мастер» — растить смену и помогать другим лидерам упаковать их огонь в очаг.'},
+ arch:{t:'Визионер-архитектор',img:['../../assets/img/scope.webp','Пингвин на крыше высотки смотрит в светящуюся подзорную трубу на закат над городом'],pos:'50% 35%',x:'Ваше видение и зажигает, и живёт без вас. Следующий шаг уровня «Мастер» — растить смену и помогать другим лидерам упаковать их огонь в очаг.'},
  fire:{t:'Огонь без очага',img:['../../assets/img/lantern.webp','Пингвин с фонарём на холме, вокруг команда'],x:'Вы зажигаете людей так, как умеют немногие. Но сейчас видение живёт в вас, а не в командах, и огонь держится на вашем присутствии. Инструменты — не бюрократия, а очаг для вашего огня: так видение будет работать и без вас. Не обязательно делать всё самому: найдите соавтора или Руководителя, который запишет видение из ваших лекций, разложит его на стратставки и принесёт вам на правку. Присмотритесь, кто вокруг любит планы, порядок и доводить дела до конца.'},
- hearth:{t:'Очаг без огня',img:['../../assets/img/mean.webp','Пингвин у флипчарта с аккуратным планом'],x:'Видение оформлено аккуратно, но пока не зажигает: документ сам по себе людей не ведёт. Добавьте живого — истории о плодах служения, разговоры о смысле, слово тем, кто горит.'},
+ hearth:{t:'Очаг без огня',img:['../../assets/img/mean.webp','Пингвин у флипчарта с аккуратным планом'],pos:'50% 28%',x:'Видение оформлено аккуратно, но пока не зажигает: документ сам по себе людей не ведёт. Добавьте живого — истории о плодах служения, разговоры о смысле, слово тем, кто горит.'},
  start:{t:'Начало пути',img:['../../assets/img/sketch.webp','Пингвин огромным карандашом рисует замок в луче света'],x:'Начните с самого главного: увидеть точку Б и научиться рассказывать о ней. Огонь и очаг растут вместе.'}
 };
 const SK={
@@ -511,12 +522,13 @@ function finish(){
   const m=hiF&&hiH?'arch':hiF?'fire':hiH?'hearth':'start';
   const M=MX[m];invite=m!=='start';
   ctx='Мой результат: «'+M.t+'», сила видения — «'+LV[lvlIdx(S.fire)]+'», инструменты — «'+LV[lvlIdx(S.hearth)]+'»'+(mode==='preach'?'. Я не веду свою команду, а вдохновляю людей лекциями и проповедью':'')+(mode==='past'?'. Сейчас я не веду команду, но вёл раньше':'')+'.';
-  $('lvl').textContent=M.t;$('lvlImg').src=M.img[0];$('lvlImg').alt=M.img[1];
+  $('lvl').textContent=M.t;$('lvlImg').src=M.img[0];$('lvlImg').alt=M.img[1];$('lvlImg').style.objectPosition=M.pos||'50% 50%';const notes=[];
   let x=m==='start'&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с двух навыков ниже.':M.x;
-  if(a1.some(a=>a&&a.v==='solo'))x+=' Часть вопросов про команду к вам пока не относится, поэтому оценка инструментов может быть занижена. Это нормально для начала пути.';
-  if(Math.abs(S.fire-1.5)<.3||Math.abs(S.hearth-1.5)<.3)x+=' Вы близко к границе с соседней клеткой: пара ответов могла бы сдвинуть результат.';
-  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова поведёте команду, пройдите тест заново.';
+  if(a1.some(a=>a&&a.v==='solo'))notes.push('Часть вопросов про команду к вам пока не относится, поэтому оценка инструментов может быть занижена. Это нормально для начала пути.');
+  if(Math.abs(S.fire-1.5)<.3||Math.abs(S.hearth-1.5)<.3)notes.push('Вы близко к границе с соседней клеткой: пара ответов могла бы сдвинуть результат.');
+  if(mode==='past')notes.push('Это оценка по прошлому опыту: если снова поведёте команду, пройдите тест заново.');
   $('lvlText').textContent=x;
+  $('lvlNotes').innerHTML=notes.map(n=>'<li>'+n+'</li>').join('');
   $('scaleCard').hidden=false;
   $('scales').innerHTML=['fire','hearth'].map(k=>{const v=S[k];return '<div class="qual"><img src="'+SCALE[k].img+'" alt="'+SCALE[k].alt+'" style="object-position:'+SCALE[k].pos+'"><div><div class="name"><span>'+SCALE[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+SCALE[k].c+'"></i></div><p>'+SCALE[k].d+'</p></div></div>'}).join('');
   const weak=S.fire<S.hearth?'fire':'hearth';
@@ -527,7 +539,7 @@ function finish(){
   share=M.t+' (сила видения — «'+LV[lvlIdx(S.fire)]+'», инструменты — «'+LV[lvlIdx(S.hearth)]+'»)';
  }else{
   const img={high:['../../assets/img/lantern.webp','Пингвин с фонарём на холме, вокруг команда'],mid:['../../assets/img/sketch.webp','Пингвин огромным карандашом рисует замок в луче света'],low:['../../assets/img/ship.webp','Три пингвина-лидера на одном корабле']}[nk];
-  $('lvl').textContent=natHead;$('lvlImg').src=img[0];$('lvlImg').alt=img[1];
+  $('lvl').textContent=natHead;$('lvlImg').src=img[0];$('lvlImg').alt=img[1];$('lvlImg').style.objectPosition='50% 50%';$('lvlNotes').innerHTML='';
   $('lvlText').textContent={high:'Признаки говорят, что роль ваша. Когда появится возможность задать направление команде, служению или даже маленькому проекту, берите: навыки этой роли растут только в деле.',
    mid:'Видение может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: умения увидеть точку Б и просто объяснить её.',
    low:'Похоже, ваша сила в другой роли — Руководителя или Заботника. Тесты про них скоро появятся в канале. Минимум навыков Визионера всё равно пригодится любому лидеру.'}[nk];
@@ -557,7 +569,7 @@ function finish(){
  const para=t=>{P.push(t);H.push('<p>'+esc(t)+'</p>')};
  const list=items=>{items.forEach(x=>P.push('• '+x.p));H.push('<ul>'+items.map(x=>'<li>'+x.h+'</li>').join('')+'</ul>')};
  P.push('🧭 **Тест «Насколько вы Визионер?»**');H.push('<p><b>🧭 Тест «Насколько вы Визионер?»</b></p>');
- head(lead?'🔥':'🌱',$('lvl').textContent);para($('lvlText').textContent);
+ head(lead?'🔥':'🌱',$('lvl').textContent);para([$('lvlText').textContent,...[...$('lvlNotes').children].map(li=>li.textContent)].join(' '));
  if(!$('scaleCard').hidden){head('📊','Огонь и очаг');
   list([...$('scales').querySelectorAll('.qual')].map(q=>{const n=q.querySelector('.name span').textContent,lv=q.querySelector('.val b').textContent,num=q.querySelector('.val').textContent.split('·')[1].trim();
    return {p:n+' — **'+lv+'** ('+num+')',h:esc(n)+' — <b>'+esc(lv)+'</b> ('+esc(num)+')'}}))}
