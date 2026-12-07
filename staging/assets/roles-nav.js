@@ -37,7 +37,7 @@
   var h='<h2 class="an-h">Три роли лидера</h2><div class="an-row">';
   R.forEach(function(x){
     var mine=x.a.some(function(a){return a.id===cur}),live=x.a.some(function(a){return a.u});
-    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><div class="an-pic"><img class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+';--mp:'+x.mp+'"></div>'+
+    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><div class="an-pic"><img loading="lazy" class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+';--mp:'+x.mp+'"></div>'+
        '<div class="an-top"><div class="an-r" style="color:'+x.c+'">'+x.r+'</div><div class="an-d">'+x.d+'</div></div><div class="an-acts">';
     x.a.forEach(function(a){
       if(a.id===cur)h+='<span class="an-a cur" aria-current="page">'+a.t+'</span>';
