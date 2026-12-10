@@ -42,7 +42,7 @@
   '#acm-nav .an-acts{padding:8px 12px 12px}#acm-nav .an-a{flex-direction:row;align-items:center;justify-content:space-between;min-height:40px;font-size:14px;padding:0 12px;white-space:nowrap}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   var h='<h2 class="an-h">'+(box.getAttribute('data-title')||'Три роли лидера')+'</h2>';
-  if(cur!=='page-roles')h+='<a class="an-wide" href="'+base+'roles/" data-nav="page-roles"><div class="an-wpic"><img loading="lazy" class="an-wimg" src="'+base+'assets/img/nav-roles.webp" alt=""></div>'+
+  if(cur!=='page-roles')h+='<a class="an-wide" href="'+base+'roles/" data-nav="page-roles"><div class="an-wpic"><img loading="lazy" class="an-wimg" src="'+base+'assets/img/nav-roles.webp?v=5" alt=""></div>'+
      '<div class="an-wt"><div class="an-wr">Зачем команде все три роли</div><div class="an-wd">Что бывает, когда одной роли не хватает, и как найти свою</div><span class="an-wl">Читать обзор</span></div></a>';
   h+='<div class="an-row">';
   R.forEach(function(x){
