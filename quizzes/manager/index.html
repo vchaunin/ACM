@@ -632,9 +632,11 @@ $('tg').addEventListener('click',()=>goal('channel_click'));
 $('again').addEventListener('click',()=>goal('quiz_again'));
 if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
 buildFlow();
+// служебный доступ только для чтения: им пользуется регресс (tools/regress)
+window.__acmQuiz={get flow(){return flow},get i(){return i},get mode(){return mode},get timer(){return timer},P1,P2,COUNT,STAGE,qOpts:q=>q.o};
 }
 </script>
-<script src="../../assets/roles-nav.js?v=20261207" defer></script>
+<script src="../../assets/roles-nav.js?v=202612102" defer></script>
 <script src="../../assets/consent.js?v=20261207" defer></script>
 </body>
 </html>

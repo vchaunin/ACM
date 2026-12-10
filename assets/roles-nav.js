@@ -25,6 +25,13 @@
   '#acm-nav a.an-a::after{content:"→";font-weight:800}'+
   '#acm-nav .an-a.cur{background:var(--ink,#1B2440);color:var(--paper,#fff)}#acm-nav .an-a.cur::after{content:"Вы здесь";font-size:12px;font-weight:700;opacity:.85}'+
   '#acm-nav .an-a.soon{background:transparent;border:1.5px dashed var(--line,#D9CCB6);color:var(--soft,#8A7F70);opacity:.85;font-weight:600}#acm-nav .an-a.soon::after{content:"скоро";font-size:12px}'+
+  '#acm-nav a.an-wide{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);height:170px;border-radius:18px;overflow:hidden;background:color-mix(in srgb,#E8DCC6 35%,var(--paper,#fff));border:1.5px solid var(--line,#E6DCCB);color:var(--ink,#1B2440);text-decoration:none;margin-bottom:14px;transition:border-color .15s}'+
+  '#acm-nav a.an-wide:hover{border-color:var(--ink,#1B2440)}#acm-nav a.an-wide:hover .an-wl{background:color-mix(in srgb,var(--ink,#1B2440) 13%,var(--paper,#fff))}#acm-nav a.an-wide:focus-visible{outline:3px solid var(--ink,#1B2440);outline-offset:2px}'+
+  '#acm-nav .an-wpic{background:#F6EFE3;border-right:1px solid #EFE6D6;min-height:0}#acm-nav .an-wimg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}'+
+  '#acm-nav .an-wt{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 22px}'+
+  '#acm-nav .an-wr{font:700 32px/1.05 Caveat,cursive;color:var(--ink,#1B2440)}#acm-nav .an-wd{font-size:14px;line-height:1.4;color:var(--soft,#5B5346)}'+
+  '#acm-nav .an-wl{align-self:flex-start;margin-top:8px;display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:700;color:var(--ink,#1B2440);background:color-mix(in srgb,var(--ink,#1B2440) 7%,var(--paper,#fff));transition:background .15s}#acm-nav .an-wl::after{content:"→";font-weight:800}'+
+  '@container (max-width:560px){#acm-nav a.an-wide{grid-template-columns:clamp(110px,32%,160px) minmax(0,1fr);height:auto;min-height:150px}#acm-nav .an-wt{padding:10px 12px 12px}#acm-nav .an-wr{font-size:26px}#acm-nav .an-wd{font-size:13px}#acm-nav .an-wl{min-height:38px;font-size:14px}}'+
   '@container (max-width:760px){#acm-nav .an-row{gap:10px}#acm-nav .an-top{padding:10px 10px 2px}#acm-nav .an-r{font-size:25px}#acm-nav .an-d{font-size:12.5px}'+
   '#acm-nav .an-acts{padding:8px 10px 10px;gap:6px}#acm-nav .an-a{min-height:50px;padding:6px 10px;font-size:13.5px;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;white-space:normal}'+
   '#acm-nav a.an-a{flex-direction:row;align-items:center;justify-content:space-between}#acm-nav .an-a.cur::after,#acm-nav .an-a.soon::after{font-size:11px}}'+
@@ -34,10 +41,13 @@
   '#acm-nav .an-top{padding:10px 12px 0}#acm-nav .an-r{font-size:26px}#acm-nav .an-d{font-size:13px}'+
   '#acm-nav .an-acts{padding:8px 12px 12px}#acm-nav .an-a{flex-direction:row;align-items:center;justify-content:space-between;min-height:40px;font-size:14px;padding:0 12px;white-space:nowrap}}';
   var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-  var h='<h2 class="an-h">Три роли лидера</h2><div class="an-row">';
+  var h='<h2 class="an-h">'+(box.getAttribute('data-title')||'Три роли лидера')+'</h2>';
+  if(cur!=='page-roles')h+='<a class="an-wide" href="'+base+'roles/" data-nav="page-roles"><div class="an-wpic"><img loading="lazy" class="an-wimg" src="'+base+'assets/img/nav-roles.webp" alt=""></div>'+
+     '<div class="an-wt"><div class="an-wr">Зачем команде все три роли</div><div class="an-wd">Что бывает, когда одной роли не хватает, и как найти свою</div><span class="an-wl">Читать обзор</span></div></a>';
+  h+='<div class="an-row">';
   R.forEach(function(x){
     var mine=x.a.some(function(a){return a.id===cur}),live=x.a.some(function(a){return a.u});
-    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><div class="an-pic"><img class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+';--mp:'+x.mp+'"></div>'+
+    h+='<div class="an-col'+(mine?' mine':'')+(live?'':' soon')+'"><div class="an-pic"><img loading="lazy" class="an-img" src="'+base+x.img+'" alt="" style="object-position:'+x.pos+';--mp:'+x.mp+'"></div>'+
        '<div class="an-top"><div class="an-r" style="color:'+x.c+'">'+x.r+'</div><div class="an-d">'+x.d+'</div></div><div class="an-acts">';
     x.a.forEach(function(a){
       if(a.id===cur)h+='<span class="an-a cur" aria-current="page">'+a.t+'</span>';
