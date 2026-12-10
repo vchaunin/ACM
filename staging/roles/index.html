@@ -62,16 +62,16 @@ body{margin:0;background:#F7F1E6}
 .h2i{flex:1 1 0;min-height:0;display:block;width:100%;max-width:1440px;margin:clamp(12px,2vw,28px) auto 0;object-fit:cover;object-position:50% 78%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
 .hero2 .hint{position:absolute;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 15px/1 Nunito,system-ui,sans-serif;color:#1B2440}
 .scn{margin:0 0 14px;font:400 clamp(30px,2.6vw,42px)/1.05 Kurale,Georgia,serif}
-.burn img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
+.burn img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
 @media(max-width:820px){.hero2{height:auto;text-align:left;padding-top:40px}.hero2 h1{font-size:46px}.h2d{font-size:27px}.h2i{flex:none;height:auto;margin-top:16px}}
 @media(min-width:821px){.art{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}.sp.rev .art{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}}
 #acm-nav .an-h{display:none}#acm-nav{margin-top:clamp(36px,4vw,64px)!important}
-.burn .bw{max-width:1300px;margin:clamp(20px,2.5vw,40px) auto 0}
-.burn .caps{display:grid;grid-template-columns:20.7% 20% 19.4% 22.6% 17.3%;position:relative;z-index:1;font:600 clamp(16px,1.25vw,20px)/1.35 Nunito,system-ui,sans-serif;color:#CFC6B8;text-align:center}
-.burn .caps span:nth-child(1){grid-column:2}.burn .caps span{padding:0 6px}
-.burn .caps b{display:block;font:400 clamp(20px,1.7vw,28px)/1.2 Kurale,Georgia,serif;color:#F6C98A;margin-top:4px}
-.burn .bw img{margin-top:calc(-1 * clamp(8px,1.5vw,24px))}
-@media(max-width:820px){.burn .caps{display:flex;flex-direction:column;gap:12px;text-align:left;padding:0 20px}.burn .caps span{padding:0}.burn .caps b{display:inline;font:inherit;font-weight:800;margin:0 0 0 .3em}.burn .bw img{margin-top:16px}}
+.burn .bw{position:relative;max-width:1300px;margin:clamp(12px,1.5vw,24px) auto 0}
+.burn .bw img{display:block;width:100%;height:auto;max-height:none;margin:0}
+.burn .caps{position:absolute;left:0;right:0;top:7%;z-index:1;display:grid;grid-template-columns:20.7% 20% 19.4% 22.6% 17.3%;font:600 clamp(15px,1.2vw,19px)/1.35 Nunito,system-ui,sans-serif;color:#E4DCCF;text-align:center;text-shadow:0 0 6px #03060C,0 0 14px #03060C,0 0 24px #03060C}
+.burn .caps span:nth-child(1){grid-column:2}.burn .caps span{padding:0 4px}
+.burn .caps b{display:block;font:400 clamp(20px,1.9vw,30px)/1.15 Kurale,Georgia,serif;color:#F6C98A;margin-top:4px}
+@media(max-width:820px){.burn .caps{position:static;display:flex;flex-direction:column;gap:12px;text-align:left;padding:0 20px 16px}.burn .caps span{padding:0}.burn .caps b{display:inline;font:inherit;font-weight:800;margin:0 0 0 .3em}}
 .ps{border:1.5px dashed #D9CCB6;border-radius:22px;padding:clamp(20px,2.4vw,32px)}
 @media(max-width:820px){.wide{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%)}.big{font-size:30px;text-align:left}.burn .trio{flex-direction:column;align-items:flex-start;padding:0 20px}.txt{font-size:19px}}
 </style>
@@ -176,8 +176,8 @@ body{margin:0;background:#F7F1E6}
 <section class="burn">
 <p class="rise big">Во всех трёх сценариях севаки выгорают</p>
 <div class="bw">
-<div class="caps"><span>без Визионера —<b>от бессмысленности</b></span><span>без Руководителя —<b>от хаоса</b></span><span>без Заботника —<b>от эмоционального одиночества</b></span></div>
-<img loading="lazy" decoding="async" src="img/burnout.webp?v=6" alt="Три догоревшие свечи на тёмной деревянной полке, над ними вьётся дым">
+<div class="caps"><span>без Визионера —<b>от бессмысленности</b></span><span>без Руководителя —<b>от хаоса</b></span><span>без Заботника —<b>от эмоционального одиночества</b></span></div>
+<img loading="lazy" decoding="async" src="img/burnout.webp?v=7" alt="Три догоревшие свечи на тёмной деревянной полке, над ними вьётся дым">
 </div>
 </section>
 <section class="sp rev">
