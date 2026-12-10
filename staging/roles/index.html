@@ -54,16 +54,17 @@ body{margin:0;background:#F7F1E6}
 .burn .trio{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 40px;margin:clamp(20px,2.5vw,36px) auto 0;padding:0 20px;font:600 clamp(18px,1.4vw,22px)/1.4 Nunito,system-ui,sans-serif;color:#CFC6B8}
 .burn .trio b{color:#F6C98A;font-weight:800}
 .burn img{display:block;width:100%;max-width:1300px;height:auto;margin:clamp(24px,3vw,48px) auto 0}
-.hero2{overflow:hidden;padding:clamp(56px,7vw,104px) 0 0;text-align:center}
-.h2t{max-width:1100px;margin:0 auto;padding:0 max(5vw,20px)}
-.h2k{display:block;font:800 clamp(16px,1.3vw,20px)/1.3 Nunito,system-ui,sans-serif;color:#B85A22;margin-bottom:clamp(12px,1.4vw,20px)}
-.hero2 h1{margin:0;font:400 clamp(48px,6vw,96px)/1 Kurale,Georgia,serif;color:#1B2440}
-.h2d{margin:clamp(8px,1vw,14px) 0 0;font:400 clamp(26px,2.8vw,44px)/1.2 Kurale,Georgia,serif;color:#1B2440;text-wrap:balance}
-.h2d b{font-weight:400}
-.h2i{display:block;width:100%;max-width:1440px;height:auto;margin:clamp(20px,3vw,44px) auto 0;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 85%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 85%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+.hero2{position:relative;overflow:hidden;display:flex;flex-direction:column;height:max(600px,100svh);padding-top:clamp(32px,4.5vw,72px);box-sizing:border-box;text-align:center}
+.h2t{flex:none;max-width:1100px;margin:0 auto;padding:0 max(5vw,20px)}
+.h2k{display:block;font:800 clamp(16px,1.3vw,20px)/1.3 Nunito,system-ui,sans-serif;color:#B85A22;margin-bottom:clamp(10px,1.2vw,18px)}
+.hero2 h1{margin:0;font:400 clamp(48px,5.6vw,92px)/1 Kurale,Georgia,serif;color:#1B2440}
+.h2d{margin:clamp(6px,.8vw,12px) 0 0;font:400 clamp(26px,2.6vw,42px)/1.2 Kurale,Georgia,serif;color:#1B2440;text-wrap:balance}
+.h2i{flex:1 1 0;min-height:0;display:block;width:100%;max-width:1440px;margin:clamp(12px,2vw,28px) auto 0;object-fit:cover;object-position:50% 78%;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 9%,#000 82%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
+.hero2 .hint{position:absolute;left:0;right:0;bottom:18px;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 15px/1 Nunito,system-ui,sans-serif;color:#1B2440}
 .scn{margin:0 0 14px;font:400 clamp(30px,2.6vw,42px)/1.05 Kurale,Georgia,serif}
 .burn img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 90%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
-@media(max-width:820px){.hero2{text-align:left;padding-top:40px}.hero2 h1{font-size:46px}.h2d{font-size:27px}.h2i{margin-top:16px}}
+@media(max-width:820px){.hero2{height:auto;text-align:left;padding-top:40px}.hero2 h1{font-size:46px}.h2d{font-size:27px}.h2i{flex:none;height:auto;margin-top:16px}}
+@media(min-width:821px){.art{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}.sp.rev .art{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}}
 .ps{border:1.5px dashed #D9CCB6;border-radius:22px;padding:clamp(20px,2.4vw,32px)}
 @media(max-width:820px){.wide{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%)}.big{font-size:30px;text-align:left}.burn .trio{flex-direction:column;align-items:flex-start;padding:0 20px}.txt{font-size:19px}}
 </style>
@@ -79,7 +80,8 @@ body{margin:0;background:#F7F1E6}
 <h1>Какой вы лидер:</h1>
 <p class="h2d">Визионер, Руководитель или Заботник?</p>
 </div>
-<img class="h2i" src="img/hero.webp" alt="Палуба корабля: пингвин-визионер смотрит в подзорную трубу, пингвин-руководитель у доски со стикерами объясняет команде, пингвин-заботник укрывает пледом расстроенного пингвина">
+<img class="h2i" src="img/hero.webp" alt="Палуба корабля: пингвин-Визионер смотрит в подзорную трубу, пингвин-Руководитель у доски со стикерами объясняет команде, пингвин-Заботник укрывает пледом расстроенного пингвина">
+<div class="hint" aria-hidden="true">листайте<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B85A22" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></div>
 </section>
 
 <section style="padding: clamp(32px, 5vw, 72px) 0 clamp(16px, 2vw, 32px)">
@@ -100,7 +102,7 @@ body{margin:0;background:#F7F1E6}
 </section>
 <div class="sep"></div>
 <section class="sp rev">
-<img loading="lazy" decoding="async" class="art" src="img/cards.webp" alt="Три карточки: пингвин-визионер на носу корабля смотрит на остров, пингвин-руководитель с чертежом среди работающей команды, пингвин-заботник наливает чай пингвину под пледом">
+<img loading="lazy" decoding="async" class="art" src="img/cards.webp" alt="Три карточки: пингвин-Визионер на носу корабля смотрит на остров, пингвин-Руководитель с чертежом среди работающей команды, пингвин-Заботник наливает чай пингвину под пледом">
 <div class="rise">
 <h2 class="ttl long">В вайшнавских проектах просматриваются 3 роли лидеров:</h2>
 <ul class="lst">
@@ -116,9 +118,9 @@ body{margin:0;background:#F7F1E6}
 <div class="rise">
 <h2 class="ttl long">Это хорошо ложится на мотивацию 3.0 по книге «Драйв» Дэниеля Пинка:</h2>
 <ul class="lst">
-<li><b>быть частью чего-то большего</b> — визионер соединяет команду с этим пониманием через смыслы</li>
-<li><b>автономность</b> — руководитель создаёт среду, в которой каждый может раскрыть свой потенциал</li>
-<li><b>мастерство</b> — заботник помогает севакам лучше понять свою природу и как её применить на проекте</li>
+<li><b>быть частью чего-то большего</b> — Визионер соединяет команду с этим пониманием через смыслы</li>
+<li><b>автономность</b> — Руководитель создаёт среду, в которой каждый может раскрыть свой потенциал</li>
+<li><b>мастерство</b> — Заботник помогает севакам лучше понять свою природу и как её применить на проекте</li>
 </ul>
 </div>
 </section>
@@ -142,7 +144,7 @@ body{margin:0;background:#F7F1E6}
 <section class="sp">
 <img loading="lazy" decoding="async" class="art" src="img/no-visionary.webp" alt="Лодка с гребущими пингвинами ходит по кругу в тумане, в центре круга на воде плавает подзорная труба">
 <div class="rise">
-<h3 class="scn" style="color:#E8833A">Нет визионера</h3>
+<h3 class="scn" style="color:#E8833A">Нет Визионера</h3>
 <p class="txt">Команда эффективно делает непонятно что. Люди чувствуют заботу, но деморализованы бессмысленной тратой энергии.</p>
 </div>
 </section>
@@ -150,7 +152,7 @@ body{margin:0;background:#F7F1E6}
 <section class="sp rev">
 <img loading="lazy" decoding="async" class="art" src="img/no-manager.webp" alt="Пингвины-матросы спорят на палубе и смотрят на сияющий остров, лидер сидит на бочке, держится за голову, из-под шапки валит пар">
 <div class="rise">
-<h3 class="scn" style="color:#3D7FB8">Нет руководителя</h3>
+<h3 class="scn" style="color:#3D7FB8">Нет Руководителя</h3>
 <p class="txt">Команда вдохновлена, понимает смысл и каждый чувствует, что его ценят как преданного. При этом севаки постоянно «влипают» в конфликты из-за зависших задач и ошибок коммуникации.</p>
 <p class="txt">Горизонтальные связи слабые, лидер — процессор команды.</p>
 </div>
@@ -159,7 +161,7 @@ body{margin:0;background:#F7F1E6}
 <section class="sp">
 <img loading="lazy" decoding="async" class="art" src="img/no-carer.webp" alt="Лидер с планшетом отчитывает пингвина, над которым висит личная грозовая туча, тот закрыл лицо капюшоном. Остальные работают по чек-листам">
 <div class="rise">
-<h3 class="scn" style="color:#6FA36B">Нет заботника</h3>
+<h3 class="scn" style="color:#6FA36B">Нет Заботника</h3>
 <p class="txt">Команда вдохновлена и эффективно продвигается к целям, но отношения напряжённые и формальные. Их личные проблемы никого не интересуют, и наступает момент, когда лидер несправедливо наезжает за невыполненную задачу.</p>
 <p class="txt">Несправедливо, потому что у севака тяжёлая ситуация в личной жизни, а в проекте её не учли. Он замыкается.</p>
 </div>
@@ -202,7 +204,7 @@ body{margin:0;background:#F7F1E6}
 <div class="rise">
 <div class="ps">
 <span class="kick">P.S.</span>
-<p class="txt">Это не индульгенция к невыполнению функций одной из ролей из серии «я же не заботник! Значит 1-1 встречи проводить не буду».</p>
+<p class="txt">Это не индульгенция к невыполнению функций одной из ролей из серии «я же не Заботник! Значит 1-1 встречи проводить не буду».</p>
 <p class="txt">Вы должны иметь опыт и навыки во всех трёх ролях, но доводить до мастерства 1 или 2. Если нет партнёра, то вы тянете все 3 роли</p>
 </div>
 </div>
