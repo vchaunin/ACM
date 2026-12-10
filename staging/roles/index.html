@@ -65,6 +65,7 @@ body{margin:0;background:#F7F1E6}
 .burn img{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0%,#000 8%,#000 100%),linear-gradient(90deg,transparent 0%,#000 5%,#000 95%,transparent 100%);mask-composite:intersect}
 @media(max-width:820px){.hero2{height:auto;text-align:left;padding-top:40px}.hero2 h1{font-size:46px}.h2d{font-size:27px}.h2i{flex:none;height:auto;margin-top:16px}}
 @media(min-width:821px){.art{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}.sp.rev .art{-webkit-mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(270deg,transparent 0%,#000 4%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 7%,#000 93%,transparent 100%)}}
+#acm-nav .an-h{display:none}#acm-nav{margin-top:clamp(28px,3vw,44px)!important}
 .ps{border:1.5px dashed #D9CCB6;border-radius:22px;padding:clamp(20px,2.4vw,32px)}
 @media(max-width:820px){.wide{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 6%,#000 92%,transparent 100%)}.big{font-size:30px;text-align:left}.burn .trio{flex-direction:column;align-items:flex-start;padding:0 20px}.txt{font-size:19px}}
 </style>
@@ -195,7 +196,7 @@ body{margin:0;background:#F7F1E6}
 <img loading="lazy" decoding="async" class="wide" width="1344" height="724" src="img/not-mine.webp" alt="Пингвин в огромной треуголке и мундире не по размеру потеет над подзорной трубой, матросы смущённо переглядываются" style="margin-top: clamp(24px, 3vw, 48px)">
 </section>
 <div class="sep" style="margin-top: clamp(40px, 5vw, 80px)"></div>
-<section class="sp rev" style="padding-top: clamp(40px, 5vw, 80px); padding-bottom: clamp(40px, 5vw, 80px)">
+<section class="sp rev" style="padding-top: clamp(32px, 4vw, 64px)">
 <img loading="lazy" decoding="async" class="art" src="img/ps.webp" alt="На закате пингвин в капитанском мундире обнимает плачущего пингвина в пледе, подзорная труба лежит рядом на палубе">
 <div class="rise">
 <h2 class="ttl">Это не индульгенция</h2>
@@ -204,14 +205,14 @@ body{margin:0;background:#F7F1E6}
 </div>
 </section>
 
-<section style="padding: clamp(56px, 8vw, 120px) 0 0">
+<section style="padding: clamp(24px, 3vw, 48px) 0 0">
 <p class="rise big">Ваша задача, как лидеров — найти свои роли</p>
 <p class="rise txt" style="max-width: 720px; margin: clamp(20px, 2.4vw, 32px) auto 0; padding: 0 max(5vw, 20px); text-align: center; font-size: clamp(19px, 1.5vw, 24px)">Это и будет служение по дхарме, которое наполняет вас и радует всех окружающих. На оставшиеся роли найти партнёров.</p>
 <img loading="lazy" decoding="async" class="wide" width="1344" height="724" src="img/doors.webp" alt="Пингвин в шапке стоит перед тремя дверями с табличками «Визионер», «Руководитель», «Заботник»" style="margin-top: clamp(24px, 3vw, 48px)">
 </section>
-<section style="padding: clamp(24px, 3vw, 48px) max(5vw, 20px) clamp(96px, 14vw, 220px); text-align: center">
-<p style="margin: 0 auto; max-width: 640px; font: 600 clamp(19px, calc(0.7vw + 12px), 24px)/1.45 Nunito, system-ui, sans-serif; color: #2A2622; text-wrap: balance">Прочитайте про каждую роль и пройдите тесты: так станет видно, где ваша роль, а где нужен партнёр.</p>
-<div id="acm-nav" data-current="page-roles" data-title="Найдите свою роль" style="max-width:960px;margin-left:auto;margin-right:auto"></div>
+<section style="padding: clamp(24px, 3vw, 48px) max(5vw, 20px) clamp(56px, 7vw, 112px); text-align: center">
+<p class="rise" style="margin: 0 auto; max-width: 1000px; font: 400 clamp(30px, 3.4vw, 52px)/1.14 Kurale, Georgia, serif; color: #1B2440; text-wrap: balance">Прочитайте про каждую роль и пройдите тесты: так станет видно, где ваша роль, а где нужен партнёр</p>
+<div id="acm-nav" data-current="page-roles" style="max-width:960px;margin-left:auto;margin-right:auto"></div>
 </section>
 
 <footer style="border-top: 1px solid #E2D6C2">
