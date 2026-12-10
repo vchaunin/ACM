@@ -113,11 +113,14 @@ def sec_pages(base, b):
                         st = pg.request.get(l.split('#')[0]).status
                         if st >= 400: rep.fail(S, f'{name}: ссылка из «Трёх ролей» {l} → {st}')
             if pg_path in C.ROLE_PAGES and vpn == 'mac':
-                if pg.locator('a[href="#acm-nav"]').count():
-                    pg.evaluate('window.scrollTo(0,0)'); pg.click('a[href="#acm-nav"]'); pg.wait_for_timeout(700)
-                    top = pg.evaluate("document.getElementById('acm-nav').getBoundingClientRect().top")
-                    if not (0 <= top < 300): rep.fail(S, f'{name}: «Три роли лидера» на обложке не довела до блока (top={top:.0f})')
-                else: rep.fail(S, f'{name}: нет ссылки «Три роли лидера» на обложке')
+                crumb = pg.locator('.hero-t a[href="../roles/"]')
+                if crumb.count():
+                    st = pg.request.get(crumb.first.evaluate('a=>a.href')).status
+                    if st >= 400: rep.fail(S, f'{name}: «Три роли лидера» на обложке ведёт на несуществующий обзор ({st})')
+                else: rep.fail(S, f'{name}: нет ссылки «Три роли лидера» на обзор на обложке')
+            if pg_path in C.NAV_PAGES and pg_path != 'roles/':
+                if not pg.locator('#acm-nav a.an-wide[href$="roles/"]').count():
+                    rep.fail(S, f'{name}: в «Трёх ролях лидера» нет карточки обзора')
             # внутренние ссылки
             for href in pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.includes('127.0.0.1'))"):
                 u = href.split('#')[0]

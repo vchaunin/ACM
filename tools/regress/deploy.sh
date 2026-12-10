@@ -6,7 +6,7 @@
 # Коммит и отправку делает тот, кто запускает (скрипт только готовит изменения и ставит отметку после коммита).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-SITE_DIRS="manager visionary quizzes assets cookies privacy"
+SITE_DIRS="roles manager visionary quizzes assets cookies privacy"
 SITE_FILES="index.html"
 
 case "${1:-deploy}" in
