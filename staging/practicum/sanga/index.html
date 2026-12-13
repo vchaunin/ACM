@@ -482,7 +482,7 @@ function renderLeader(){
  const acts=$('ldActions');acts.innerHTML='';
  if(!L.closed){
   $('ldState').innerHTML='Тест открыт до <b>'+fmtDate(L.deadline)+'</b>';
-  $('ldNote').textContent='Пока тест открыт, видно только число ответивших: так никто не сможет догадаться, кто что ответил. Статистика откроется после завершения';
+  $('ldNote').textContent='Пока тест открыт, видно только число ответивших: так никто не сможет догадаться, кто что ответил. Статистика откроется после завершения. Число ответивших обновляется само раз в минуту';
   const b=document.createElement('button');b.className='btn sm';b.textContent='Завершить тест сейчас';b.disabled=L.n<MIN_N;
   b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Да, завершить: больше никто не сможет ответить';return}
    b.disabled=true;await api('close',{key:KEY});L=await api('leader',{key:KEY});renderLeader()};
@@ -509,6 +509,7 @@ function renderLeader(){
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#report .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
  const ac=$('aiCopy');if(ac)ac.onclick=async()=>{try{await navigator.clipboard.writeText($('aiText').textContent);$('aiToast').textContent='Промпт скопирован. Вставьте его в новый чат с ИИ-ассистентом'}catch(e){$('aiToast').textContent='Не получилось скопировать: откройте «Посмотреть промпт» и скопируйте вручную'}};
  demoPanel();
+ startPoll();
 }
 
 function printReport(){
@@ -697,7 +698,22 @@ function initExample(){
  const ac=$('aiCopy');if(ac)ac.onclick=async()=>{try{await navigator.clipboard.writeText($('aiText').textContent);$('aiToast').textContent='Промпт скопирован'}catch(e){$('aiToast').textContent='Не получилось скопировать'}};
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#exReport .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
 }
+// ===== Автообновление числа ответивших (раз в минуту, пока тест открыт) =====
+const POLL_MS=60000;let poll=null;
+function stopPoll(){if(poll){clearInterval(poll);poll=null}}
+function startPoll(){stopPoll();if(L&&KEY&&!L.closed)poll=setInterval(refreshLeader,POLL_MS)}
+async function refreshLeader(){
+ if(!KEY||!L||L.closed||document.hidden||!$('leader').classList.contains('on'))return;
+ let r;try{r=await api('leader',{key:KEY})}catch(e){return}
+ if(r.closed!==L.closed){L=r;const y=scrollY;renderLeader();scrollTo(0,y);return}
+ if(r.n===L.n)return;
+ L=r;$('ldCount').textContent=r.n;$('ldCountL').textContent=r.n<=r.size?'ответили из '+r.size:'ответили';
+ const b=$('ldActions').querySelector('button');if(b&&!b.dataset.sure)b.disabled=r.n<MIN_N;
+ const hint=$('ldActions').querySelector('span');if(hint&&r.n>=MIN_N)hint.remove();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshLeader()});
 function route(){
+ stopPoll();
  const old=document.querySelector('.demo');if(old&&!/^#r=/.test(location.hash))old.remove();
  const h=location.hash.slice(1),m=h.match(/^([tr])=([A-Za-z0-9]+)/);
  if(h==='example')return initExample();
