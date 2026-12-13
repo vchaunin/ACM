@@ -43,6 +43,9 @@ a{color:inherit}
 .card h3{margin-bottom:10px}
 .card.sun{background:light-dark(color-mix(in srgb,var(--sun) 18%,#fff),var(--paper));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--sun) 60%,transparent)}
 .card.inv{background:var(--ink);color:var(--bg)}
+.prev .par{padding:8px 0;border:0}.prev .par .name span:first-child{font-size:23px}
+.prev-sum{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:light-dark(color-mix(in srgb,var(--sun) 18%,#fff),#2d4f78);font-weight:600;font-size:15.5px}
+.prev-list{margin:16px 0 18px;padding-left:1.2em;display:grid;gap:4px}
 .card.inv .muted{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
 .card.inv .btn{background:var(--sun);color:#1d2b5a}
 .card.inv .toast{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
@@ -154,6 +157,21 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
    <li><span>Через 7 дней тест завершается для всех, даже для тех, кто не успел ответить. Мы присылаем вам письмо с результатами</span></li>
   </ol>
  </div>
+ <div class="card prev">
+  <h3>Что вы получите</h3>
+  <p class="small muted">Пример на вымышленной команде из 6 преданных</p>
+  <div id="prevBars"></div>
+  <div class="legend"><span><i></i>команда</span><span><i class="p"></i>ваши ответы</span></div>
+  <p class="prev-sum" id="prevSum"></p>
+  <ul class="prev-list">
+   <li>Профиль команды по 5 параметрам и шаги для каждого</li>
+   <li>Где ваш взгляд расходится с командой и что это значит</li>
+   <li>Тревожные сигналы, которые не видны в средних цифрах</li>
+   <li>Вопросы для встречи с командой и промпт для разбора с ИИ</li>
+   <li>Отчёт можно скачать в PDF</li>
+  </ul>
+  <div class="row"><a class="btn ghost sm" href="#example">Посмотреть весь пример отчёта</a></div>
+ </div>
  <form class="card" id="createForm" novalidate>
   <h3>Создать тест для команды</h3>
   <div class="field"><label for="fLeader">Ваше имя</label><input type="text" id="fLeader" autocomplete="name" required placeholder="Например, Мадхава дас"></div>
@@ -235,6 +253,15 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
   <div class="row"><button class="btn sm" id="inMine">Посмотреть мой результат</button><button class="btn sm ghost" id="inRetake">Это не я, пройти тест</button></div>
  </div>
  <div class="row" style="margin-top:26px"><button class="btn" id="inStart">Начать</button></div>
+</section>
+
+<!-- ПРИМЕР ОТЧЁТА -->
+<section class="screen" id="example">
+ <div class="kick">Пример отчёта · вымышленная команда, вымышленные ответы</div>
+ <h1>Кухня храма</h1>
+ <p class="lead">Так выглядит страница лидера, когда тест завершился: 5 преданных ответили, лидер тоже прошёл тест</p>
+ <div id="exReport"></div>
+ <div class="row" style="margin-top:26px"><a class="btn" href="#">Создать тест для своей команды</a></div>
 </section>
 
 <!-- Сообщение (ссылка не найдена, замер закрыт и т. п.) -->
@@ -424,7 +451,7 @@ document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))r
 
 // ===== Лидер: создание =====
 function initCreate(){
- show('create');
+ show('create');renderPreview();
 }
 $('createForm').addEventListener('submit',async e=>{e.preventDefault();
  const x={leader:$('fLeader').value.trim(),team:$('fTeam').value.trim(),email:$('fEmail').value.trim(),size:$('fSize').value.trim()};
@@ -625,9 +652,25 @@ function demoPanel(){
 }
 
 // ===== Маршрутизация =====
+// ===== Пример для лидера (вымышленные ответы) =====
+const EX={team:'Кухня храма',size:6,pred:[3,3,2,3,2,3,2,3,3,3,3,3,3,3],
+ rows:[[3,2,2,3,2,3,2,3,3,3,3,2,3,3],[2,1,1,1,1,2,1,2,2,2,2,0,2,2],[1,0,0,0,1,0,1,1,1,1,0,0,1,4],[0,0,0,1,1,1,1,2,1,2,4,0,4,4],[2,2,1,2,1,1,0,1,0,1,1,1,1,1]]};
+function renderPreview(){
+ const st=aggregate(EX.rows),pp=personPcts(EX.pred);
+ $('prevBars').innerHTML=P.map((x,j)=>{const v=st.params[j],l=lvOf(v);return '<div class="par"><div class="name"><span>'+esc(x.n)+'</span><span class="val"><b>'+v+'%</b><span class="lvl l'+l+'">'+LV[l]+'</span></span></div><div class="track"><i data-w="'+v+'"></i><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span><span class="pred" style="left:'+pp[j]+'%"></span></div></div>'}).join('');
+ $('prevSum').textContent=gapSummary(st.params,pp)[0];
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#prevBars .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
+}
+function initExample(){
+ L={team:EX.team,size:EX.size,n:EX.rows.length,pred:EX.pred};
+ $('exReport').innerHTML=reportHtml(aggregate(EX.rows),personPcts(EX.pred));show('example');
+ const ac=$('aiCopy');if(ac)ac.onclick=async()=>{try{await navigator.clipboard.writeText($('aiText').textContent);$('aiToast').textContent='Промпт скопирован'}catch(e){$('aiToast').textContent='Не получилось скопировать'}};
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#exReport .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
+}
 function route(){
  const old=document.querySelector('.demo');if(old&&!/^#r=/.test(location.hash))old.remove();
  const h=location.hash.slice(1),m=h.match(/^([tr])=([A-Za-z0-9]+)/);
+ if(h==='example')return initExample();
  if(!m)return initCreate();
  if(m[1]==='t')return initMember(m[2]);
  return initLeader(m[2]);
