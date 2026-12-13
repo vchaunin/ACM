@@ -13,7 +13,7 @@
 Маршруты (через #, чтобы коды не уходили на сервер и в аналитику):
   без #        — лидер создаёт тест для своей команды
   #t=КОД       — севак проходит тест по ссылке команды
-  #r=КЛЮЧ      — страница лидера: ссылка для команды, прогноз, статистика
+  #r=КЛЮЧ      — страница лидера: ссылка для команды, тест лидера, статистика
 */
 :root{color-scheme:light dark;
 --bg:light-dark(#fbf9f4,#141b31);--paper:light-dark(#ffffff,#1c2542);--ink:light-dark(#1d2b5a,#eef0f7);--soft:light-dark(#5a6488,#a9b1cc);
@@ -159,7 +159,7 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
  <p class="lead">Эти ссылки мы отправили вам на почту. Сохраните письмо: по второй ссылке вы будете смотреть статистику.</p>
  <div class="card sun">
   <h3>1. Ссылка для команды</h3>
-  <p class="small muted">Отправьте её только преданным вашей команды. Не проходите тест по ней сами: для вас есть прогноз.</p>
+  <p class="small muted">Отправьте её только преданным вашей команды. Не проходите тест по ней сами: свой тест вы пройдёте на странице команды.</p>
   <div class="link"><code id="cdTeamLink"></code><button class="btn sm" data-copy="cdTeamLink">Копировать</button></div>
   <p style="margin-top:18px"><b>Текст-приглашение для чата</b></p>
   <div class="link"><code id="cdInvite"></code><button class="btn sm" data-copy="cdInvite">Копировать</button></div>
@@ -167,7 +167,7 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
  </div>
  <div class="card">
   <h3>2. Ваша страница команды</h3>
-  <p class="small muted">Только для вас. Здесь прогноз, число ответивших и статистика. Никому её не пересылайте.</p>
+  <p class="small muted">Только для вас. Здесь ваш тест, число ответивших и статистика. Никому её не пересылайте.</p>
   <div class="link"><code id="cdLeaderLink"></code><button class="btn sm" data-copy="cdLeaderLink">Копировать</button></div>
   <div class="row" style="margin-top:18px"><a class="btn" id="cdGo" href="#">Открыть страницу команды</a></div>
  </div>
@@ -224,7 +224,7 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
  <p class="lead" id="msgP"></p>
 </section>
 
-<!-- ВОПРОСЫ (и для севака, и для прогноза лидера) -->
+<!-- ВОПРОСЫ (и для севака, и для теста лидера) -->
 <section class="screen" id="quiz">
  <div class="top"><button class="back" id="qBack" type="button">← Назад</button><div class="bar"><i id="qBar"></i></div><span class="count" id="qCount"></span></div>
  <div class="q" id="q"></div>
@@ -376,12 +376,12 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
  const el=$(b.dataset.copy),toast=b.closest('.card').querySelector('.toast');
  try{await navigator.clipboard.writeText(el.textContent);if(toast)toast.textContent='Скопировано'}catch(err){if(toast)toast.textContent='Не получилось скопировать, выделите текст вручную'}});
 
-// ===== Опросник (общий для севака и прогноза лидера) =====
+// ===== Опросник (общий для севака и теста лидера) =====
 let ans=[],qi=0,mode='member',onDone=null,lock=false;
 function startQuiz(m,done){mode=m;onDone=done;ans=new Array(Q.length).fill(null);qi=0;show('quiz');renderQ()}
 function renderQ(){
  const q=Q[qi];$('qBar').style.width=(qi/Q.length*100)+'%';$('qCount').textContent=(qi+1)+' из '+Q.length;$('qBack').disabled=qi===0;
- $('q').innerHTML=(mode==='predict'?'<span class="predict-note">Прогноз: как ответит большинство вашей команды?</span><br>':'')+
+ $('q').innerHTML=(mode==='predict'?'<span class="predict-note">Тест лидера: отвечайте так, как видите свою команду вы</span><br>':'')+
   '<span class="sect">'+esc(P[q.p].n)+'</span><h2>'+esc(q.t)+'</h2>'+(qi<3?'<p class="qhint">Если сомневаетесь, знаете ли вы что-то, считайте, что не знаете</p>':'<div style="height:22px"></div>')+
   '<div class="opts">'+q.o.map((o,j)=>'<button class="opt'+(o[0]===null?' flag':'')+(ans[qi]===j?' sel':'')+'" data-v="'+j+'">'+esc(o[1])+'</button>').join('')+'</div>';
 }
@@ -440,11 +440,11 @@ function renderLeader(){
   $('ldState').innerHTML='<b>Тест завершён.</b> Ниже статистика команды.';
   $('ldNote').textContent='Ответы отдельных людей не показываются никому, только общая картина.';
  }
- // прогноз
+ // тест лидера
  const pc=$('ldPredCard');
- if(L.pred){pc.innerHTML='<h3>Ваш прогноз сохранён</h3><p class="muted" style="margin-bottom:0">'+(L.stats?'Ниже он показан чёрной чертой рядом с результатом команды.':'Когда откроется статистика, вы увидите его рядом с результатом команды.')+'</p>'}
- else if(L.stats){pc.innerHTML='<h3>Прогноз</h3><p class="muted">Вы не прошли прогноз. Можно пройти и сейчас, но честнее, пока не смотрели статистику ниже.</p><button class="btn sm" id="ldPred">Пройти прогноз</button>'}
- else pc.innerHTML='<h3>Ваш прогноз</h3><p>Ответьте на те же 14 вопросов так, как, по-вашему, ответит большинство вашей команды. Это 3 минуты. Ваши ответы не смешиваются с ответами команды.</p><p class="muted small">Разрыв между прогнозом и реальностью часто говорит больше, чем сами ответы.</p><button class="btn" id="ldPred">Пройти прогноз</button>';
+ if(L.pred){pc.innerHTML='<h3>Ваш тест пройден</h3><p class="muted" style="margin-bottom:0">'+(L.stats?'Ниже ваши ответы показаны чёрной чертой рядом с результатом команды.':'Когда откроется статистика, вы увидите свои ответы рядом с результатом команды.')+'</p>'}
+ else if(L.stats){pc.innerHTML='<h3>Ваш тест</h3><p class="muted">Вы не прошли тест. Можно пройти и сейчас, но честнее, пока не смотрели статистику ниже.</p><button class="btn sm" id="ldPred">Пройти тест</button>'}
+ else pc.innerHTML='<h3>Ваш тест</h3><p>Пройдите те же 14 вопросов, что и команда, и ответьте так, как видите команду вы. Это 3 минуты. Ваши ответы не смешиваются с ответами команды.</p><p class="muted small">Разрыв между вашим взглядом и взглядом команды часто говорит больше, чем сами ответы.</p><button class="btn" id="ldPred">Пройти тест</button>';
  const pb=$('ldPred');if(pb)pb.onclick=()=>startQuiz('predict',async a=>{await api('predict',{key:KEY,answers:a});L=await api('leader',{key:KEY});renderLeader()});
  // ссылка
  $('ldLinkCard').hidden=L.closed;$('ldTeamLink').textContent=teamUrl(L.code);$('ldInvite').textContent=invite(L.team,L.deadline)+teamUrl(L.code);
@@ -463,11 +463,11 @@ function profileOf(p){
 function reportHtml(s,pred){
  const p=s.params,low=p.map((x,j)=>[x,j]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0])[0][1];
  let h='<div class="card"><h2>Профиль команды</h2><p class="muted small">Ответили '+s.n+'. Процент — среднее по всем ответившим. Уровни: до 40% — зона роста, 40–69% — есть основа, от 70% — сильная сторона.</p>';
- if(pred)h+='<div class="legend"><span><i></i>команда</span><span><i class="p"></i>ваш прогноз</span></div>';
+ if(pred)h+='<div class="legend"><span><i></i>команда</span><span><i class="p"></i>ваши ответы</span></div>';
  h+=P.map((pp,j)=>{const v=p[j];if(v===null)return '';const l=lvOf(v),pv=pred?pred[j]:null;
-  let gap='';if(pv!==null&&pv!==undefined&&Math.abs(pv-v)>=20)gap='<p class="step">Вы ожидали '+pv+'%, команда показала '+v+'%. '+(pv>v?'Команда видит это хуже, чем вы.':'Команда видит это лучше, чем вы.')+'</p>';
+  let gap='';if(pv!==null&&pv!==undefined&&Math.abs(pv-v)>=20)gap='<p class="step">У вас '+pv+'%, у команды '+v+'%. '+(pv>v?'Команда видит это хуже, чем вы.':'Команда видит это лучше, чем вы.')+'</p>';
   return '<div class="par"><div class="name"><span>'+esc(pp.n)+'</span><span class="val"><b>'+v+'%</b><span class="lvl l'+l+'">'+LV[l]+'</span></span></div>'+
-  '<div class="track"><i data-w="'+v+'"></i><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span>'+(pv!==null&&pv!==undefined?'<span class="pred" style="left:'+pv+'%" title="Ваш прогноз: '+pv+'%"></span>':'')+'</div>'+
+  '<div class="track"><i data-w="'+v+'"></i><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span>'+(pv!==null&&pv!==undefined?'<span class="pred" style="left:'+pv+'%" title="Ваши ответы: '+pv+'%"></span>':'')+'</div>'+
   '<p>'+esc(pp.team[l])+'</p><p class="step"><b>Шаг:</b> '+esc(pp.tstep[l])+'</p>'+gap+'</div>'}).join('')+'</div>';
  // отдельные наблюдения
  const notes=[];
@@ -493,7 +493,7 @@ function reportHtml(s,pred){
  h+='<div class="card"><details class="dist"><summary>Ответы по каждому вопросу</summary>'+Q.map((q,i)=>{const o=s.qs[i];
   if(!o.dist)return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b><span class="muted">Чувствительный вопрос. Ответили на 0–1 балл: '+o.low+'.</span></div>';
   const mx=Math.max(1,...o.dist),pi=pred?L.pred[i]:-1;
-  return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b>'+q.o.map((x,j)=>'<div class="dr"><span>'+esc(x[1])+(j===pi?' · <i>ваш прогноз</i>':'')+'</span><span class="t"><i style="width:'+(o.dist[j]/mx*100)+'%"></i></span><span>'+o.dist[j]+'</span></div>').join('')+'</div>'}).join('')+'</details></div>';
+  return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b>'+q.o.map((x,j)=>'<div class="dr"><span>'+esc(x[1])+(j===pi?' · <i>ваш ответ</i>':'')+'</span><span class="t"><i style="width:'+(o.dist[j]/mx*100)+'%"></i></span><span>'+o.dist[j]+'</span></div>').join('')+'</div>'}).join('')+'</details></div>';
  return h;
 }
 
