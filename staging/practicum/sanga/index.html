@@ -20,6 +20,7 @@
 --line:light-dark(#e6e1d4,#2c3658);--sun:light-dark(#f2a71b,#f5b947);--warm:light-dark(#b85a22,#f0a070);
 --hl:light-dark(#fbe089,#6b5a1e);--hl2:light-dark(#bfdcf4,#2d4f78);--hl3:light-dark(#f8c8cf,#6e3443);--ok:light-dark(#cfe6c8,#2f5132)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
@@ -433,7 +434,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy
 
 // ===== Опросник (общий для севака и теста лидера) =====
 let ans=[],qi=0,mode='member',onDone=null,lock=false;
-function startQuiz(m,done){const dp=document.querySelector('.demo');if(dp)dp.remove();mode=m;onDone=done;ans=new Array(Q.length).fill(null);qi=0;show('quiz');renderQ()}
+function startQuiz(m,done){lock=false;const dp=document.querySelector('.demo');if(dp)dp.remove();mode=m;onDone=done;ans=new Array(Q.length).fill(null);qi=0;show('quiz');renderQ()}
 function renderQ(){
  const q=Q[qi];$('qBar').style.width=(qi/Q.length*100)+'%';$('qCount').textContent=(qi+1)+' из '+Q.length;$('qBack').disabled=qi===0;
  $('q').innerHTML=(mode==='predict'?'<span class="predict-note">Тест лидера: отвечайте так, как видите свою команду вы</span><br>':'')+
@@ -441,7 +442,7 @@ function renderQ(){
   '<div class="opts">'+q.o.map((o,j)=>'<button class="opt'+(o[0]===null?' flag':'')+(ans[qi]===j?' sel':'')+'" data-v="'+j+'">'+esc(mode==='predict'&&q.lo?q.lo[j]:o[1])+'</button>').join('')+'</div>';
 }
 $('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock)return;ans[qi]=+b.dataset.v;b.classList.add('sel');lock=true;
- setTimeout(()=>{lock=false;if(qi<Q.length-1){qi++;renderQ()}else onDone(ans.slice())},220)});
+ setTimeout(()=>{if(qi<Q.length-1){lock=false;qi++;renderQ()}else onDone(ans.slice())},220)}); // на последнем вопросе lock не снимаем: ответ уходит один раз
 $('qBack').addEventListener('click',()=>{if(qi>0&&!lock){qi--;renderQ()}});
 document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))return;const n=parseInt(e.key,10),bs=$('q').querySelectorAll('.opt');if(n>=1&&n<=bs.length)bs[n-1].click()});
 
@@ -461,7 +462,7 @@ $('createForm').addEventListener('submit',async e=>{e.preventDefault();
   $('cdTitle').textContent='Тест для команды «'+x.team+'» создан';
   $('cdTeamLink').textContent=teamUrl(r.team);$('cdInvite').textContent=invite(x.team,r.deadline)+teamUrl(r.team);
   $('cdLeaderLink').textContent=leaderUrl(r.key);$('cdGo').href='#r='+r.key;show('created')}
- catch(e2){err.textContent='Не получилось создать тест. Попробуйте ещё раз'}
+ catch(e2){err.textContent=e2.message==='limit'?'С этого адреса сегодня создано слишком много тестов. Попробуйте завтра':'Не получилось создать тест. Попробуйте ещё раз'}
  finally{$('createBtn').disabled=false}});
 $('lostLink').addEventListener('click',e=>{e.preventDefault();$('resendForm').hidden=false;$('rEmail').focus()});
 $('resendForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('resendMsg');
@@ -472,12 +473,12 @@ $('resendForm').addEventListener('submit',async e=>{e.preventDefault();const m=$
 // ===== Лидер: страница команды =====
 let KEY=null,L=null;
 async function initLeader(key){KEY=key;
- try{L=await api('leader',{key})}catch(e){return msg('Страница не найдена','Проверьте ссылку из письма. Если она потерялась, на главной странице теста можно запросить её снова')}
+ try{L=await api('leader',{key})}catch(e){return e.message==='notfound'?msg('Страница не найдена','Проверьте ссылку из письма. Если она потерялась, на главной странице теста можно запросить её снова'):msg('Не получилось загрузить страницу','Проверьте интернет и обновите страницу')}
  renderLeader();
 }
 function renderLeader(){
  show('leader');$('ldTeam').textContent=L.team;
- $('ldCount').textContent=L.n;$('ldCountL').textContent='ответили из '+L.size;
+ $('ldCount').textContent=L.n;$('ldCountL').textContent=L.n<=L.size?'ответили из '+L.size:'ответили';
  const acts=$('ldActions');acts.innerHTML='';
  if(!L.closed){
   $('ldState').innerHTML='Тест открыт до <b>'+fmtDate(L.deadline)+'</b>';
@@ -531,8 +532,8 @@ function razbor(s,pred){
  // 1. Общая картина
  let a1;
  if(spread>35)a1='1.4',out.p1='Картина неровная: '+nm(strong)+' — '+p[strong]+'%, а '+nm(weak)+' — '+p[weak]+'%. Команда сильна в одном и проседает в другом, поэтому средний балл здесь мало что говорит';
- else if(avg<40)a1='1.1',out.p1='Санга в команде пока только зарождается: по пяти параметрам команда оценивает себя в среднем на '+avg+'%. Сейчас вас скорее объединяет служение, чем отношения. Слабее всего — '+nm(weak);
- else if(avg<70)a1='1.2',out.p1='В команде есть отношения, но пока на поверхности: в среднем '+avg+'% по пяти параметрам. Слабее всего — '+nm(weak);
+ else if(avg<40)a1='1.1',out.p1='Санга в команде пока только зарождается: по пяти параметрам команда оценивает себя в среднем на '+avg+'%. Сейчас вас скорее объединяет служение, чем отношения'+(spread>=5?'. Слабее всего — '+nm(weak):'');
+ else if(avg<70)a1='1.2',out.p1='В команде есть отношения, но пока на поверхности: в среднем '+avg+'% по пяти параметрам'+(spread>=5?'. Слабее всего — '+nm(weak):'');
  else a1='1.3',out.p1='По цифрам в команде живая санга: в среднем '+avg+'% по пяти параметрам. Теперь задача — сохранить это и так же принимать новичков';
  // 2. Ваш взгляд и взгляд команды
  let link=null;
@@ -578,7 +579,7 @@ function razbor(s,pred){
   'Опора команды — принятие: у людей есть голос, и они чувствуют себя своими. На это можно опереться в трудных разговорах',
   'Опора команды — умение проходить трудности: конфликты проговаривают, а не замалчивают. Это редкое качество, его стоит беречь'];
  if(p[strong]>=70)out.p4=OP[strong];
- else if(p[strong]>=40){if(a1!=='1.4')out.p4='Ближе всего к опоре — '+nm(strong)+'. Это ещё не опора, но хорошее начало: с этого параметра проще всего начать разговор о том, что уже работает'}
+ else if(p[strong]>=40){if(a1!=='1.4'&&spread>=5)out.p4='Ближе всего к опоре — '+nm(strong)+'. Это ещё не опора, но хорошее начало: с этого параметра проще всего начать разговор о том, что уже работает'}
  else out.p4='Явной опоры пока нет, и для начала это нормально. Санга вырастает из простых шагов, а не из идеальной картины';
  // 5. Шаги на месяц
  const ST=['проведите встречу, где каждый за 5 минут расскажет, как пришёл в сознание Кришны. Потом — знакомство в парах с теми, кого знаете меньше всего',
@@ -649,7 +650,7 @@ function reportHtml(s,pred){
 // ===== Севак =====
 let CODE=null,TEAM=null;
 async function initMember(code){CODE=code;
- try{TEAM=await api('team',{team:code})}catch(e){return msg('Ссылка не найдена','Проверьте, что скопировали её целиком. Если не получается, попросите лидера прислать ссылку ещё раз')}
+ try{TEAM=await api('team',{team:code})}catch(e){return e.message==='notfound'?msg('Ссылка не найдена','Проверьте, что скопировали её целиком. Если не получается, попросите лидера прислать ссылку ещё раз'):msg('Не получилось загрузить тест','Проверьте интернет и обновите страницу')}
  const mine=LS.get('sanga_done_'+code,null);
  if(TEAM.closed)return mine?showResult(mine):msg('Тест завершён','Лидер уже закрыл тест для команды «'+TEAM.team+'». Спасибо!');
  $('inTeam').textContent='Команда «'+TEAM.team+'»';$('inDeadline').textContent='открыт до '+fmtDate(TEAM.deadline);
