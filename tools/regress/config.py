@@ -1,16 +1,16 @@
 """Что проверяет регресс. Меняйте этот файл, когда на сайте появляются новые страницы, тесты или известные ошибки."""
 
 # Страницы относительно корня сайта (для тестового сайта перед ними добавится staging/)
-PAGES = ['', 'roles/', 'manager/', 'visionary/', 'quizzes/manager/', 'quizzes/visionary/', 'cookies/', 'privacy/']
+PAGES = ['', 'roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'cookies/', 'privacy/']
 
 # Страницы, у которых внизу должен быть блок «Три роли лидера»
-NAV_PAGES = ['roles/', 'manager/', 'visionary/', 'quizzes/manager/', 'quizzes/visionary/']
+NAV_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/']
 
 # Страницы, у которых должно быть превью для Telegram и соцсетей (согласие и политику не шарят)
-OG_PAGES = ['roles/', 'manager/', 'visionary/', 'quizzes/manager/', 'quizzes/visionary/']
+OG_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/']
 
 # Страницы-описания: ссылка «Три роли лидера» на обложке ведёт в обзор roles/, ленивая подгрузка картинок
-ROLE_PAGES = ['manager/', 'visionary/']
+ROLE_PAGES = ['manager/', 'visionary/', 'carer/']
 
 # Экраны
 VIEWPORTS = {'mac': (1440, 900), 'phone': (390, 844)}
@@ -38,6 +38,7 @@ GOALS = ['quiz_open', 'quiz_start', 'quiz_finish']
 FORBIDDEN = [
     ('Лидер Визионер', 'вернулось «Лидер Визионер»'),
     ('Лидер Руководитель', 'вернулось «Лидер Руководитель»'),
+    ('Лидер Заботник', 'вернулось «Лидер Заботник»'),
     ('Лидер<br>', 'вернулось «Лидер» в заголовке'),
     ('лидера-Визионера', 'вернулось «лидера-Визионера»'),
     ('лидера-Руководителя', 'вернулось «лидера-Руководителя»'),
