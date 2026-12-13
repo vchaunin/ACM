@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Санга в команде · Практикум АЦМ</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/*
+Закрытый тест для участников практикума АЦМ. На страницу нет ссылок с сайта, поиск её не индексирует.
+Маршруты (через #, чтобы коды не уходили на сервер и в аналитику):
+  без #        — лидер создаёт тест для своей команды (нужен код практикума)
+  #t=КОД       — севак проходит тест по ссылке команды
+  #r=КЛЮЧ      — страница лидера: ссылка для команды, прогноз, статистика
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#141b31);--paper:light-dark(#ffffff,#1c2542);--ink:light-dark(#1d2b5a,#eef0f7);--soft:light-dark(#5a6488,#a9b1cc);
+--line:light-dark(#e6e1d4,#2c3658);--sun:light-dark(#f2a71b,#f5b947);--warm:light-dark(#b85a22,#f0a070);
+--hl:light-dark(#fbe089,#6b5a1e);--hl2:light-dark(#bfdcf4,#2d4f78);--hl3:light-dark(#f8c8cf,#6e3443);--ok:light-dark(#cfe6c8,#2f5132)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1,h2,h3{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(46px,8vw,68px)}h2{font-size:clamp(34px,5.5vw,46px)}h3{font-size:30px}
+p{margin:.6em 0}
+a{color:inherit}
+.kick{font-size:15px;color:var(--soft);margin-bottom:6px}
+.muted{color:var(--soft)}.small{font-size:14px}
+.lead{font-size:clamp(17px,2.2vw,19px)}
+.btn{appearance:none;border:0;cursor:pointer;font:600 17px/1 Manrope,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px}
+.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.card{background:var(--paper);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line)}
+.card h3{margin-bottom:10px}
+.card.sun{background:color-mix(in srgb,var(--sun) 18%,var(--paper));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--sun) 60%,transparent)}
+.card.dash{background:transparent;box-shadow:none;border:1.5px dashed var(--line)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:15px;margin-top:14px}
+.hand{font-family:Caveat,cursive;font-weight:700}
+/* форма */
+.field{display:grid;gap:6px;margin-top:16px}
+.field label{font-weight:600;font-size:15px}
+.field .hint{font-size:13.5px;color:var(--soft)}
+input[type=text],input[type=email],input[type=number]{font:500 17px Manrope,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:52px;width:100%}
+.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;margin-top:18px;font-size:15px}
+.check input{width:20px;height:20px;margin:2px 0 0}
+.err{color:#c43d55;font-size:15px;min-height:22px;margin-top:10px}
+/* ссылки */
+.link{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;margin-top:10px}
+.link code{display:block;font:500 14.5px/1.4 ui-monospace,Menlo,monospace;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;overflow-wrap:anywhere}
+.toast{font-size:14px;min-height:20px;margin-top:6px;color:var(--soft)}
+/* тест */
+.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);border-radius:9px;transition:width .3s}
+.count{font-size:14px;color:var(--soft);white-space:nowrap}
+.back{appearance:none;background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+.back:disabled{visibility:hidden}
+.sect{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:26px;padding:0 .3em;border-radius:.3em;margin-bottom:10px;background:var(--hl)}
+.q h2{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(21px,3.2vw,27px);line-height:1.3}
+.qhint{font-size:15px;color:var(--soft);margin:10px 0 22px}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;text-align:left;cursor:pointer;width:100%;font:500 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:15px 18px;min-height:58px;transition:border-color .15s,background .15s}
+@media(hover:hover){.opt:hover{border-color:var(--soft)}}
+.opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,var(--paper))}
+.opt.flag{border-style:dashed;color:var(--soft)}
+.predict-note{font-size:14.5px;padding:8px 12px;border-radius:12px;background:var(--hl2);display:inline-block;margin-bottom:14px}
+/* результаты */
+.par{padding:14px 0;border-top:1px solid var(--line)}
+.par:first-of-type{border-top:0}
+.par .name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px}
+.par .name span:first-child{font-family:Caveat,cursive;font-weight:700;font-size:28px}
+.par .val{font-size:14px;color:var(--soft)}
+.par .val b{color:var(--ink)}
+.track{position:relative;height:12px;background:var(--line);border-radius:9px;margin:6px 0 6px}
+.track i{display:block;height:100%;border-radius:9px;width:0;background:var(--sun);transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.track .pred{position:absolute;top:-5px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:var(--ink)}
+.track .tick{position:absolute;top:0;bottom:0;width:2px;background:var(--bg)}
+.par p{margin:.35em 0 0;font-size:15.5px}
+.par .step{font-size:15px;color:var(--soft)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin-top:6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:5px;background:var(--sun)}
+.legend i.p{width:4px;height:16px;border-radius:2px;background:var(--ink)}
+.lvl{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.lvl.l0{background:var(--hl3)}.lvl.l1{background:var(--hl)}.lvl.l2{background:var(--ok)}
+.sig{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.sig:first-of-type{border-top:0}
+.sig .ic{font-size:20px;line-height:1.3}
+.big-n{font-family:Caveat,cursive;font-weight:700;font-size:clamp(56px,9vw,80px);line-height:1}
+.status{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
+.dist{margin-top:6px}
+.dist summary{cursor:pointer;font-weight:600;padding:6px 0}
+.dq{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+.dq b{display:block;margin-bottom:6px}
+.dr{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:10px;align-items:center;font-size:14px;color:var(--soft);padding:2px 0}
+.dr .t{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.dr .t i{display:block;height:100%;background:var(--soft)}
+.dr .t i.mine{background:var(--ink)}
+.dr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ask{counter-reset:a;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:14px}
+.ask li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+.ask li::before{content:counter(a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--hl)}
+.demo{position:fixed;right:12px;bottom:12px;z-index:50;max-width:300px;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.4;box-shadow:0 12px 30px -12px rgba(0,0,0,.5)}
+.demo b{display:block;margin-bottom:6px}
+.demo button,.demo a{appearance:none;border:0;cursor:pointer;display:block;width:100%;text-align:left;margin-top:6px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--bg) 14%,transparent);color:var(--bg);font:600 13.5px Manrope,sans-serif;text-decoration:none}
+.demo .x{position:absolute;top:6px;right:8px;width:auto;margin:0;padding:2px 6px;background:none}
+footer{border-top:1px solid var(--line);margin-top:48px}
+footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
+@media(max-width:560px){.dr{grid-template-columns:minmax(0,1fr) 70px 24px}.demo{left:12px;right:12px;max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ЛИДЕР: создание теста -->
+<section class="screen" id="create">
+ <div class="kick">Практикум АЦМ · закрытый тест</div>
+ <h1>Санга в команде</h1>
+ <p class="lead">Анонимный тест для преданных вашей команды. 14 вопросов, 5 минут. Каждый получит свой результат, а вы — общую картину по команде: где санга живая, а где зона роста.</p>
+ <div class="card">
+  <h3>Как это работает</h3>
+  <ol class="ask">
+   <li><span>Вы создаёте тест и получаете ссылку для своей команды.</span></li>
+   <li><span>Отправляете её только преданным, с которыми служите регулярно.</span></li>
+   <li><span>Пока команда отвечает, вы проходите прогноз: как, по-вашему, ответит команда.</span></li>
+   <li><span>Через 7 дней открывается статистика, и мы присылаем вам письмо.</span></li>
+  </ol>
+ </div>
+ <form class="card" id="createForm" novalidate>
+  <h3>Создать тест для команды</h3>
+  <div class="field"><label for="fCode">Код практикума</label><input type="text" id="fCode" autocomplete="off" required><span class="hint" id="codeHint">Его выдаёт ведущий практикума</span></div>
+  <div class="field"><label for="fLeader">Ваше имя</label><input type="text" id="fLeader" autocomplete="name" required placeholder="Например, Мадхава дас"></div>
+  <div class="field"><label for="fTeam">Название команды</label><input type="text" id="fTeam" required placeholder="Например, Кухня храма на Ленинском"><span class="hint">Его увидят преданные, когда откроют тест</span></div>
+  <div class="field"><label for="fEmail">Email</label><input type="email" id="fEmail" autocomplete="email" required><span class="hint">Пришлём два письма: со ссылками сейчас и когда будут готовы результаты</span></div>
+  <div class="field"><label for="fSize">Сколько преданных в команде, не считая вас</label><input type="number" id="fSize" min="2" max="60" inputmode="numeric" required placeholder="Например, 8"></div>
+  <label class="check"><input type="checkbox" id="fAgree"><span>Согласен с <a href="../../privacy/" target="_blank" rel="noopener">политикой обработки персональных данных</a></span></label>
+  <div class="err" id="createErr" role="alert"></div>
+  <div class="row"><button class="btn" type="submit" id="createBtn">Создать тест</button></div>
+ </form>
+ <p class="small muted" style="margin-top:22px">Потеряли ссылку на страницу команды? <a href="#" id="lostLink">Прислать её на почту</a></p>
+ <form class="card dash" id="resendForm" hidden novalidate>
+  <div class="field" style="margin-top:0"><label for="rEmail">Email, который вы указывали</label><input type="email" id="rEmail" autocomplete="email"></div>
+  <div class="err" id="resendMsg" role="status"></div>
+  <button class="btn sm" type="submit">Прислать ссылки</button>
+ </form>
+</section>
+
+<!-- ЛИДЕР: тест создан -->
+<section class="screen" id="created">
+ <div class="kick">Тест создан</div>
+ <h1 id="cdTitle">Готово</h1>
+ <p class="lead">Эти ссылки мы отправили вам на почту. Сохраните письмо: по второй ссылке вы будете смотреть статистику.</p>
+ <div class="card sun">
+  <h3>1. Ссылка для команды</h3>
+  <p class="small muted">Отправьте её только преданным вашей команды. Не проходите тест по ней сами: для вас есть прогноз.</p>
+  <div class="link"><code id="cdTeamLink"></code><button class="btn sm" data-copy="cdTeamLink">Копировать</button></div>
+  <p style="margin-top:18px"><b>Текст-приглашение для чата</b></p>
+  <div class="link"><code id="cdInvite"></code><button class="btn sm" data-copy="cdInvite">Копировать</button></div>
+  <div class="toast" id="cdToast"></div>
+ </div>
+ <div class="card">
+  <h3>2. Ваша страница команды</h3>
+  <p class="small muted">Только для вас. Здесь прогноз, число ответивших и статистика. Никому её не пересылайте.</p>
+  <div class="link"><code id="cdLeaderLink"></code><button class="btn sm" data-copy="cdLeaderLink">Копировать</button></div>
+  <div class="row" style="margin-top:18px"><a class="btn" id="cdGo" href="#">Открыть страницу команды</a></div>
+ </div>
+</section>
+
+<!-- ЛИДЕР: страница команды -->
+<section class="screen" id="leader">
+ <div class="kick">Страница лидера · видна только вам</div>
+ <h1 id="ldTeam">Команда</h1>
+ <div class="card">
+  <div class="status">
+   <div><div class="big-n" id="ldCount">0</div><div class="muted small" id="ldCountL">ответили</div></div>
+   <div style="flex:1;min-width:220px">
+    <p style="margin:0" id="ldState"></p>
+    <p class="small muted" style="margin:.4em 0 0" id="ldNote"></p>
+   </div>
+  </div>
+  <div class="row" style="margin-top:16px" id="ldActions"></div>
+  <div class="toast" id="ldToast"></div>
+ </div>
+ <div class="card sun" id="ldPredCard"></div>
+ <div class="card" id="ldLinkCard">
+  <h3>Ссылка для команды</h3>
+  <div class="link"><code id="ldTeamLink"></code><button class="btn sm" data-copy="ldTeamLink">Копировать</button></div>
+  <p style="margin-top:16px"><b>Текст-приглашение</b></p>
+  <div class="link"><code id="ldInvite"></code><button class="btn sm" data-copy="ldInvite">Копировать</button></div>
+  <div class="toast" id="ldLinkToast"></div>
+ </div>
+ <div id="report"></div>
+</section>
+
+<!-- СЕВАК: вход по ссылке команды -->
+<section class="screen" id="intro">
+ <div class="kick">Тест «Санга в команде»</div>
+ <h1 id="inTeam">Команда</h1>
+ <p class="lead">Вас пригласили пройти короткий тест о том, как устроено общение в вашей команде. Вопросы не про работу, а про отношения: насколько вы знаете друг друга, можно ли быть собой, как проходите трудности.</p>
+ <div class="meta"><span>14 вопросов</span><span>около 5 минут</span><span id="inDeadline"></span></div>
+ <div class="card">
+  <h3>Это анонимно</h3>
+  <p>Мы не спрашиваем имя и почту. Лидер увидит только общую картину по команде, и только когда ответят минимум 4 человека.</p>
+  <p class="muted">Отвечайте, как есть сейчас, а не как должно быть. Если сомневаетесь, знаете ли вы что-то, считайте, что не знаете.</p>
+ </div>
+ <div class="card dash" id="inAgain" hidden>
+  <p style="margin-top:0">Вы уже проходили этот тест на этом устройстве.</p>
+  <div class="row"><button class="btn sm" id="inMine">Посмотреть мой результат</button><button class="btn sm ghost" id="inRetake">Это не я, пройти тест</button></div>
+ </div>
+ <div class="row" style="margin-top:26px"><button class="btn" id="inStart">Начать</button></div>
+</section>
+
+<!-- Сообщение (ссылка не найдена, замер закрыт и т. п.) -->
+<section class="screen" id="msg">
+ <div class="kick">Тест «Санга в команде»</div>
+ <h1 id="msgT"></h1>
+ <p class="lead" id="msgP"></p>
+</section>
+
+<!-- ВОПРОСЫ (и для севака, и для прогноза лидера) -->
+<section class="screen" id="quiz">
+ <div class="top"><button class="back" id="qBack" type="button">← Назад</button><div class="bar"><i id="qBar"></i></div><span class="count" id="qCount"></span></div>
+ <div class="q" id="q"></div>
+</section>
+
+<!-- СЕВАК: личный результат -->
+<section class="screen" id="result">
+ <div class="kick">Ваш результат · его видите только вы</div>
+ <h1>Так вы видите сангу в своей команде</h1>
+ <p class="lead">Это не оценка вас. Это ваш взгляд на то, как устроены отношения в команде. У других преданных он может отличаться, и это нормально.</p>
+ <div class="card"><div id="resPars"></div></div>
+ <div class="card sun" id="resSteps"></div>
+ <div class="card dash">
+  <p style="margin:0">Общие результаты команды получит лидер, когда ответят все. Предложите обсудить их на ближайшей неформальной встрече.</p>
+ </div>
+</section>
+
+</div>
+<footer><div>Атма-центричный менеджмент · Практикум · <a href="../../privacy/">Политика обработки персональных данных</a></div></footer>
+
+<script>
+{
+// ===== Настройки =====
+// Адрес веб-приложения Google Apps Script (Развернуть → Веб-приложение → URL /exec).
+// Пока пусто, страница работает в демо-режиме: всё хранится только в этом браузере.
+const API_URL='';
+const MIN_N=4;      // меньше ответов — статистику не показываем, чтобы сохранить анонимность
+const DAYS=7;       // сколько дней открыт тест
+const IS_STAGING=/\/staging\//.test(location.pathname);
+const DEMO=!API_URL;
+
+// ===== Вопросы =====
+// Варианты: [баллы, текст]. Баллы null — «⚑»: не входят в подсчёт, но отмечаются отдельно.
+const SHARE=[[0,'Ни про кого'],[1,'Меньше чем про половину'],[2,'Больше чем про половину'],[3,'Почти про всех']];
+const Q=[
+ {p:0,t:'Про какую долю преданных из вашей команды вы знаете, как каждый пришёл в сознание Кришны?',o:SHARE},
+ {p:0,t:'Про какую долю преданных из вашей команды вы знаете, где человек вырос, кто его семья и чем он зарабатывает на жизнь?',o:SHARE},
+ {p:0,t:'Про какую долю преданных из вашей команды вы знаете, что сейчас самое трудное в жизни каждого?',o:SHARE},
+ {p:1,t:'Общаетесь ли вы с кем-то из команды вне служения: созваниваетесь, бываете в гостях?',o:[[0,'Нет, только по служению'],[1,'Изредка, с одним-двумя преданными'],[2,'Регулярно, с несколькими'],[3,'С большинством, это обычная часть моей жизни']]},
+ {p:1,t:'Сколько раз за последний месяц ваша команда собиралась просто чтобы побыть вместе, без обсуждения служения и задач?',o:[[0,'Ни разу'],[1,'Один раз'],[2,'2–3 раза'],[3,'4 раза и больше']]},
+ {p:1,t:'Когда кто-то из команды последний раз спрашивал, как у вас дела, и это был вопрос не про служение?',o:[[0,'Не помню такого'],[1,'Больше месяца назад'],[2,'В этом месяце'],[3,'На этой неделе']]},
+ {p:1,t:'Сколько раз за последний месяц вы с командой вместе пели киртан, читали или обсуждали писания?',o:[[0,'Ни разу'],[1,'Один раз'],[2,'2–3 раза'],[3,'4 раза и больше']]},
+ {p:2,t:'Когда вы видите, что что-то может пойти не так, что вы делаете?',o:[[0,'Стараюсь исправить сам, чтобы никто не узнал'],[1,'Сообщаю по факту, когда уже случилось'],[2,'Говорю, когда риск становится серьёзным'],[3,'Говорю сразу, даже если не уверен']]},
+ {p:2,t:'Можете ли вы прийти к команде уставшим, раздражённым или в сомнениях и не изображать, что всё хорошо?',o:[[0,'Нет, здесь принято быть в ресурсе'],[1,'Скорее нет, лучше держаться'],[2,'Да, но только с одним-двумя преданными'],[3,'Да, бывал в таком состоянии, и это нормально восприняли']],sens:1},
+ {p:3,t:'Бывает ли, что вы чувствуете себя в команде лишним или «терпимым»?',o:[[0,'Да, почти всегда'],[1,'Бывает регулярно'],[2,'Редко, в отдельные моменты'],[3,'Нет, никогда']],sens:1},
+ {p:3,t:'Что происходит, когда вы не согласны со старшим?',o:[[0,'Не говорю: нет смысла или небезопасно'],[1,'Говорю, но после этого чувствую напряжение'],[2,'Говорю, меня выслушивают, но обычно остаётся, как решил старший'],[3,'Говорю, меня слушают, и иногда решение меняется'],[null,'Пока не было несогласий']],sens:1},
+ {p:3,t:'Говорили ли вы когда-нибудь лидеру, как вам с ним служится? Что было дальше?',o:[[0,'Нет, не говорил'],[1,'Говорил, но лидер стал оправдываться или обиделся'],[2,'Говорил, лидер выслушал, но ничего не изменилось'],[3,'Говорил, лидер выслушал и что-то изменил']]},
+ {p:4,t:'Что происходит в команде с человеком, который серьёзно ошибся?',o:[[0,'Человек оказывается в стороне, с ним меньше общаются'],[1,'Обсуждают за спиной, доверия к нему становится меньше'],[2,'Помогают исправить, но какое-то время относятся настороженно'],[3,'Поддерживают и помогают исправить, отношение не меняется'],[null,'Не знаю, при мне такого не было']]},
+ {p:4,t:'Как прошёл последний конфликт в команде?',o:[[0,'Кто-то ушёл или перестал общаться'],[1,'Его замяли и сделали вид, что ничего не было'],[2,'Проговорили, но осадок остался'],[3,'Проговорили и стали ближе'],[null,'Конфликтов не было']]}
+];
+
+// ===== Параметры и тексты =====
+const LV=['Зона роста','Есть основа','Сильная сторона'];
+const lvOf=p=>p<40?0:p<70?1:2;
+const P=[
+ {n:'Знание соратников',q:[0,1,2],
+  team:['Преданные служат рядом, но остаются друг для друга ролями: «тот, кто ведёт соцсети», «та, что готовит». Без знания истории человека трудно ему доверять и трудно его поддержать.',
+        'Друг друга знают в основном «старички» или те, кто дружил до команды. Новенькие и тихие остаются снаружи.',
+        'Преданные знают истории и жизненные обстоятельства друг друга. Это фундамент доверия.'],
+  tstep:['На ближайшей неформальной встрече пусть каждый за 5 минут расскажет, как пришёл в сознание Кришны.','Устройте знакомство в парах, специально с теми, кого знаете меньше всего.','Вводите новичков так же внимательно, не надеясь, что «сами познакомятся».'],
+  me:['Вы пока мало знаете о жизни соратников.','Кого-то из соратников вы знаете хорошо, кого-то почти нет.','Вы знаете истории и обстоятельства большинства соратников.'],
+  step:'Спросите одного преданного, как он пришёл в сознание Кришны, и расскажите свою историю.',
+  ask:'Пусть каждый за 3 минуты расскажет, как пришёл в сознание Кришны.'},
+ {n:'Быть вместе',q:[3,4,5,6],
+  team:['Отношения существуют только вокруг задач. Это ситуация «нет времени на отношения, есть время только тушить пожары».',
+        'Встречи бывают, но нерегулярно или держатся на энтузиазме одного человека.',
+        'Команде хорошо и интересно вместе, связь не обрывается между встречами.'],
+  tstep:['Проведите две неформальные встречи в ближайший месяц, с киртаном и прасадом, без единого слова о задачах.','Зафиксируйте ритм хотя бы раз в неделю и передавайте организацию по очереди.','Следите, чтобы встречи не превратились в формальность.'],
+  me:['Ваше общение с командой в основном вокруг служения.','Совместная жизнь с командой есть, но нерегулярно.','У вас с командой есть жизнь помимо дела.'],
+  step:'Позовите кого-то из команды в гости на прасад или предложите встречу совсем без задач.',
+  ask:'Что нам помогает быть вместе, а что мешает? Какой ритм встреч нам подходит?'},
+ {n:'Открытость',q:[7,8],
+  team:['Все держат лицо, о проблемах узнают по факту, когда уже поздно. Команда не видит рисков заранее, лидер постоянно разгребает последствия.',
+        'Открываются, но избирательно, одному-двум людям, или только когда проблема стала серьёзной.',
+        'Люди не боятся быть неудобными, риски видны на ранней стадии. Это прямой результат доверия.'],
+  tstep:['Первым открыто расскажите о своей трудности или ошибке. Начинайте встречу с короткого круга «как я на самом деле».','Благодарите вслух того, кто сказал о риске рано, даже если тревога оказалась ложной.','Продолжайте благодарить за ранние сигналы о рисках, чтобы это осталось нормой.'],
+  me:['Вам непросто быть с командой «неудобным» и говорить о рисках сразу.','Вы открываетесь, но избирательно или не сразу.','Вы можете честно говорить с командой о трудностях и рисках.'],
+  step:'В следующий раз, когда заметите риск, скажите о нём сразу, даже если не уверены.',
+  ask:'Что помогло бы каждому говорить о рисках и усталости раньше?'},
+ {n:'Принятие и равенство',q:[9,10,11],
+  team:['Вертикаль держится на контроле: люди молчат, не спорят и не дают обратную связь, а кто-то чувствует себя лишним.',
+        'Голос у людей есть, но он мало что меняет, или говорить можно, но потом неуютно.',
+        'Горизонтальная среда: старшинство проявляется через служение, а не через давление. Младшие верят в себя.'],
+  tstep:['Прямо попросите обратную связь о себе и потом покажите, что вы с ней сделали. Старший «уменьшает себя».','В следующем спорном решении явно учтите мнение младшего и скажите об этом вслух.','Продолжайте просить обратную связь, даже когда всё хорошо.'],
+  me:['Вы не всегда чувствуете, что вас принимают и ваш голос важен.','Голос у вас есть, но он не всегда что-то меняет.','Вы чувствуете себя своим и можете возражать старшим.'],
+  step:'Скажите лидеру, как вам с ним служится: одно наблюдение и одна просьба.',
+  ask:'Когда вы последний раз чувствовали, что ваш голос что-то изменил?'},
+ {n:'Прохождение трудностей',q:[12,13],
+  team:['Ошибки и конфликты разрушают отношения: люди отдаляются или уходят. Команда живёт до первого серьёзного кризиса.',
+        'Трудности переживают, но с осадком. Отношения выдерживают, а не становятся глубже.',
+        'Кризисы работают как «пахтание»: сначала выходит яд, потом отношения становятся крепче.'],
+  tstep:['Вернитесь к одному старому замятому конфликту и спокойно проговорите его. Вспомните установку «что бы ни случилось, я не выйду».','После конфликта специально проговаривайте, чему он научил каждого.','Рассказывайте новичкам, какие кризисы команда уже прошла.'],
+  me:['По-вашему, трудности в команде скорее разрушают отношения.','По-вашему, трудности команда переживает, но с осадком.','По-вашему, трудности делают отношения в команде крепче.'],
+  step:'Если есть незакрытый конфликт, предложите спокойно его проговорить. Поддержите того, кто недавно ошибся.',
+  ask:'Какой конфликт или ошибка сделали нас ближе? Чему они нас научили?'}
+];
+
+// ===== Подсчёт (такой же есть в Apps Script) =====
+function personPcts(ans){ // ans — индексы выбранных вариантов
+ return P.map(pp=>{let s=0,n=0;pp.q.forEach(i=>{const v=Q[i].o[ans[i]][0];if(v!==null&&v!==undefined){s+=v;n++}});return n?Math.round(s/(3*n)*100):null});
+}
+function bucket(k){return k===0?'нет':k<=2?'1–2 человека':'больше двух'}
+function aggregate(rows){ // rows — массив ответов команды
+ const n=rows.length,per=rows.map(personPcts);
+ const params=P.map((_,j)=>{const v=per.map(x=>x[j]).filter(x=>x!==null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null});
+ const qs=Q.map((q,i)=>{const dist=q.o.map(()=>0);rows.forEach(r=>dist[r[i]]++);
+  const sc=rows.map(r=>q.o[r[i]][0]).filter(v=>v!==null);
+  const o={avg:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null,flag:q.o.findIndex(x=>x[0]===null)>=0?dist[q.o.findIndex(x=>x[0]===null)]:null};
+  if(q.sens)o.low=bucket(rows.filter(r=>q.o[r[i]][0]!==null&&q.o[r[i]][0]<=1).length);else o.dist=dist;
+  return o});
+ return {n,params,qs};
+}
+
+// ===== Хранилище: демо-режим или Apps Script =====
+const rnd=(len)=>{const a='abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint32Array(len);crypto.getRandomValues(b);return [...b].map(x=>a[x%a.length]).join('')};
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mock={
+ db(){return LS.get('sanga_demo_db',{teams:{}})},save(d){LS.set('sanga_demo_db',d)},
+ byKey(d,key){return Object.values(d.teams).find(t=>t.key===key)},
+ closed(t){return !!t.closedAt||Date.now()>t.deadline},
+ create(x){if(!x.code)throw 'Введите код практикума';const d=this.db(),t={code:rnd(10),key:rnd(24),team:x.team,leader:x.leader,email:x.email,size:+x.size,created:Date.now(),deadline:Date.now()+DAYS*864e5,closedAt:null,rows:[],pred:null};
+  d.teams[t.code]=t;this.save(d);return {team:t.code,key:t.key,deadline:t.deadline}},
+ team(code){const t=this.db().teams[code];if(!t)throw 'notfound';return {team:t.team,deadline:t.deadline,closed:this.closed(t)}},
+ submit(code,ans){const d=this.db(),t=d.teams[code];if(!t)throw 'notfound';if(this.closed(t))throw 'closed';t.rows.push(ans);this.save(d);return {ok:1}},
+ leader(key){const t=this.byKey(this.db(),key);if(!t)throw 'notfound';const closed=this.closed(t),n=t.rows.length;
+  return {team:t.team,leader:t.leader,code:t.code,size:t.size,deadline:t.deadline,closed,n,pred:t.pred,stats:closed&&n>=MIN_N?aggregate(t.rows):null}},
+ predict(key,ans){const d=this.db(),t=this.byKey(d,key);if(!t)throw 'notfound';t.pred=ans;this.save(d);return {ok:1}},
+ close(key){const d=this.db(),t=this.byKey(d,key);if(t.rows.length<MIN_N)throw 'few';t.closedAt=Date.now();this.save(d);return {ok:1}},
+ extend(key){const d=this.db(),t=this.byKey(d,key);t.closedAt=null;t.deadline=Date.now()+DAYS*864e5;this.save(d);return {ok:1}},
+ resend(){return {ok:1}},
+ fake(key,k){const d=this.db(),t=this.byKey(d,key);for(let j=0;j<k;j++){const bias=Math.random();t.rows.push(Q.map(q=>{const r=Math.random();if(q.o.length>4&&r<.15)return 4;return Math.max(0,Math.min(3,Math.round(bias*2.2+Math.random()*1.6-.3)))}))}this.save(d)}
+};
+async function api(action,data){
+ if(DEMO){await new Promise(r=>setTimeout(r,250));try{const fn={create:()=>mock.create(data),team:()=>mock.team(data.team),submit:()=>mock.submit(data.team,data.answers),leader:()=>mock.leader(data.key),predict:()=>mock.predict(data.key,data.answers),close:()=>mock.close(data.key),extend:()=>mock.extend(data.key),resend:()=>mock.resend()}[action];return fn()}catch(e){throw new Error(e)}}
+ const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(Object.assign({action},data))});
+ const j=await r.json();if(j.error)throw new Error(j.error);return j;
+}
+
+// ===== Утилиты =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const base=location.href.split('#')[0];
+const teamUrl=c=>base+'#t='+c, leaderUrl=k=>base+'#r='+k;
+const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const invite=(team,dl)=>'Дорогие преданные, пройдите, пожалуйста, короткий анонимный тест «Санга в команде» для нашей команды «'+team+'». 14 вопросов, около 5 минут. Ответы анонимные, я увижу только общую картину. Открыт до '+fmtDate(dl)+': ';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));scrollTo(0,0)}
+function msg(t,p){$('msgT').textContent=t;$('msgP').textContent=p;show('msg')}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+ const el=$(b.dataset.copy),toast=b.closest('.card').querySelector('.toast');
+ try{await navigator.clipboard.writeText(el.textContent);if(toast)toast.textContent='Скопировано'}catch(err){if(toast)toast.textContent='Не получилось скопировать, выделите текст вручную'}});
+
+// ===== Опросник (общий для севака и прогноза лидера) =====
+let ans=[],qi=0,mode='member',onDone=null,lock=false;
+function startQuiz(m,done){mode=m;onDone=done;ans=new Array(Q.length).fill(null);qi=0;show('quiz');renderQ()}
+function renderQ(){
+ const q=Q[qi];$('qBar').style.width=(qi/Q.length*100)+'%';$('qCount').textContent=(qi+1)+' из '+Q.length;$('qBack').disabled=qi===0;
+ $('q').innerHTML=(mode==='predict'?'<span class="predict-note">Прогноз: как ответит большинство вашей команды?</span><br>':'')+
+  '<span class="sect">'+esc(P[q.p].n)+'</span><h2>'+esc(q.t)+'</h2>'+(qi<3?'<p class="qhint">Если сомневаетесь, знаете ли вы что-то, считайте, что не знаете</p>':'<div style="height:22px"></div>')+
+  '<div class="opts">'+q.o.map((o,j)=>'<button class="opt'+(o[0]===null?' flag':'')+(ans[qi]===j?' sel':'')+'" data-v="'+j+'">'+esc(o[1])+'</button>').join('')+'</div>';
+}
+$('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock)return;ans[qi]=+b.dataset.v;b.classList.add('sel');lock=true;
+ setTimeout(()=>{lock=false;if(qi<Q.length-1){qi++;renderQ()}else onDone(ans.slice())},220)});
+$('qBack').addEventListener('click',()=>{if(qi>0&&!lock){qi--;renderQ()}});
+document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))return;const n=parseInt(e.key,10),bs=$('q').querySelectorAll('.opt');if(n>=1&&n<=bs.length)bs[n-1].click()});
+
+// ===== Лидер: создание =====
+function initCreate(){
+ show('create');if(DEMO)$('codeHint').textContent='Его выдаёт ведущий практикума. В демо-режиме подойдёт любой код';
+}
+$('createForm').addEventListener('submit',async e=>{e.preventDefault();
+ const x={code:$('fCode').value.trim(),leader:$('fLeader').value.trim(),team:$('fTeam').value.trim(),email:$('fEmail').value.trim(),size:$('fSize').value.trim()};
+ const err=$('createErr');err.textContent='';
+ if(!x.code)return err.textContent='Введите код практикума';
+ if(!x.leader||!x.team)return err.textContent='Заполните имя и название команды';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email))return err.textContent='Проверьте email: на него придут ссылки';
+ if(!(+x.size>=2))return err.textContent='Укажите, сколько преданных в команде (от 2)';
+ if(!$('fAgree').checked)return err.textContent='Нужно согласие на обработку персональных данных';
+ $('createBtn').disabled=true;
+ try{const r=await api('create',x);
+  $('cdTitle').textContent='Тест для команды «'+x.team+'» создан';
+  $('cdTeamLink').textContent=teamUrl(r.team);$('cdInvite').textContent=invite(x.team,r.deadline)+teamUrl(r.team);
+  $('cdLeaderLink').textContent=leaderUrl(r.key);$('cdGo').href='#r='+r.key;show('created')}
+ catch(e2){err.textContent=e2.message==='badcode'?'Неверный код практикума':'Не получилось создать тест. Попробуйте ещё раз'}
+ finally{$('createBtn').disabled=false}});
+$('lostLink').addEventListener('click',e=>{e.preventDefault();$('resendForm').hidden=false;$('rEmail').focus()});
+$('resendForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('resendMsg');
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('rEmail').value.trim()))return m.textContent='Проверьте email';
+ await api('resend',{email:$('rEmail').value.trim()}).catch(()=>{});
+ m.style.color='var(--soft)';m.textContent='Если на этот адрес создавались тесты, мы отправили на него ссылки на страницы команд'});
+
+// ===== Лидер: страница команды =====
+let KEY=null,L=null;
+async function initLeader(key){KEY=key;
+ try{L=await api('leader',{key})}catch(e){return msg('Страница не найдена','Проверьте ссылку из письма. Если она потерялась, на главной странице теста можно запросить её снова.')}
+ renderLeader();
+}
+function renderLeader(){
+ show('leader');$('ldTeam').textContent=L.team;
+ $('ldCount').textContent=L.n;$('ldCountL').textContent='ответили из '+L.size;
+ const acts=$('ldActions');acts.innerHTML='';
+ if(!L.closed){
+  $('ldState').innerHTML='Тест открыт до <b>'+fmtDate(L.deadline)+'</b>.';
+  $('ldNote').textContent='Пока тест открыт, видно только число ответивших: так никто не сможет догадаться, кто что ответил. Статистика откроется после завершения.';
+  const b=document.createElement('button');b.className='btn sm';b.textContent='Завершить тест сейчас';b.disabled=L.n<MIN_N;
+  b.onclick=async()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Да, завершить: больше никто не сможет ответить';return}
+   b.disabled=true;await api('close',{key:KEY});L=await api('leader',{key:KEY});renderLeader()};
+  acts.appendChild(b);if(L.n<MIN_N){const s=document.createElement('span');s.className='small muted';s.textContent='Завершить можно, когда ответят минимум '+MIN_N;acts.appendChild(s)}
+ }else if(!L.stats){
+  $('ldState').innerHTML='<b>Тест завершён, но ответили меньше '+MIN_N+' человек.</b>';
+  $('ldNote').textContent='Статистику не показываем: по такому числу ответов легко понять, кто что ответил. Продлите тест и напомните команде.';
+  const b=document.createElement('button');b.className='btn sm';b.textContent='Продлить на '+DAYS+' дней';
+  b.onclick=async()=>{await api('extend',{key:KEY});L=await api('leader',{key:KEY});renderLeader()};acts.appendChild(b);
+ }else{
+  $('ldState').innerHTML='<b>Тест завершён.</b> Ниже статистика команды.';
+  $('ldNote').textContent='Ответы отдельных людей не показываются никому, только общая картина.';
+ }
+ // прогноз
+ const pc=$('ldPredCard');
+ if(L.pred){pc.innerHTML='<h3>Ваш прогноз сохранён</h3><p class="muted" style="margin-bottom:0">'+(L.stats?'Ниже он показан чёрной чертой рядом с результатом команды.':'Когда откроется статистика, вы увидите его рядом с результатом команды.')+'</p>'}
+ else if(L.stats){pc.innerHTML='<h3>Прогноз</h3><p class="muted">Вы не прошли прогноз. Можно пройти и сейчас, но честнее, пока не смотрели статистику ниже.</p><button class="btn sm" id="ldPred">Пройти прогноз</button>'}
+ else pc.innerHTML='<h3>Ваш прогноз</h3><p>Ответьте на те же 14 вопросов так, как, по-вашему, ответит большинство вашей команды. Это 3 минуты. Ваши ответы не смешиваются с ответами команды.</p><p class="muted small">Разрыв между прогнозом и реальностью часто говорит больше, чем сами ответы.</p><button class="btn" id="ldPred">Пройти прогноз</button>';
+ const pb=$('ldPred');if(pb)pb.onclick=()=>startQuiz('predict',async a=>{await api('predict',{key:KEY,answers:a});L=await api('leader',{key:KEY});renderLeader()});
+ // ссылка
+ $('ldLinkCard').hidden=L.closed;$('ldTeamLink').textContent=teamUrl(L.code);$('ldInvite').textContent=invite(L.team,L.deadline)+teamUrl(L.code);
+ $('report').innerHTML=L.stats?reportHtml(L.stats,L.pred?personPcts(L.pred):null):'';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#report .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
+ demoPanel();
+}
+
+function profileOf(p){
+ const v=p.map(x=>x===null?50:x),a12=(v[0]+v[1])/2,a345=(v[2]+v[3]+v[4])/3;
+ if(a12>=60&&a345<45)return ['Дружная компания','Вместе приятно, но о трудном молчат. Первый серьёзный кризис может развалить команду.'];
+ if(a12<40&&(v[2]+v[3])/2>=40)return ['Рабочая команда','Работают честно, но отношения держатся на деле: закончится проект, закончится и команда.'];
+ if((v[0]+v[1]+v[2])/3>=55&&v[3]<45)return ['Близкие, но под вертикалью','Преданные близки между собой, но не с лидером. Зона роста у лидера.'];
+ return null;
+}
+function reportHtml(s,pred){
+ const p=s.params,low=p.map((x,j)=>[x,j]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0])[0][1];
+ let h='<div class="card"><h2>Профиль команды</h2><p class="muted small">Ответили '+s.n+'. Процент — среднее по всем ответившим. Уровни: до 40% — зона роста, 40–69% — есть основа, от 70% — сильная сторона.</p>';
+ if(pred)h+='<div class="legend"><span><i></i>команда</span><span><i class="p"></i>ваш прогноз</span></div>';
+ h+=P.map((pp,j)=>{const v=p[j];if(v===null)return '';const l=lvOf(v),pv=pred?pred[j]:null;
+  let gap='';if(pv!==null&&pv!==undefined&&Math.abs(pv-v)>=20)gap='<p class="step">Вы ожидали '+pv+'%, команда показала '+v+'%. '+(pv>v?'Команда видит это хуже, чем вы.':'Команда видит это лучше, чем вы.')+'</p>';
+  return '<div class="par"><div class="name"><span>'+esc(pp.n)+'</span><span class="val"><b>'+v+'%</b><span class="lvl l'+l+'">'+LV[l]+'</span></span></div>'+
+  '<div class="track"><i data-w="'+v+'"></i><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span>'+(pv!==null&&pv!==undefined?'<span class="pred" style="left:'+pv+'%" title="Ваш прогноз: '+pv+'%"></span>':'')+'</div>'+
+  '<p>'+esc(pp.team[l])+'</p><p class="step"><b>Шаг:</b> '+esc(pp.tstep[l])+'</p>'+gap+'</div>'}).join('')+'</div>';
+ // отдельные наблюдения
+ const notes=[];
+ if(s.qs[6].avg!==null&&s.qs[6].avg<1.5&&p[1]!==null&&p[1]>=55)notes.push('Встречи есть, а Кришны на них мало (вопрос про киртан и писания). Это дружная компания, но ещё не санга: санга — среда, где проявляется Кришна.');
+ if(s.qs[2].avg!==null&&s.qs[0].avg!==null&&(s.qs[0].avg+s.qs[1].avg)/2-s.qs[2].avg>=0.8)notes.push('Биографии друг друга преданные знают, а что происходит с человеком сейчас, — нет. Связь есть, но не живая.');
+ if(s.qs[11].avg!==null&&p[3]!==null&&(s.qs[9].avg+ (s.qs[10].avg??s.qs[9].avg))/2-s.qs[11].avg>=0.8)notes.push('Между собой преданные равны, но с лидером есть дистанция: мало кто говорит вам, как ему с вами служится.');
+ const prof=profileOf(p);
+ h+='<div class="card sun"><h3>С чего начать</h3>'+(prof?'<p><b>Похоже на профиль «'+esc(prof[0])+'».</b> '+esc(prof[1])+'</p>':'')+
+  '<p><b>Главная зона роста — «'+esc(P[low].n)+'».</b> '+esc(P[low].tstep[lvOf(p[low])])+'</p>'+notes.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>';
+ // сигналы
+ const sig=[];
+ [[9,'чувствуют себя в команде лишними или «терпимыми»'],[8,'не могут прийти к команде уставшими или в сомнениях'],[10,'не высказывают несогласие со старшим или чувствуют после этого напряжение']].forEach(([i,t])=>{const b=s.qs[i].low;if(b&&b!=='нет')sig.push(['⚠️','<b>'+b+'</b> '+t+'. Это важнее хорошего среднего балла.'])});
+ const half=s.n/2;
+ if(s.qs[13].flag>=half)sig.push(['⚑','<b>'+s.qs[13].flag+' из '+s.n+'</b> ответили, что конфликтов не было. Почти наверняка это иллюзия, что «все улыбаются», а не признак здоровья: глубокие отношения проходят через кризисы.']);
+ if(s.qs[10].flag>=half)sig.push(['⚑','<b>'+s.qs[10].flag+' из '+s.n+'</b> ответили, что несогласий со старшим не было. Скорее всего, несогласия есть, но их не высказывают.']);
+ if(s.qs[12].flag>=half)sig.push(['⚑','<b>'+s.qs[12].flag+' из '+s.n+'</b> не видели, что бывает с тем, кто ошибся. Возможно, об ошибках просто не говорят.']);
+ h+='<div class="card"><h3>Сигналы</h3>'+(sig.length?sig.map(x=>'<div class="sig"><span class="ic">'+x[0]+'</span><span>'+x[1]+'</span></div>').join(''):'<p class="muted" style="margin:0">Тревожных сигналов нет.</p>')+
+  '<p class="small muted">По чувствительным вопросам (лишний, усталость, несогласие со старшим) мы показываем только «нет», «1–2 человека» или «больше двух», чтобы нельзя было догадаться, кто ответил.</p></div>';
+ // вопросы для обсуждения
+ const order=p.map((x,j)=>[x===null?101:x,j]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+ h+='<div class="card"><h3>Обсудите с командой</h3><p class="muted small">Покажите команде профиль на неформальной встрече и начните с вопросов по самым слабым параметрам. Сначала пусть каждый ответит письменно и молча, потом по кругу.</p><ol class="ask">'+order.map(j=>'<li><span><b>'+esc(P[j].n)+'.</b> '+esc(P[j].ask)+'</span></li>').join('')+'</ol></div>';
+ // распределение
+ h+='<div class="card"><details class="dist"><summary>Ответы по каждому вопросу</summary>'+Q.map((q,i)=>{const o=s.qs[i];
+  if(!o.dist)return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b><span class="muted">Чувствительный вопрос. Ответили на 0–1 балл: '+o.low+'.</span></div>';
+  const mx=Math.max(1,...o.dist),pi=pred?L.pred[i]:-1;
+  return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b>'+q.o.map((x,j)=>'<div class="dr"><span>'+esc(x[1])+(j===pi?' · <i>ваш прогноз</i>':'')+'</span><span class="t"><i style="width:'+(o.dist[j]/mx*100)+'%"></i></span><span>'+o.dist[j]+'</span></div>').join('')+'</div>'}).join('')+'</details></div>';
+ return h;
+}
+
+// ===== Севак =====
+let CODE=null,TEAM=null;
+async function initMember(code){CODE=code;
+ try{TEAM=await api('team',{team:code})}catch(e){return msg('Ссылка не найдена','Проверьте, что скопировали её целиком. Если не получается, попросите лидера прислать ссылку ещё раз.')}
+ const mine=LS.get('sanga_done_'+code,null);
+ if(TEAM.closed)return mine?showResult(mine):msg('Тест завершён','Лидер уже закрыл тест для команды «'+TEAM.team+'». Спасибо!');
+ $('inTeam').textContent='Команда «'+TEAM.team+'»';$('inDeadline').textContent='открыт до '+fmtDate(TEAM.deadline);
+ $('inAgain').hidden=!mine;$('inStart').hidden=!!mine;show('intro');
+}
+const go=()=>startQuiz('member',async a=>{
+ try{await api('submit',{team:CODE,answers:a})}catch(e){return msg(e.message==='closed'?'Тест уже завершён':'Не получилось отправить ответы',e.message==='closed'?'Лидер закрыл тест, пока вы отвечали. Ваш результат ниже не сохранился в общую статистику.':'Проверьте интернет и попробуйте ещё раз.')}
+ LS.set('sanga_done_'+CODE,a);showResult(a)});
+$('inStart').onclick=go;$('inRetake').onclick=go;
+$('inMine').onclick=()=>showResult(LS.get('sanga_done_'+CODE,null));
+function showResult(a){
+ const p=personPcts(a);
+ $('resPars').innerHTML=P.map((pp,j)=>{const v=p[j];if(v===null)return '';const l=lvOf(v);
+  return '<div class="par"><div class="name"><span>'+esc(pp.n)+'</span><span class="val"><b>'+v+'%</b><span class="lvl l'+l+'">'+LV[l]+'</span></span></div><div class="track"><i data-w="'+v+'"></i></div><p>'+esc(pp.me[l])+'</p></div>'}).join('');
+ const sorted=p.map((x,j)=>[x,j]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0]),lo=sorted[0][1],hi=sorted[sorted.length-1][1];
+ $('resSteps').innerHTML='<h3>Что вы можете сделать сами</h3><p class="muted small">Сангу создаёт не только лидер. Вот шаг, который зависит только от вас.</p>'+
+  '<p><b>'+esc(P[lo].n)+':</b> '+esc(P[lo].step)+'</p>'+(hi!==lo?'<p class="muted">Ваша опора — «'+esc(P[hi].n)+'». Поделитесь этим с теми, кому сейчас труднее.</p>':'');
+ show('result');requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#resPars .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
+}
+
+// ===== Демо-панель =====
+function demoPanel(){
+ const old=document.querySelector('.demo');if(old)old.remove();if(!DEMO||!L)return;
+ const d=document.createElement('div');d.className='demo';
+ d.innerHTML='<button class="x" title="Скрыть">×</button><b>Демо-режим</b>Данные хранятся только в этом браузере, письма не отправляются.'+
+  '<a href="#t='+L.code+'">Открыть тест как севак</a>'+(L.closed?'':'<button data-f="5">Добавить 5 случайных ответов</button>')+'<a href="#">Создать новую команду</a>';
+ d.addEventListener('click',async e=>{if(e.target.closest('.x'))return d.remove();const f=e.target.closest('[data-f]');if(f){mock.fake(KEY,+f.dataset.f);L=await api('leader',{key:KEY});renderLeader()}});
+ document.body.appendChild(d);
+}
+
+// ===== Маршрутизация =====
+function route(){
+ const old=document.querySelector('.demo');if(old&&!/^#r=/.test(location.hash))old.remove();
+ const h=location.hash.slice(1),m=h.match(/^([tr])=([A-Za-z0-9]+)/);
+ if(!m)return initCreate();
+ if(m[1]==='t')return initMember(m[2]);
+ return initLeader(m[2]);
+}
+addEventListener('hashchange',route);
+if(IS_STAGING){const b=document.createElement('div');b.textContent=DEMO?'Тестовая версия · демо-режим, данные только в этом браузере':'Тестовая версия';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
+route();
+}
+</script>
+</body>
+</html>
