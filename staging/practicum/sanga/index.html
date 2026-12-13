@@ -627,7 +627,7 @@ function reportHtml(s,pred){
  if(pred)h+='<div class="legend"><span><i></i>команда</span><span><i class="p"></i>ваши ответы</span></div>';
  h+=P.map((pp,j)=>{const v=p[j];if(v===null)return '';const l=lvOf(v),pv=pred?pred[j]:null;
   let gap='';if(pv!==null&&pv!==undefined){const d=pv-v;
-   gap=Math.abs(d)>=GAP?'<p class="gap"><b>Команда видит это иначе: у вас '+pv+'%, у команды '+v+'%.</b> '+esc(d>0?pp.hi:pp.lo)+'</p>':'<p class="step">У вас '+pv+'%, у команды '+v+'%: ваш взгляд совпадает с командой</p>'}
+   gap=Math.abs(d)>=GAP?'<p class="gap"><b>Команда видит это иначе: у вас '+pv+'%, у команды '+v+'%.</b> '+esc(d>0?pp.hi:pp.lo)+'</p>':'<p class="step">У вас '+pv+'%, у команды '+v+'%: ваш взгляд близок к команде</p>'}
   return '<div class="par"><div class="name"><span>'+esc(pp.n)+'</span><span class="val"><b>'+v+'%</b><span class="lvl l'+l+'">'+LV[l]+'</span></span></div>'+
   '<div class="track"><i data-w="'+v+'"></i><span class="tick" style="left:40%"></span><span class="tick" style="left:70%"></span>'+(pv!==null&&pv!==undefined?'<span class="pred" style="left:'+pv+'%" title="Ваши ответы: '+pv+'%"></span>':'')+'</div>'+
   '<p>'+esc(pp.team[l])+'</p>'+gap+'</div>'}).join('')+'</div>';
