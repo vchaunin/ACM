@@ -11,7 +11,7 @@
 /*
 Закрытый тест для участников практикума АЦМ. На страницу нет ссылок с сайта, поиск её не индексирует.
 Маршруты (через #, чтобы коды не уходили на сервер и в аналитику):
-  без #        — лидер создаёт тест для своей команды (нужен код практикума)
+  без #        — лидер создаёт тест для своей команды
   #t=КОД       — севак проходит тест по ссылке команды
   #r=КЛЮЧ      — страница лидера: ссылка для команды, прогноз, статистика
 */
@@ -136,7 +136,6 @@ footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14
  </div>
  <form class="card" id="createForm" novalidate>
   <h3>Создать тест для команды</h3>
-  <div class="field"><label for="fCode">Код практикума</label><input type="text" id="fCode" autocomplete="off" required><span class="hint" id="codeHint">Его выдаёт ведущий практикума</span></div>
   <div class="field"><label for="fLeader">Ваше имя</label><input type="text" id="fLeader" autocomplete="name" required placeholder="Например, Мадхава дас"></div>
   <div class="field"><label for="fTeam">Название команды</label><input type="text" id="fTeam" required placeholder="Например, Кухня храма на Ленинском"><span class="hint">Его увидят преданные, когда откроют тест</span></div>
   <div class="field"><label for="fEmail">Email</label><input type="email" id="fEmail" autocomplete="email" required><span class="hint">Пришлём два письма: со ссылками сейчас и когда будут готовы результаты</span></div>
@@ -346,7 +345,7 @@ const mock={
  db(){return LS.get('sanga_demo_db',{teams:{}})},save(d){LS.set('sanga_demo_db',d)},
  byKey(d,key){return Object.values(d.teams).find(t=>t.key===key)},
  closed(t){return !!t.closedAt||Date.now()>t.deadline},
- create(x){if(!x.code)throw 'Введите код практикума';const d=this.db(),t={code:rnd(10),key:rnd(24),team:x.team,leader:x.leader,email:x.email,size:+x.size,created:Date.now(),deadline:Date.now()+DAYS*864e5,closedAt:null,rows:[],pred:null};
+ create(x){const d=this.db(),t={code:rnd(10),key:rnd(24),team:x.team,leader:x.leader,email:x.email,size:+x.size,created:Date.now(),deadline:Date.now()+DAYS*864e5,closedAt:null,rows:[],pred:null};
   d.teams[t.code]=t;this.save(d);return {team:t.code,key:t.key,deadline:t.deadline}},
  team(code){const t=this.db().teams[code];if(!t)throw 'notfound';return {team:t.team,deadline:t.deadline,closed:this.closed(t)}},
  submit(code,ans){const d=this.db(),t=d.teams[code];if(!t)throw 'notfound';if(this.closed(t))throw 'closed';t.rows.push(ans);this.save(d);return {ok:1}},
@@ -393,12 +392,11 @@ document.addEventListener('keydown',e=>{if(!$('quiz').classList.contains('on'))r
 
 // ===== Лидер: создание =====
 function initCreate(){
- show('create');if(DEMO)$('codeHint').textContent='Его выдаёт ведущий практикума. В демо-режиме подойдёт любой код';
+ show('create');
 }
 $('createForm').addEventListener('submit',async e=>{e.preventDefault();
- const x={code:$('fCode').value.trim(),leader:$('fLeader').value.trim(),team:$('fTeam').value.trim(),email:$('fEmail').value.trim(),size:$('fSize').value.trim()};
+ const x={leader:$('fLeader').value.trim(),team:$('fTeam').value.trim(),email:$('fEmail').value.trim(),size:$('fSize').value.trim()};
  const err=$('createErr');err.textContent='';
- if(!x.code)return err.textContent='Введите код практикума';
  if(!x.leader||!x.team)return err.textContent='Заполните имя и название команды';
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x.email))return err.textContent='Проверьте email: на него придут ссылки';
  if(!(+x.size>=2))return err.textContent='Укажите, сколько преданных в команде (от 2)';
@@ -408,7 +406,7 @@ $('createForm').addEventListener('submit',async e=>{e.preventDefault();
   $('cdTitle').textContent='Тест для команды «'+x.team+'» создан';
   $('cdTeamLink').textContent=teamUrl(r.team);$('cdInvite').textContent=invite(x.team,r.deadline)+teamUrl(r.team);
   $('cdLeaderLink').textContent=leaderUrl(r.key);$('cdGo').href='#r='+r.key;show('created')}
- catch(e2){err.textContent=e2.message==='badcode'?'Неверный код практикума':'Не получилось создать тест. Попробуйте ещё раз'}
+ catch(e2){err.textContent='Не получилось создать тест. Попробуйте ещё раз'}
  finally{$('createBtn').disabled=false}});
 $('lostLink').addEventListener('click',e=>{e.preventDefault();$('resendForm').hidden=false;$('rEmail').focus()});
 $('resendForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('resendMsg');
