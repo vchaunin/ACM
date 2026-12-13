@@ -43,6 +43,21 @@ a{color:inherit}
 .card h3{margin-bottom:10px}
 .card.sun{background:light-dark(color-mix(in srgb,var(--sun) 18%,#fff),var(--paper));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--sun) 60%,transparent)}
 .card.inv{background:var(--ink);color:var(--bg)}
+.card.inv .muted{color:color-mix(in srgb,var(--bg) 72%,var(--ink))}
+.card.inv .btn{background:var(--sun);color:#1d2b5a}
+.card.inv .toast{color:color-mix(in srgb,var(--bg) 80%,var(--ink))}
+.ai details{margin-top:10px}.ai summary{cursor:pointer;font-weight:600;padding:6px 0}
+.ai pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:color-mix(in srgb,var(--bg) 10%,transparent);padding:14px;border-radius:12px;max-height:340px;overflow:auto;margin:8px 0 0}
+@media print{
+ :root{color-scheme:light!important}
+ body{background:#fff!important;padding-top:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #stg,.demo,footer,#ldLinkCard,#ldActions,#ldPredCard,.ai,.back,.toast{display:none!important}
+ .screen{display:none!important}#leader{display:block!important;animation:none!important}
+ .wrap{max-width:none;padding:0}
+ .card{box-shadow:none!important;border:1px solid #e6e1d4;break-inside:auto}
+ .par,.sig,.dq,.ask li,.card.sun{break-inside:avoid}
+ .track i{transition:none!important}
+}
 .cta{background:var(--sun);color:#1d2b5a;border-radius:18px;padding:16px 20px;margin-top:14px}
 .cta-k{font-family:Caveat,cursive;font-weight:700;font-size:26px;line-height:1.1}
 .cta-t{margin:4px 0 0;font-weight:700;font-size:clamp(18px,2.4vw,21px);line-height:1.4}
@@ -456,6 +471,7 @@ function renderLeader(){
  }else{
   $('ldState').innerHTML='<b>Тест завершён.</b> Ниже статистика команды';
   $('ldNote').textContent='Ответы отдельных людей не показываются никому, только общая картина';
+  const b=document.createElement('button');b.className='btn sm';b.textContent='Скачать PDF';b.onclick=printReport;acts.appendChild(b);
  }
  // тест лидера
  const pc=$('ldPredCard');
@@ -467,9 +483,17 @@ function renderLeader(){
  $('ldLinkCard').hidden=L.closed;$('ldTeamLink').textContent=teamUrl(L.code);$('ldInvite').textContent=invite(L.team,L.deadline)+teamUrl(L.code);
  $('report').innerHTML=L.stats?reportHtml(L.stats,L.pred?personPcts(L.pred):null):'';
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#report .track i').forEach(b=>b.style.width=b.dataset.w+'%')));
+ const ac=$('aiCopy');if(ac)ac.onclick=async()=>{try{await navigator.clipboard.writeText($('aiText').textContent);$('aiToast').textContent='Промпт скопирован. Вставьте его в новый чат с ИИ-ассистентом'}catch(e){$('aiToast').textContent='Не получилось скопировать: откройте «Посмотреть промпт» и скопируйте вручную'}};
  demoPanel();
 }
 
+function printReport(){
+ const t=document.title,dd=document.querySelectorAll('details');const was=[...dd].map(x=>x.open);
+ dd.forEach(x=>{if(!x.closest('.ai'))x.open=true});document.querySelectorAll('#report .track i').forEach(b=>b.style.width=b.dataset.w+'%');
+ document.title='Санга в команде — '+L.team;
+ addEventListener('afterprint',()=>{document.title=t;dd.forEach((x,i)=>x.open=was[i])},{once:true});
+ window.print();
+}
 function profileOf(p){
  const v=p.map(x=>x===null?50:x),a12=(v[0]+v[1])/2,a345=(v[2]+v[3]+v[4])/3;
  if(a12>=60&&a345<45)return ['Дружная компания','Вместе приятно, но о трудном молчат. Первый серьёзный кризис может развалить команду'];
@@ -478,15 +502,52 @@ function profileOf(p){
  return null;
 }
 const GAP=20; // расхождение лидера и команды, начиная с которого показываем текст
-function gapSummary(p,pred){
+function gapSummary(p,pred){ // возвращает абзацы: [общее направление, до двух связок, самое сильное расхождение]
  const d=P.map((_,j)=>p[j]===null||pred[j]===null?null:pred[j]-p[j]);
- const up=P.filter((_,j)=>d[j]!==null&&d[j]>=GAP).map(x=>'«'+x.n+'»'),dn=P.filter((_,j)=>d[j]!==null&&d[j]<=-GAP).map(x=>'«'+x.n+'»');
+ const U=j=>d[j]!==null&&d[j]>=GAP, D=j=>d[j]!==null&&d[j]<=-GAP, nm=j=>'«'+P[j].n+'»';
+ const up=P.map((_,j)=>j).filter(U),dn=P.map((_,j)=>j).filter(D);
  const ds=d.filter(x=>x!==null),avg=Math.round(Math.abs(ds.reduce((a,b)=>a+b,0)/ds.length));
- if(!up.length&&!dn.length)return 'Ваш взгляд почти совпадает с командой. Это редкость и признак того, что вы хорошо чувствуете людей';
- if(up.length>=3&&!dn.length)return 'Вы видите команду заметно лучше, чем она себя: в среднем на '+avg+' пунктов. Это главное, о чём стоит подумать до встречи с командой. Часто это значит, что о трудностях вам просто не рассказывают';
- if(dn.length>=3&&!up.length)return 'Вы строже к команде, чем она сама: в среднем на '+avg+' пунктов. Возможно, вы видите проблемы, которых команда не замечает, или недооцениваете то, что уже есть. Стоит обсудить, откуда разница';
- if(up.length&&dn.length)return 'Ваш взгляд расходится с командой в разные стороны. Вы оцениваете выше, чем команда: '+up.join(', ')+'. Ниже, чем команда: '+dn.join(', ')+'. Начните разговор с этих параметров';
- return 'Ваш взгляд в целом близок к команде, но расходится в параметрах: '+(up.length?up.join(', ')+' (вы оцениваете выше, чем команда)':dn.join(', ')+' (вы оцениваете ниже, чем команда)')+'. Начните разговор с них';
+ let head;
+ if(!up.length&&!dn.length)head='Ваш взгляд почти совпадает с командой. Это редкость и признак того, что вы хорошо чувствуете людей';
+ else if(up.length>=3&&!dn.length)head='Вы видите команду заметно лучше, чем она себя: в среднем на '+avg+' пунктов. Это главное, о чём стоит подумать до встречи с командой. Часто это значит, что о трудностях вам просто не рассказывают';
+ else if(dn.length>=3&&!up.length)head='Вы строже к команде, чем она сама: в среднем на '+avg+' пунктов. Возможно, вы видите проблемы, которых команда не замечает, или недооцениваете то, что уже есть. Стоит обсудить, откуда разница';
+ else if(up.length&&dn.length)head='Ваш взгляд расходится с командой в разные стороны. Вы оцениваете выше, чем команда: '+up.map(nm).join(', ')+'. Ниже, чем команда: '+dn.map(nm).join(', ')+'. Начните разговор с этих параметров';
+ else head='Ваш взгляд в целом близок к команде, но расходится в параметрах: '+(up.length?up.map(nm).join(', ')+' (вы оцениваете выше, чем команда)':dn.map(nm).join(', ')+' (вы оцениваете ниже, чем команда)')+'. Начните разговор с них';
+ // связки параметров, которые вместе значат больше, чем по отдельности
+ const pat=[
+  [U(2)&&U(3),'Вы выше команды и в «Открытости», и в «Принятии». Похоже, вы знаете не всю правду: людям пока небезопасно говорить вам о трудностях и несогласии. Начните с себя: попросите обратную связь и покажите, что она что-то меняет'],
+  [U(0)&&U(1),'Вы выше команды и в «Знании соратников», и в «Быть вместе». Похоже, отношения в команде держатся на вас: вы знаете всех, а преданные друг друга — меньше. Помогите им встречаться и без вас'],
+  [U(4)&&(U(2)||U(3)),'Вы выше команды в «Прохождении трудностей» и в безопасности общения. Похоже, конфликты закрываются для вас раньше, чем для команды, а осадок вам не показывают. Вернитесь к последнему конфликту и спросите, как его пережили другие'],
+  [U(3)&&!U(1),'Вместе преданные бывают, но не все чувствуют себя своими, хотя вам кажется иначе. Посмотрите, нет ли в команде узкого круга, в который попадают не все'],
+  [D(2)&&D(3),'«Открытость» и «Принятие» команда оценивает выше вас. С вами безопаснее, чем вам кажется: можно больше доверять людям и меньше держать контроль'],
+  [D(0)&&D(1),'«Знание соратников» и «Быть вместе» команда оценивает выше вас. У неё есть своя жизнь, о которой вы знаете не всё. Это хороший знак: связи растут и без вас'],
+  [D(4)&&!U(2)&&!U(3),'Трудности команда переживает легче, чем вам кажется. Возможно, вы помните конфликты острее и носите их в себе дольше, чем другие']
+ ].filter(x=>x[0]).slice(0,2).map(x=>x[1]);
+ const big=d.map((x,j)=>[x===null?0:Math.abs(x),j]).sort((a,b)=>b[0]-a[0])[0];
+ const tail=big[0]>=GAP?['Сильнее всего ваш взгляд расходится в параметре '+nm(big[1])+': у вас '+pred[big[1]]+'%, у команды '+p[big[1]]+'%']:[];
+ return [head].concat(pat,tail);
+}
+function aiPrompt(s,pred){
+ const p=s.params,L1=[];
+ L1.push('Ты — опытный наставник лидеров вайшнавских команд в подходе «Атма-центричный менеджмент» (АЦМ). В АЦМ санга — это неформальное общение преданных, где Кришна в центре отношений. Цепочка такая: отношения → доверие → самоорганизация. Лидер не может приказать команде быть ближе, но отвечает за время, место, формат и драйв встреч.');
+ L1.push('');
+ L1.push('Я лидер команды «'+L.team+'». Команда прошла анонимный тест «Санга в команде»: ответили '+s.n+' из '+L.size+' преданных. Я тоже прошёл тест и ответил так, как вижу команду я.');
+ L1.push('');
+ L1.push('Результаты по 5 параметрам (0–100%, до 40% — зона роста, 40–69% — есть основа, от 70% — сильная сторона):');
+ P.forEach((pp,j)=>{if(p[j]===null)return;L1.push('- '+pp.n+': команда '+p[j]+'%'+(pred&&pred[j]!==null?', я '+pred[j]+'%':''))});
+ const sens=[[9,'чувствуют себя лишними или «терпимыми»'],[8,'не могут прийти к команде уставшими или в сомнениях'],[10,'не высказывают несогласие со старшим или чувствуют после этого напряжение']];
+ L1.push('');L1.push('Чувствительные вопросы (показано только число людей с низким ответом):');
+ sens.forEach(([i,t])=>L1.push('- '+t+': '+s.qs[i].low));
+ L1.push('');L1.push('Ответы команды по остальным вопросам (сколько человек выбрали каждый вариант):');
+ Q.forEach((q,i)=>{const o=s.qs[i];if(!o.dist)return;L1.push((i+1)+'. '+q.t);q.o.forEach((x,j)=>L1.push('   '+x[1]+' — '+o.dist[j]+(pred&&L.pred[i]===j?' (мой ответ)':'')))});
+ L1.push('');
+ L1.push('Помоги мне:');
+ L1.push('1. Объясни простыми словами, что эти результаты говорят о моей команде и обо мне как лидере. Где мой взгляд расходится с командой и почему так может быть.');
+ L1.push('2. Предложи 2–3 конкретных шага на ближайший месяц: что сделать мне и что предложить команде.');
+ L1.push('3. Помоги подготовить неформальную встречу, где мы обсудим результаты: структура на 60–90 минут с киртаном и прасадом, вопросы для обсуждения и как начать, чтобы никто не почувствовал себя виноватым.');
+ L1.push('');
+ L1.push('Сначала задай мне 3–5 уточняющих вопросов о команде, потом отвечай. Не пытайся угадать, кто из преданных как ответил: тест анонимный, и это важно сохранить.');
+ return L1.join('\n');
 }
 function reportHtml(s,pred){
  const p=s.params,low=p.map((x,j)=>[x,j]).filter(x=>x[0]!==null).sort((a,b)=>a[0]-b[0])[0][1];
@@ -504,7 +565,7 @@ function reportHtml(s,pred){
  if(s.qs[2].avg!==null&&s.qs[0].avg!==null&&(s.qs[0].avg+s.qs[1].avg)/2-s.qs[2].avg>=0.8)notes.push('Биографии друг друга преданные знают, а что происходит с человеком сейчас, — нет. Связь есть, но не живая');
  if(s.qs[11].avg!==null&&p[3]!==null&&(s.qs[9].avg+ (s.qs[10].avg??s.qs[9].avg))/2-s.qs[11].avg>=0.8)notes.push('Между собой преданные равны, но с лидером есть дистанция: мало кто говорит вам, как ему с вами служится');
  const prof=profileOf(p);
- h='<div class="card sun"><h3>С чего начать</h3>'+(pred?'<p class="lead"><b>'+esc(gapSummary(p,pred))+'</b></p>':'')+(prof?'<p><b>Похоже на профиль «'+esc(prof[0])+'».</b> '+esc(prof[1])+'</p>':'')+
+ h='<div class="card sun"><h3>С чего начать</h3>'+(pred?gapSummary(p,pred).map((t,k)=>k?'<p>'+esc(t)+'</p>':'<p class="lead"><b>'+esc(t)+'</b></p>').join(''):'')+(prof?'<p><b>Похоже на профиль «'+esc(prof[0])+'».</b> '+esc(prof[1])+'</p>':'')+
   '<p><b>Главная зона роста — «'+esc(P[low].n)+'».</b> Шаг для неё — в профиле ниже</p>'+notes.map(t=>'<p>'+esc(t)+'</p>').join('')+'</div>'+h;
  // сигналы
  const sig=[];
@@ -518,6 +579,9 @@ function reportHtml(s,pred){
  // вопросы для обсуждения
  const order=p.map((x,j)=>[x===null?101:x,j]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
  h+='<div class="card"><h3>Обсудите с командой</h3><p class="muted small">Покажите команде профиль на неформальной встрече и начните с вопросов по самым слабым параметрам. Сначала пусть каждый ответит письменно и молча, потом по кругу</p><ol class="ask">'+order.map(j=>'<li><span><b>'+esc(P[j].n)+'.</b> '+esc(P[j].ask)+'</span></li>').join('')+'</ol></div>';
+ // разбор с ИИ
+ h+='<div class="card inv ai"><h3>Разобрать с ИИ</h3><p>Скопируйте промпт и вставьте его в новый чат с ИИ-ассистентом, например Claude или ChatGPT. Он поможет понять результаты, выбрать шаги на месяц и подготовить встречу с командой</p><p class="small muted">В промпте только общая статистика команды, без ответов отдельных людей</p>'+
+  '<div class="row" style="margin-top:14px"><button class="btn" id="aiCopy">Скопировать промпт</button></div><div class="toast" id="aiToast"></div><details><summary>Посмотреть промпт</summary><pre id="aiText">'+esc(aiPrompt(s,pred))+'</pre></details></div>';
  // распределение
  h+='<div class="card"><details class="dist"><summary>Ответы по каждому вопросу</summary>'+Q.map((q,i)=>{const o=s.qs[i];
   if(!o.dist)return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b><span class="muted">Чувствительный вопрос. Ответили на 0–1 балл: '+o.low+'</span></div>';
@@ -569,7 +633,7 @@ function route(){
  return initLeader(m[2]);
 }
 addEventListener('hashchange',route);
-if(IS_STAGING){const b=document.createElement('div');b.textContent=DEMO?'Тестовая версия · демо-режим, данные только в этом браузере':'Тестовая версия';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
+if(IS_STAGING){const b=document.createElement('div');b.id='stg';b.textContent=DEMO?'Тестовая версия · демо-режим, данные только в этом браузере':'Тестовая версия';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
 route();
 }
 </script>
