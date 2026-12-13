@@ -60,9 +60,9 @@ a{color:inherit}
  .screen{display:none!important}#leader{display:block!important;animation:none!important}
  .wrap{max-width:none;padding:0}
  .card{box-shadow:none!important;border:1px solid #e6e1d4;break-inside:auto}
- .par,.sig,.dq,.ask li,.card.sun,.keep{break-inside:avoid}
+ .par,.sig,.ask li,.card.sun,.keep{break-inside:avoid}
  h1,h2,h3,.legend,.card>h2+p,.card>h3+p,summary{break-after:avoid;page-break-after:avoid}
- .card:not(:has(.par,.dq)){break-inside:avoid}
+ .card:not(:has(.par)){break-inside:avoid}
  .track i{transition:none!important}
 }
 .cta{background:var(--sun);color:#1d2b5a;border-radius:18px;padding:16px 20px;margin-top:14px}
@@ -124,14 +124,6 @@ input[type=text],input[type=email],input[type=number]{font:500 17px Manrope,sans
 .sig .ic{font-size:20px;line-height:1.3}
 .big-n{font-family:Caveat,cursive;font-weight:700;font-size:clamp(56px,9vw,80px);line-height:1}
 .status{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap}
-.dist{margin-top:6px}
-.dist summary{cursor:pointer;font-weight:600;padding:6px 0}
-.dq{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
-.dq b{display:block;margin-bottom:6px}
-.dr{display:grid;grid-template-columns:minmax(0,1fr) 120px 28px;gap:10px;align-items:center;font-size:14px;color:var(--soft);padding:2px 0}
-.dr .t{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.dr .t i{display:block;height:100%;background:var(--soft)}
-.dr .t i.mine{background:var(--ink)}
-.dr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .ask{counter-reset:a;list-style:none;padding:0;margin:12px 0 0;display:grid;gap:14px}
 .ask li{counter-increment:a;display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
 .ask li::before{content:counter(a);font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--hl)}
@@ -141,7 +133,7 @@ input[type=text],input[type=email],input[type=number]{font:500 17px Manrope,sans
 .demo .x{position:absolute;top:6px;right:8px;width:auto;margin:0;padding:2px 6px;background:none}
 footer{border-top:1px solid var(--line);margin-top:48px}
 footer div{max-width:760px;margin:0 auto;padding:22px max(5vw,16px);font-size:14px;color:var(--soft)}
-@media(max-width:560px){.dr{grid-template-columns:minmax(0,1fr) 70px 24px}.demo{left:12px;right:12px;max-width:none}}
+@media(max-width:560px){.demo{left:12px;right:12px;max-width:none}}
 </style>
 </head>
 <body>
@@ -396,7 +388,7 @@ function aggregate(rows){ // rows — массив ответов команды
  const qs=Q.map((q,i)=>{const dist=q.o.map(()=>0);rows.forEach(r=>dist[r[i]]++);
   const sc=rows.map(r=>q.o[r[i]][0]).filter(v=>v!==null);
   const o={avg:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null,flag:q.o.findIndex(x=>x[0]===null)>=0?dist[q.o.findIndex(x=>x[0]===null)]:null};
-  if(q.sens)o.low=bucket(rows.filter(r=>q.o[r[i]][0]!==null&&q.o[r[i]][0]<=1).length);else o.dist=dist;
+  if(q.sens)o.low=bucket(rows.filter(r=>q.o[r[i]][0]!==null&&q.o[r[i]][0]<=1).length);
   return o});
  return {n,params,qs};
 }
@@ -613,8 +605,6 @@ function aiPrompt(s,pred){
  const sens=[[9,'чувствуют себя лишними или «терпимыми»'],[8,'не могут прийти к команде уставшими или в сомнениях'],[10,'не высказывают несогласие со старшим или чувствуют после этого напряжение']];
  L1.push('');L1.push('Чувствительные вопросы (показано только число людей с низким ответом):');
  sens.forEach(([i,t])=>L1.push('- '+t+': '+s.qs[i].low));
- L1.push('');L1.push('Ответы команды по остальным вопросам (сколько человек выбрали каждый вариант):');
- Q.forEach((q,i)=>{const o=s.qs[i];if(!o.dist)return;L1.push((i+1)+'. '+q.t);q.o.forEach((x,j)=>L1.push('   '+x[1]+' — '+o.dist[j]+(pred&&L.pred[i]===j?' (мой ответ)':'')))});
  L1.push('');
  L1.push('Помоги мне:');
  L1.push('1. Объясни простыми словами, что эти результаты говорят о моей команде и обо мне как лидере. Где мой взгляд расходится с командой и почему так может быть.');
@@ -653,11 +643,6 @@ function reportHtml(s,pred){
  // разбор с ИИ
  h+='<div class="card inv ai"><h3>Разобрать с ИИ</h3><p>Скопируйте промпт и вставьте его в новый чат с ИИ-ассистентом, например Claude или ChatGPT. Он поможет понять результаты, выбрать шаги на месяц и подготовить встречу с командой</p><p class="small muted">В промпте только общая статистика команды, без ответов отдельных людей</p>'+
   '<div class="row" style="margin-top:14px"><button class="btn" id="aiCopy">Скопировать промпт</button></div><div class="toast" id="aiToast"></div><details><summary>Посмотреть промпт</summary><pre id="aiText">'+esc(aiPrompt(s,pred))+'</pre></details></div>';
- // распределение
- h+='<div class="card"><details class="dist"><summary>Ответы по каждому вопросу</summary>'+Q.map((q,i)=>{const o=s.qs[i];
-  if(!o.dist)return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b><span class="muted">Чувствительный вопрос. Ответили на 0–1 балл: '+o.low+'</span></div>';
-  const mx=Math.max(1,...o.dist),pi=pred?L.pred[i]:-1;
-  return '<div class="dq"><b>'+(i+1)+'. '+esc(q.t)+'</b>'+q.o.map((x,j)=>'<div class="dr"><span>'+esc(x[1])+(j===pi?' · <i>ваш ответ</i>':'')+'</span><span class="t"><i style="width:'+(o.dist[j]/mx*100)+'%"></i></span><span>'+o.dist[j]+'</span></div>').join('')+'</div>'}).join('')+'</details></div>';
  return h;
 }
 
