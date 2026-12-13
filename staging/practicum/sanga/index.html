@@ -72,7 +72,7 @@ input[type=text],input[type=email],input[type=number]{font:500 17px Manrope,sans
 @media(hover:hover){.opt:hover{border-color:var(--soft)}}
 .opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,var(--paper))}
 .opt.flag{border-style:dashed;color:var(--soft)}
-.predict-note{font-size:14.5px;padding:8px 12px;border-radius:12px;background:var(--hl2);display:inline-block;margin-bottom:14px}
+.predict-note{font-size:14.5px;padding:8px 12px;border-radius:12px;background:var(--hl2);display:inline-block;margin-bottom:6px}
 /* результаты */
 .par{padding:14px 0;border-top:1px solid var(--line)}
 .par:first-of-type{border-top:0}
@@ -383,7 +383,7 @@ function startQuiz(m,done){const dp=document.querySelector('.demo');if(dp)dp.rem
 function renderQ(){
  const q=Q[qi];$('qBar').style.width=(qi/Q.length*100)+'%';$('qCount').textContent=(qi+1)+' из '+Q.length;$('qBack').disabled=qi===0;
  $('q').innerHTML=(mode==='predict'?'<span class="predict-note">Тест лидера: отвечайте так, как видите свою команду вы</span><br>':'')+
-  '<span class="sect">'+esc(P[q.p].n)+'</span><h2>'+esc(mode==='predict'&&q.l?q.l:q.t)+'</h2>'+(qi<3?'<p class="qhint">Если сомневаетесь, знаете ли вы что-то, считайте, что не знаете</p>':'<div style="height:22px"></div>')+
+  '<h2>'+esc(mode==='predict'&&q.l?q.l:q.t)+'</h2>'+(qi<3?'<p class="qhint">Если сомневаетесь, знаете ли вы что-то, считайте, что не знаете</p>':'<div style="height:22px"></div>')+
   '<div class="opts">'+q.o.map((o,j)=>'<button class="opt'+(o[0]===null?' flag':'')+(ans[qi]===j?' sel':'')+'" data-v="'+j+'">'+esc(mode==='predict'&&q.lo?q.lo[j]:o[1])+'</button>').join('')+'</div>';
 }
 $('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||lock)return;ans[qi]=+b.dataset.v;b.classList.add('sel');lock=true;
