@@ -6,7 +6,8 @@
   python3 tools/regress/regress.py --target prod   # корень репозитория (то, что уже на проде)
   python3 tools/regress/regress.py --only quizzes  # один раздел: static, pages, visual, quizzes, consent, og, weight, sanga
 
-Отчёт: <out>/report.md, галерея скриншотов: <out>/gallery.html (по умолчанию out=/tmp/acm-regress).
+Отчёт: <out>/report.md, итог по ID проверок: <out>/results.json, галерея скриншотов: <out>/gallery.html (по умолчанию out=/tmp/acm-regress).
+ID проверок — из таблицы «Регресс АЦМ — каталог проверок»; строки для неё печатает tools/regress/to_sheet.py.
 Код выхода 1, если есть ошибки (FAIL). Предупреждения (WARN) выкатку не блокируют.
 """
 import argparse, functools, http.server, json, os, re, shutil, socketserver, sys, tempfile, threading, time
@@ -18,11 +19,25 @@ ROOT = Path(__file__).resolve().parents[2]
 BASELINE = Path(__file__).parent / '.baseline'
 
 class R:
+    """Строки отчёта. cid — ID проверки из таблицы «Регресс АЦМ — каталог проверок»."""
     def __init__(s): s.rows = []
-    def ok(s, sec, msg): s.rows.append(('OK', sec, msg))
-    def warn(s, sec, msg): s.rows.append(('WARN', sec, msg))
-    def fail(s, sec, msg): s.rows.append(('FAIL', sec, msg))
+    def ok(s, sec, msg, cid=None): s.rows.append(('OK', sec, msg, cid))
+    def warn(s, sec, msg, cid=None): s.rows.append(('WARN', sec, msg, cid))
+    def fail(s, sec, msg, cid=None): s.rows.append(('FAIL', sec, msg, cid))
+    def done(s, sec, ids):
+        """Проверки раздела без замечаний получают OK, чтобы каждая была видна в отчёте по своему ID."""
+        for i in ids:
+            if not any(r[3] == i for r in s.rows): s.ok(sec, 'без замечаний', i)
     def failed(s): return any(r[0] == 'FAIL' for r in s.rows)
+    def by_id(s):
+        """Итог по каждому ID: FAIL важнее WARN, WARN важнее OK; замечания собираются."""
+        order = ['OK', 'WARN', 'FAIL']; res = {}
+        for st, sec, msg, cid in s.rows:
+            if not cid: continue
+            cur = res.setdefault(cid, {'result': 'OK', 'notes': []})
+            if st != 'OK': cur['notes'].append(msg)
+            if order.index(st) > order.index(cur['result']): cur['result'] = st
+        return res
 rep = R()
 
 # ---------- сервер: копия сайта без /staging/ в пути, чтобы работать как прод ----------
@@ -63,25 +78,25 @@ def sec_static(site):
     for f in site_files(site):
         t = f.read_text(encoding='utf-8', errors='ignore')
         for s, why in C.FORBIDDEN:
-            if s in t: rep.fail(S, f'{f.relative_to(site)}: {why}'); bad += 1
+            if s in t: rep.fail(S, f'{f.relative_to(site)}: {why}', 'STAT-01'); bad += 1
         for ref in re.findall(r'''(?:src|href)=["']([^"'#?]+\.(?:webp|jpg|jpeg|png|svg|js|css))''', t) + \
                    re.findall(r'''['"](\.\./[^'"?]+\.(?:webp|jpg|jpeg|png))['"]''', t):
             if ref.startswith(('http', '//', 'data:')): continue
             target = (f.parent / ref).resolve()
             if not target.exists():
-                rep.fail(S, f'{f.relative_to(site)} ссылается на несуществующий {ref}'); bad += 1
+                rep.fail(S, f'{f.relative_to(site)} ссылается на несуществующий {ref}', 'STAT-02'); bad += 1
     # assets/*.js с подставляемыми путями (roles-nav)
     for js in (site / 'assets').glob('*.js'):
         for ref in re.findall(r"assets/img/[\w.-]+", js.read_text(encoding='utf-8')):
-            if not (site / ref).exists(): rep.fail(S, f'{js.name} ссылается на несуществующий {ref}'); bad += 1
+            if not (site / ref).exists(): rep.fail(S, f'{js.name} ссылается на несуществующий {ref}', 'STAT-02'); bad += 1
     # версии скриптов совпадают на всех страницах
     vers = {}
     for f in site.rglob('*.html'):
         for name, v in re.findall(r'assets/(roles-nav|consent)\.js(\?v=\d+)?', f.read_text(encoding='utf-8')):
             vers.setdefault(name, set()).add(v or '—')
     for name, vs in vers.items():
-        if len(vs) > 1: rep.warn(S, f'{name}.js подключён с разными версиями: {sorted(vs)}')
-    if not bad: rep.ok(S, 'запрещённые строки и битые ссылки на файлы не найдены')
+        if len(vs) > 1: rep.warn(S, f'{name}.js подключён с разными версиями: {sorted(vs)}', 'STAT-03')
+    rep.done(S, ['STAT-01', 'STAT-02', 'STAT-03'])
 
 # ---------- 1. страницы ----------
 def sec_pages(base, b):
@@ -100,33 +115,34 @@ def sec_pages(base, b):
             bad = [x for x in bad if not any(k in x for k in C.KNOWN_CONSOLE)]
             broken = pg.evaluate("[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&!%s.includes(i.id)).map(i=>i.getAttribute('src'))" % json.dumps(C.KNOWN_EMPTY_IMG_IDS))
             ovf = pg.evaluate('document.documentElement.scrollWidth>window.innerWidth+1')
-            for e in errs: rep.fail(S, f'{name}: ошибка в консоли: {e[:160]}')
-            for x in bad: rep.fail(S, f'{name}: не найден {x}')
-            for x in broken: rep.fail(S, f'{name}: не загрузилась картинка {x}')
-            if ovf: rep.fail(S, f'{name}: страница шире экрана')
+            for e in errs: rep.fail(S, f'{name}: ошибка в консоли: {e[:160]}', 'PAGE-01')
+            for x in bad: rep.fail(S, f'{name}: не найден {x}', 'PAGE-02')
+            for x in broken: rep.fail(S, f'{name}: не загрузилась картинка {x}', 'PAGE-03')
+            if ovf: rep.fail(S, f'{name}: страница шире экрана', 'PAGE-04')
             if pg_path in C.NAV_PAGES:
                 cards = pg.evaluate("document.querySelectorAll('#acm-nav .an-card, #acm-nav article, #acm-nav > div > div').length")
                 links = pg.evaluate("[...document.querySelectorAll('#acm-nav a[href]')].map(a=>a.href)")
-                if len(links) < 3: rep.fail(S, f'{name}: в «Трёх ролях лидера» меньше 3 рабочих ссылок ({len(links)})')
+                if len(links) < 3: rep.fail(S, f'{name}: в «Трёх ролях лидера» меньше 3 рабочих ссылок ({len(links)})', 'PAGE-05')
                 for l in links:
                     if '127.0.0.1' in l:
                         st = pg.request.get(l.split('#')[0]).status
-                        if st >= 400: rep.fail(S, f'{name}: ссылка из «Трёх ролей» {l} → {st}')
+                        if st >= 400: rep.fail(S, f'{name}: ссылка из «Трёх ролей» {l} → {st}', 'PAGE-05')
             if pg_path in C.ROLE_PAGES and vpn == 'mac':
                 crumb = pg.locator('.hero-t a[href="../roles/"]')
                 if crumb.count():
                     st = pg.request.get(crumb.first.evaluate('a=>a.href')).status
-                    if st >= 400: rep.fail(S, f'{name}: «Три роли лидера» на обложке ведёт на несуществующий обзор ({st})')
-                else: rep.fail(S, f'{name}: нет ссылки «Три роли лидера» на обзор на обложке')
+                    if st >= 400: rep.fail(S, f'{name}: «Три роли лидера» на обложке ведёт на несуществующий обзор ({st})', 'PAGE-06')
+                else: rep.fail(S, f'{name}: нет ссылки «Три роли лидера» на обзор на обложке', 'PAGE-06')
             if pg_path in C.NAV_PAGES and pg_path != 'roles/':
                 if not pg.locator('#acm-nav a.an-wide[href$="roles/"]').count():
-                    rep.fail(S, f'{name}: в «Трёх ролях лидера» нет карточки обзора')
+                    rep.fail(S, f'{name}: в «Трёх ролях лидера» нет карточки обзора', 'PAGE-05')
             # внутренние ссылки
             for href in pg.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.includes('127.0.0.1'))"):
                 u = href.split('#')[0]
-                if u and pg.request.get(u).status >= 400: rep.fail(S, f'{name}: битая ссылка {href}')
+                if u and pg.request.get(u).status >= 400: rep.fail(S, f'{name}: битая ссылка {href}', 'PAGE-07')
             pg.close()
     rep.ok(S, f'проверено {len(C.PAGES)} страниц × {len(C.VIEWPORTS)} экрана')
+    rep.done(S, [f'PAGE-0{i}' for i in range(1, 8)])
 
 # ---------- 2. внешний вид: скриншоты, галерея, сравнение ----------
 def sec_visual(base, b, out):
@@ -153,7 +169,7 @@ def sec_visual(base, b, out):
                 else:
                     d = ImageChops.difference(a, c).convert('L').point(lambda v: 255 if v > 24 else 0)
                     diff = round(100 * sum(d.histogram()[255:]) / (a.width * a.height), 2)
-                if diff and diff > C.VISUAL_DIFF_WARN: rep.warn(S, f'{key}: изменилось {diff}% экрана с прошлого прогона')
+                if diff and diff > C.VISUAL_DIFF_WARN: rep.warn(S, f'{key}: изменилось {diff}% экрана с прошлого прогона', 'VIS-02')
             cards.append((key, first.name, full.name, diff))
             pg.close()
     html = ['<meta charset="utf-8"><title>Регресс: скриншоты</title><style>body{font:14px system-ui;background:#eee;margin:20px}'
@@ -163,13 +179,16 @@ def sec_visual(base, b, out):
         html.append(f'<div class="c"><b>{key}</b> {"<span class=d>изменилось "+str(d)+"%</span>" if d else ""}'
                     f'<a href="shots/{f2}"><img src="shots/{f1}"></a></div>')
     (out / 'gallery.html').write_text('\n'.join(html), encoding='utf-8')
-    rep.ok(S, f'скриншоты: {out / "gallery.html"}')
+    rep.ok(S, f'скриншоты: {out / "gallery.html"}', 'VIS-01')
+    rep.done(S, ['VIS-02'])
 
 def save_baseline(out):
     BASELINE.mkdir(exist_ok=True)
     for f in (out / 'shots').glob('*-full.png'): shutil.copy(f, BASELINE / f.name)
 
 # ---------- 3. тесты: все результаты ----------
+QID = {'visionary': 'QUIZ-VIS', 'manager': 'QUIZ-MAN'}  # префиксы ID в таблице
+GID = {'visionary': {'granted': 'CK-08', 'denied': 'CK-09'}, 'manager': {'granted': 'CK-10', 'denied': 'CK-11'}}
 PICK_JS = """(T)=>{const Q=window.__acmQuiz,f=Q.flow[Q.i],P1=Q.P1,COUNT=Q.COUNT,STAGE=Q.STAGE,qOpts=Q.qOpts;
  if(f.t==='gate')return {t:'one',v:T.mode};
  if(f.t==='stage')return {t:'one',v:String(STAGE.o[0][0])};
@@ -217,32 +236,33 @@ def sec_quizzes(base, b):
             try:
                 done = run_quiz(pg, url, T)
             except Exception as e:
-                rep.fail(S, f'{name}: тест не проходится ({str(e)[:120]})'); ctx.close(); continue
-            if not done: rep.fail(S, f'{name}: не дошёл до результата'); ctx.close(); continue
+                rep.fail(S, f'{name}: тест не проходится ({str(e)[:120]})', QID[qn] + '-01'); ctx.close(); continue
+            if not done: rep.fail(S, f'{name}: не дошёл до результата', QID[qn] + '-01'); ctx.close(); continue
             title = pg.inner_text('#lvl').strip(); got.add(title)
             img = pg.evaluate("(()=>{const i=document.getElementById('lvlImg');return i?{s:i.getAttribute('src'),w:i.naturalWidth,dw:i.clientWidth*devicePixelRatio}:null})()")
             notes = pg.evaluate("[...document.querySelectorAll('#lvlNotes li')].map(l=>l.textContent)")
             text = pg.inner_text('#lvlText') if pg.locator('#lvlText').count() else ''
-            if title not in q['titles']: rep.fail(S, f'{name}: неожиданный заголовок «{title}»')
-            if not img or not img['w']: rep.fail(S, f'{name}: не загрузилась картинка результата')
-            elif img['w'] < img['dw'] * 0.75: rep.warn(S, f'{name}: картинка {img["s"]} мыльная ({img["w"]}px при показе {int(img["dw"])}px)')
-            if not text.strip(): rep.fail(S, f'{name}: пустой текст результата')
+            if title not in q['titles']: rep.fail(S, f'{name}: неожиданный заголовок «{title}»', QID[qn] + '-01')
+            if not img or not img['w']: rep.fail(S, f'{name}: не загрузилась картинка результата', QID[qn] + '-02')
+            elif img['w'] < img['dw'] * 0.75: rep.warn(S, f'{name}: картинка {img["s"]} мыльная ({img["w"]}px при показе {int(img["dw"])}px)', QID[qn] + '-02')
+            if not text.strip(): rep.fail(S, f'{name}: пустой текст результата', QID[qn] + '-02')
             if T['mode'] == 'past' and not any('прошлому опыту' in n for n in notes) and 'прошлому опыту' not in text:
-                rep.fail(S, f'{name}: нет оговорки про прошлый опыт')
+                rep.fail(S, f'{name}: нет оговорки про прошлый опыт', QID[qn] + '-02')
             if T.get('solo') and not any('к вам пока не относится' in n for n in notes) and 'к вам пока не относится' not in text:
-                rep.fail(S, f'{name}: нет оговорки «служу один»')
+                rep.fail(S, f'{name}: нет оговорки «служу один»', QID[qn] + '-02')
             # копирование и «пройти заново»
             if pg.locator('#copy').count() and pg.locator('#copy').is_visible():
                 pg.click('#copy'); pg.wait_for_timeout(300)
                 clip = pg.evaluate('navigator.clipboard.readText().catch(()=>"")')
-                if title not in clip: rep.warn(S, f'{name}: в скопированном результате нет заголовка')
+                if title not in clip: rep.warn(S, f'{name}: в скопированном результате нет заголовка', QID[qn] + '-02')
             pg.click('#again'); pg.wait_for_timeout(400)
-            if pg.locator('#again').is_visible(): rep.fail(S, f'{name}: «Пройти заново» не сбросил тест')
-            for e in errs: rep.fail(S, f'{name}: ошибка {e[:140]}')
+            if pg.locator('#again').is_visible(): rep.fail(S, f'{name}: «Пройти заново» не сбросил тест', QID[qn] + '-03')
+            for e in errs: rep.fail(S, f'{name}: ошибка {e[:140]}', QID[qn] + '-02')
             ctx.close()
         missing = [t for t in q['titles'] if t not in got]
-        if missing: rep.fail(S, f'{qn}: не удалось получить результаты {missing}')
-        else: rep.ok(S, f'{qn}: все {len(q["titles"])} результатов показываются')
+        if missing: rep.fail(S, f'{qn}: не удалось получить результаты {missing}', QID[qn] + '-01')
+        else: rep.ok(S, f'{qn}: все {len(q["titles"])} результатов показываются', QID[qn] + '-01')
+        rep.done(S, [QID[qn] + '-02', QID[qn] + '-03'])
 
 # ---------- 4–5. cookie и цели Метрики ----------
 def sec_consent(base, b):
@@ -252,26 +272,26 @@ def sec_consent(base, b):
     pg.on('request', lambda r: ym.append(r.url) if 'mc.yandex' in r.url else None)
     u = base + 'manager/'
     pg.goto(u, wait_until='networkidle')
-    chk = lambda cond, msg: rep.ok(S, msg) if cond else rep.fail(S, 'НЕ ' + msg)
-    chk(pg.locator('#acm-cookie').count() == 1 and not ym and pg.evaluate('typeof ym') == 'undefined', 'до выбора баннер есть, Метрика не грузится')
+    chk = lambda cond, msg, cid=None: rep.ok(S, msg, cid) if cond else rep.fail(S, 'НЕ ' + msg, cid)
+    chk(pg.locator('#acm-cookie').count() == 1 and not ym and pg.evaluate('typeof ym') == 'undefined', 'до выбора баннер есть, Метрика не грузится', 'CK-01')
     pg.click('#acm-cookie .n'); pg.reload(wait_until='networkidle')
-    chk(pg.locator('#acm-cookie').count() == 0 and not ym, 'отказ сохраняется, Метрики нет')
+    chk(pg.locator('#acm-cookie').count() == 0 and not ym, 'отказ сохраняется, Метрики нет', 'CK-02')
     pg.click('[data-cookie-settings]'); pg.wait_for_timeout(200)
-    chk(pg.locator('#acm-cookie').count() == 1, '«Настройки cookie» открывают баннер')
+    chk(pg.locator('#acm-cookie').count() == 1, '«Настройки cookie» открывают баннер', 'CK-03')
     pg.click('#acm-cookie .y'); pg.wait_for_timeout(800)
-    chk(pg.evaluate('typeof ym') == 'function' and len(ym) > 0, '«Принять» включает Метрику')
+    chk(pg.evaluate('typeof ym') == 'function' and len(ym) > 0, '«Принять» включает Метрику', 'CK-04')
     pg.reload(wait_until='networkidle'); pg.wait_for_timeout(500)
-    chk(pg.locator('#acm-cookie').count() == 0 and pg.evaluate('typeof ym') == 'function', 'после согласия баннера нет, Метрика работает')
+    chk(pg.locator('#acm-cookie').count() == 0 and pg.evaluate('typeof ym') == 'function', 'после согласия баннера нет, Метрика работает', 'CK-05')
     pg.evaluate("document.cookie='_ym_uid=1; path=/'")
     pg.click('[data-cookie-settings]'); pg.wait_for_timeout(200)
     with pg.expect_navigation(): pg.click('#acm-cookie .n')
     pg.wait_for_timeout(400)
-    chk(pg.evaluate('typeof ym') == 'undefined' and '_ym_uid' not in pg.evaluate('document.cookie'), 'отзыв согласия выключает Метрику и удаляет её cookie')
+    chk(pg.evaluate('typeof ym') == 'undefined' and '_ym_uid' not in pg.evaluate('document.cookie'), 'отзыв согласия выключает Метрику и удаляет её cookie', 'CK-06')
     pg.evaluate("localStorage.setItem('acm_consent_v2',JSON.stringify({c:'granted',t:Date.now()-400*864e5}))"); pg.reload(wait_until='networkidle')
-    chk(pg.locator('#acm-cookie').count() == 1 and pg.evaluate('typeof ym') == 'undefined', 'через 12 месяцев баннер снова')
+    chk(pg.locator('#acm-cookie').count() == 1 and pg.evaluate('typeof ym') == 'undefined', 'через 12 месяцев баннер снова', 'CK-07')
     for p in ['cookies/', 'privacy/', 'quizzes/visionary/']:
         q = ctx.new_page(); q.goto(base + p, wait_until='networkidle')
-        if q.locator('[data-cookie-settings]').count() == 0: rep.fail(S, f'{p}: нет ссылки «Настройки cookie»')
+        if q.locator('[data-cookie-settings]').count() == 0: rep.fail(S, f'{p}: нет ссылки «Настройки cookie»', 'CK-03')
         q.close()
     ctx.close()
     # цели Метрики: подменяем ym и смотрим вызовы
@@ -287,9 +307,9 @@ def sec_consent(base, b):
             goals = pg.evaluate('window.__goals')
             if consent == 'granted':
                 miss = [g for g in C.GOALS if g not in goals]
-                chk(not miss, f'{qn}: цели Метрики после согласия отправляются' + (f' (нет {miss})' if miss else ''))
+                chk(not miss, f'{qn}: цели Метрики после согласия отправляются' + (f' (нет {miss})' if miss else ''), GID[qn]['granted'])
             else:
-                chk(not goals, f'{qn}: после отказа цели не отправляются')
+                chk(not goals, f'{qn}: после отказа цели не отправляются', GID[qn]['denied'])
             ctx.close()
 
 # ---------- 5б. закрытый тест «Санга в команде» (в демо-режиме, данные только в браузере) ----------
@@ -298,10 +318,10 @@ def sec_sanga(base, b, site):
     url = base + C.SANGA
     page_file = site / C.SANGA / 'index.html'
     src = page_file.read_text(encoding='utf-8')
-    chk = lambda cond, msg: rep.ok(S, msg) if cond else rep.fail(S, 'НЕ ' + msg)
-    chk('noindex' in src, 'страница закрыта от поисковиков (noindex)')
+    chk = lambda cond, msg, cid=None: rep.ok(S, msg, cid) if cond else rep.fail(S, 'НЕ ' + msg, cid)
+    chk('noindex' in src, 'страница закрыта от поисковиков (noindex)', 'SAN-01')
     refs = [str(f.relative_to(site)) for f in site.rglob('*.html') if f != page_file and 'practicum/sanga' in f.read_text(encoding='utf-8', errors='ignore')]
-    chk(not refs, 'на тест нет ссылок с других страниц' + (f' (есть в {refs})' if refs else ''))
+    chk(not refs, 'на тест нет ссылок с других страниц' + (f' (есть в {refs})' if refs else ''), 'SAN-02')
     if re.search(r"const API_URL='[^']+'", src):
         rep.warn(S, 'подключена настоящая таблица (API_URL): сценарии в браузере пропущены, чтобы не писать тестовые данные')
         return
@@ -319,90 +339,121 @@ def sec_sanga(base, b, site):
         pg.goto(url + h); pg.reload(); pg.wait_for_timeout(300)
     def no_overflow(where):
         w = pg.evaluate('document.documentElement.scrollWidth')
-        if w > 391: rep.fail(S, f'{where}: страница шире экрана ({w}px)')
+        if w > 391: rep.fail(S, f'{where}: страница шире экрана ({w}px)', 'SAN-44')
     # 1. создание
     pg.goto(url); pg.wait_for_selector('#create.on')
-    chk(pg.locator('#prevBars .par').count() == 5 and pg.text_content('#prevSum').strip() != '', 'на первой странице есть превью результата')
-    pg.click('#createBtn'); chk(pg.text_content('#createErr') != '', 'пустая форма показывает ошибку')
+    chk(pg.locator('#prevBars .par').count() == 5 and pg.text_content('#prevSum').strip() != '', 'на первой странице есть превью результата', 'SAN-03')
+    pg.click('#createBtn'); chk(pg.text_content('#createErr') != '', 'пустая форма показывает ошибку', 'SAN-04')
     pg.fill('#fLeader', 'Лидер'); pg.fill('#fTeam', '<b>Кухня</b>'); pg.fill('#fEmail', 'a@b.ru'); pg.fill('#fSize', '6'); pg.check('#fAgree')
     pg.click('#createBtn'); pg.clock.run_for(400); pg.wait_for_selector('#created.on')
     team_link = pg.text_content('#cdTeamLink'); key_link = pg.text_content('#cdLeaderLink')
     code, key = team_link.split('#t=')[1], key_link.split('#r=')[1]
-    chk(team_link in pg.text_content('#cdInvite'), 'текст-приглашение содержит ссылку для команды')
+    chk(team_link in pg.text_content('#cdInvite'), 'текст-приглашение содержит ссылку для команды', 'SAN-05')
     no_overflow('создание')
     # 2. севак: тест, двойной клик, результат, повторный заход
     open_hash('#t=' + code); pg.wait_for_selector('#intro.on')
-    chk('<b>' in pg.text_content('#inTeam'), 'название команды выводится как текст, а не HTML')
+    chk('<b>' in pg.text_content('#inTeam'), 'название команды выводится как текст, а не HTML', 'SAN-06')
     pg.click('#inStart'); answer([1] * 13)
     pg.wait_for_selector('#quiz.on .opt'); pg.locator('#q .opt').nth(1).click(); pg.clock.run_for(240)
     try: pg.locator('#q .opt').nth(2).click(timeout=300)
     except Exception: pass
     pg.clock.run_for(800); pg.wait_for_selector('#result.on')
-    chk(len(pg.evaluate(DB)['teams'][code]['rows']) == 1, 'двойной клик на последнем вопросе даёт один ответ')
-    chk(pg.locator('#resPars .par').count() == 5 and pg.locator('#resSteps .cta').count() == 1, 'севак видит свой профиль и шаг')
+    chk(len(pg.evaluate(DB)['teams'][code]['rows']) == 1, 'двойной клик на последнем вопросе даёт один ответ', 'SAN-07')
+    chk(pg.locator('#resPars .par').count() == 5 and pg.locator('#resSteps .cta').count() == 1, 'севак видит свой профиль и шаг', 'SAN-08')
     no_overflow('результат севака')
     open_hash('#t=' + code); pg.wait_for_selector('#intro.on')
-    chk(pg.is_visible('#inMine') and not pg.is_visible('#inStart'), 'при повторном заходе предлагается свой результат, «Начать» скрыта')
+    chk(pg.is_visible('#inMine') and not pg.is_visible('#inStart'), 'при повторном заходе предлагается свой результат, «Начать» скрыта', 'SAN-09')
     # 3. лидер: меньше 4 ответов
     open_hash('#r=' + key); pg.wait_for_selector('#leader.on')
-    chk(pg.locator('#ldActions button').first.is_disabled(), 'при <4 ответах завершить тест нельзя')
-    chk(pg.locator('#report .rz').count() == 0, 'пока тест открыт, статистики нет')
+    chk(pg.locator('#ldActions button').first.is_disabled(), 'при <4 ответах завершить тест нельзя', 'SAN-10')
+    chk(pg.locator('#report .rz').count() == 0, 'пока тест открыт, статистики нет', 'SAN-11')
     # 4. автообновление
     setteam(code, rows=[[2] * 14] * 4)
     pg.clock.run_for(61000); pg.wait_for_timeout(300)
-    chk(pg.text_content('#ldCount') == '4' and not pg.locator('#ldActions button').first.is_disabled(), 'число ответивших обновляется само, кнопка завершения включается')
+    chk(pg.text_content('#ldCount') == '4' and not pg.locator('#ldActions button').first.is_disabled(), 'число ответивших обновляется само, кнопка завершения включается', 'SAN-12')
     # 5. тест лидера: свои формулировки
     pg.click('#ldPred'); answer([3] * 10)
-    chk('с вами' in pg.text_content('#q h2'), 'в тесте лидера свои формулировки вопросов')
+    chk('с вами' in pg.text_content('#q h2'), 'в тесте лидера свои формулировки вопросов', 'SAN-13')
     answer([3] * 4); pg.wait_for_selector('#leader.on')
     # 6. срок прошёл, <4 → продление
     setteam(code, rows=[[2] * 14] * 3, deadline=0)
     open_hash('#r=' + key); pg.wait_for_selector('#leader.on')
-    chk('Продлить' in pg.text_content('#ldActions'), 'после срока при <4 ответах предлагается продлить')
+    chk('Продлить' in pg.text_content('#ldActions'), 'после срока при <4 ответах предлагается продлить', 'SAN-14')
     pg.locator('#ldActions button').first.click(); pg.clock.run_for(400); pg.wait_for_timeout(200)
-    chk(not pg.evaluate(DB)['teams'][code]['closedAt'] and pg.evaluate(DB)['teams'][code]['deadline'] > 0, 'продление открывает тест снова')
+    chk(not pg.evaluate(DB)['teams'][code]['closedAt'] and pg.evaluate(DB)['teams'][code]['deadline'] > 0, 'продление открывает тест снова', 'SAN-15')
     # 7. отчёт: три разных команды
     rows_a = [[3,2,2,3,2,3,2,3,3,3,3,2,3,3],[2,1,1,1,1,2,1,2,2,2,2,0,2,2],[1,0,0,0,1,0,1,1,1,1,0,0,1,4],[0,0,0,1,1,1,1,2,1,2,4,0,4,4],[2,2,1,2,1,1,0,1,0,1,1,1,1,1]]
     cases = [
-        ('лидер выше команды', [3,3,2,3,2,3,2,3,3,3,3,3,3,3], rows_a, ['заметно лучше', 'Средние цифры прячут']),
-        ('сильная команда', [3,2,2,3,2,3,3,3,3,3,3,2,3,3], [[3,3,2,3,2,3,3,3,3,3,3,2,3,3],[3,2,2,3,3,3,2,3,3,3,2,3,3,3],[2,2,2,2,2,3,2,2,3,3,3,2,3,2],[3,3,3,3,2,3,3,3,2,3,3,3,2,3]], ['живая санга', 'сильна по всем']),
-        ('неровная, лидер строже', [2,1,1,2,1,1,0,1,1,1,1,1,1,1], [[3,3,2,3,3,3,0,1,1,3,1,0,2,4],[3,3,2,3,3,3,1,1,2,3,1,0,2,4],[3,2,1,3,2,3,1,0,1,2,0,0,1,4],[3,3,3,3,3,2,0,1,1,3,1,1,2,3]], ['Картина неровная', 'Кришны на них мало', 'строже']),
+        ('SAN-16', 'лидер выше команды', [3,3,2,3,2,3,2,3,3,3,3,3,3,3], rows_a, ['заметно лучше', 'Средние цифры прячут']),
+        ('SAN-17', 'сильная команда', [3,2,2,3,2,3,3,3,3,3,3,2,3,3], [[3,3,2,3,2,3,3,3,3,3,3,2,3,3],[3,2,2,3,3,3,2,3,3,3,2,3,3,3],[2,2,2,2,2,3,2,2,3,3,3,2,3,2],[3,3,3,3,2,3,3,3,2,3,3,3,2,3]], ['живая санга', 'сильна по всем']),
+        ('SAN-18', 'неровная, лидер строже', [2,1,1,2,1,1,0,1,1,1,1,1,1,1], [[3,3,2,3,3,3,0,1,1,3,1,0,2,4],[3,3,2,3,3,3,1,1,2,3,1,0,2,4],[3,2,1,3,2,3,1,0,1,2,0,0,1,4],[3,3,3,3,3,2,0,1,1,3,1,1,2,3]], ['Картина неровная', 'Кришны на них мало', 'строже']),
     ]
-    for name, pred, rows, must in cases:
+    for cid, name, pred, rows, must in cases:
         setteam(code, rows=rows, pred=pred, closedAt=1, deadline=9e15)
         open_hash('#r=' + key); pg.wait_for_selector('#leader.on'); pg.wait_for_timeout(200)
         txt = pg.text_content('#report')
         miss = [m for m in must if m not in txt]
-        chk(not miss, f'разбор «{name}»' + (f': нет {miss}' if miss else ''))
+        chk(not miss, f'разбор «{name}»' + (f': нет {miss}' if miss else ''), cid)
         if txt.count('чувствуют себя своими') and 'лишними' in pg.text_content('.rz'):
-            rep.fail(S, f'разбор «{name}»: «чувствуют себя своими» рядом с сигналом «лишние»')
-    chk(pg.locator('#report .rz p').count() >= 4, 'разбор отчёта из нескольких абзацев')
-    chk(pg.locator('#report .keep .par').count() == 1 and pg.locator('#report .par').count() == 5, 'профиль из 5 параметров')
-    chk(pg.locator('#report .track .pred').count() == 5, 'ответы лидера отмечены на профиле')
-    chk(pg.locator('#report .dist, #report .dq').count() == 0, 'нет ответов по каждому вопросу')
+            rep.fail(S, f'разбор «{name}»: «чувствуют себя своими» рядом с сигналом «лишние»', 'SAN-31')
+    chk(pg.locator('#report .rz p').count() >= 4, 'разбор отчёта из нескольких абзацев', 'SAN-19')
+    chk(pg.locator('#report .keep .par').count() == 1 and pg.locator('#report .par').count() == 5, 'профиль из 5 параметров', 'SAN-20')
+    chk(pg.locator('#report .track .pred').count() == 5, 'ответы лидера отмечены на профиле', 'SAN-21')
+    chk(pg.locator('#report .dist, #report .dq').count() == 0, 'нет ответов по каждому вопросу', 'SAN-22')
     prompt = pg.text_content('#aiText')
-    chk('Знание соратников: команда' in prompt and '(мой ответ)' not in prompt and '— 0' not in prompt, 'промпт для ИИ без распределения ответов')
-    chk('Скачать PDF' in pg.text_content('#ldActions'), 'есть кнопка «Скачать PDF»')
+    chk('Знание соратников: команда' in prompt and '(мой ответ)' not in prompt and '— 0' not in prompt, 'промпт для ИИ без распределения ответов', 'SAN-23')
+    chk('Скачать PDF' in pg.text_content('#ldActions'), 'есть кнопка «Скачать PDF»', 'SAN-24')
     pg.emulate_media(media='print')
     hidden = pg.evaluate("['#ldLinkCard','#ldActions','.ai','#ldPredCard'].every(s=>{const e=document.querySelector(s);return !e||getComputedStyle(e).display==='none'})")
-    chk(hidden, 'при печати скрыты ссылки, кнопки и блок ИИ')
+    chk(hidden, 'при печати скрыты ссылки, кнопки и блок ИИ', 'SAN-25')
     pg.emulate_media(media='screen')
     no_overflow('отчёт лидера')
     # 8. пример отчёта
     open_hash('#example'); pg.wait_for_selector('#example.on')
-    chk(pg.locator('#exReport .rz').count() == 1 and pg.locator('#exReport .par').count() == 5, 'пример отчёта открывается')
+    chk(pg.locator('#exReport .rz').count() == 1 and pg.locator('#exReport .par').count() == 5, 'пример отчёта открывается', 'SAN-26')
     no_overflow('пример отчёта')
     # 9. битые ссылки
-    open_hash('#t=nope12345'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка команды → сообщение')
-    open_hash('#r=nope1234567890'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка лидера → сообщение')
+    open_hash('#t=nope12345'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка команды → сообщение', 'SAN-27')
+    open_hash('#r=nope1234567890'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка лидера → сообщение', 'SAN-28')
+    # 9б. крайние случаи (перенесены из ручного прогона 13–14.12.2026)
+    pg.goto(url); pg.reload(); pg.wait_for_selector('#create.on')
+    pg.fill('#fLeader', 'Л'); pg.fill('#fTeam', 'К'); pg.fill('#fEmail', 'плохой'); pg.fill('#fSize', '6'); pg.check('#fAgree'); pg.click('#createBtn')
+    e1 = pg.text_content('#createErr'); pg.fill('#fEmail', 'a@b.ru'); pg.fill('#fSize', '1'); pg.click('#createBtn'); e2 = pg.text_content('#createErr')
+    chk('email' in e1 and 'от 2' in e2, 'форма объясняет неверную почту и размер команды', 'SAN-34')
+    fs = pg.evaluate("Math.min(...[...document.querySelectorAll('input[type=text],input[type=email],input[type=number]')].map(i=>parseFloat(getComputedStyle(i).fontSize)))")
+    chk(fs >= 16, f'поля ввода не мельче 16px, iPhone не увеличивает страницу ({fs}px)', 'SAN-39')
+    pg.click('#lostLink'); pg.fill('#rEmail', 'a@b.ru'); pg.locator('#resendForm button').click(); pg.clock.run_for(400); pg.wait_for_timeout(100)
+    chk('отправили' in pg.text_content('#resendMsg'), 'форма «Прислать ссылку на почту» отвечает', 'SAN-42')
+    setteam(code, rows=[[2] * 14] * 5, size=3, pred=None, closedAt=None, deadline=9e15)
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on')
+    chk(pg.text_content('#ldCountL').strip() == 'ответили', 'счётчик без «из N», если ответило больше заявленного', 'SAN-35')
+    setteam(code, rows=[[1,1,1,1,1,1,1,1,1,1,4,1,4,4]] * 5, size=6, closedAt=1)
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on'); pg.wait_for_timeout(200)
+    chk(pg.locator('#report .rz').count() == 1 and pg.locator('#report .par').count() == 4, 'отчёт строится, если все ответили «⚑» в «Трудностях»', 'SAN-36')
+    setteam(code, rows=[[2] * 14] * 4, pred=[2] * 14)
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on'); pg.wait_for_timeout(200)
+    t = pg.text_content('.rz')
+    chk('Слабее всего' not in t and 'Ближе всего к опоре' not in t, 'при одинаковых параметрах нет «слабее всего» и «ближе к опоре»', 'SAN-37')
+    setteam(code, pred=None)
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on'); pg.click('#ldPred'); answer([3] * 14); pg.wait_for_selector('#leader.on'); pg.wait_for_timeout(200)
+    chk(pg.locator('#report .track .pred').count() == 5, 'лидер может пройти тест после завершения, его ответы появляются на профиле', 'SAN-41')
+    setteam(code, closedAt=None, deadline=0)
+    pg.evaluate("c=>localStorage.removeItem('sanga_done_'+c)", code)
+    open_hash('#t=' + code)
+    chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg' and 'завершён' in pg.text_content('#msgT'), 'после срока севак видит «Тест завершён»', 'SAN-40')
+    setteam(code, deadline=9e15)
+    open_hash('#t=' + code); pg.wait_for_selector('#intro.on'); pg.click('#inStart'); pg.wait_for_selector('#quiz.on')
+    pg.keyboard.press('3'); pg.clock.run_for(300); pg.wait_for_timeout(50)
+    chk(pg.text_content('#qCount').startswith('2 из'), 'клавиши 1–5 выбирают ответ', 'SAN-38')
     # 10. тёмная тема
     dctx = b.new_context(viewport={'width': 360, 'height': 780}, color_scheme='dark', reduced_motion='reduce')
     dp = dctx.new_page(); dp.on('pageerror', lambda e: errs.append(str(e)))
     dp.goto(url + '#example'); dp.wait_for_timeout(600)
-    chk(dp.evaluate('document.documentElement.scrollWidth') <= 361, 'тёмная тема 360px: страница не шире экрана')
+    chk(dp.evaluate('document.documentElement.scrollWidth') <= 361, 'тёмная тема 360px: страница не шире экрана', 'SAN-29')
     dctx.close()
-    chk(not errs, 'без ошибок JavaScript' + (f': {errs[:3]}' if errs else ''))
+    chk(not errs, 'без ошибок JavaScript' + (f': {errs[:3]}' if errs else ''), 'SAN-30')
     ctx.close()
+    rep.done(S, ['SAN-31', 'SAN-44'])
 
 # ---------- 6. превью ----------
 def sec_og(site):
@@ -415,33 +466,35 @@ def sec_og(site):
         if 'http-equiv="refresh"' in t: continue
         meta = dict(re.findall(r'<meta (?:property|name)="(og:[a-z:]+|description)" content="([^"]*)"', t))
         for k in ('og:title', 'og:description', 'og:image'):
-            if not meta.get(k): rep.fail(S, f'{p or "/"}: нет {k}')
+            if not meta.get(k): rep.fail(S, f'{p or "/"}: нет {k}', 'OG-01')
         d = meta.get('og:description', '')
-        if len(d) > C.OG_DESC_MAX: rep.warn(S, f'{p or "/"}: описание длиннее {C.OG_DESC_MAX} знаков ({len(d)})')
+        if len(d) > C.OG_DESC_MAX: rep.warn(S, f'{p or "/"}: описание длиннее {C.OG_DESC_MAX} знаков ({len(d)})', 'OG-03')
         img = meta.get('og:image', '')
         m = re.search(r'/ACM/(.+)$', img)
         if m:
             pth = site / m.group(1)
-            if not pth.exists(): rep.fail(S, f'{p or "/"}: картинка превью {m.group(1)} не существует')
-            elif Image.open(pth).size != C.OG_SIZE: rep.warn(S, f'{p or "/"}: картинка превью {Image.open(pth).size}, а нужно {C.OG_SIZE}')
-    rep.ok(S, 'мета-теги превью проверены')
+            if not pth.exists(): rep.fail(S, f'{p or "/"}: картинка превью {m.group(1)} не существует', 'OG-02')
+            elif Image.open(pth).size != C.OG_SIZE: rep.warn(S, f'{p or "/"}: картинка превью {Image.open(pth).size}, а нужно {C.OG_SIZE}', 'OG-02')
+    rep.ok(S, 'мета-теги превью проверены', 'OG-01')
+    rep.done(S, ['OG-02', 'OG-03'])
 
 # ---------- 7. вес ----------
 def sec_weight(base, b, site):
     S = 'Вес'
     for f in site.rglob('*'):
         if f.suffix in ('.webp', '.jpg', '.png') and f.stat().st_size > C.MAX_IMAGE_KB * 1024 and 'preview' not in f.name:
-            rep.warn(S, f'{f.relative_to(site)}: {f.stat().st_size // 1024} КБ (больше {C.MAX_IMAGE_KB})')
+            rep.warn(S, f'{f.relative_to(site)}: {f.stat().st_size // 1024} КБ (больше {C.MAX_IMAGE_KB})', 'WGT-01')
     for p in C.ROLE_PAGES + list(f'quizzes/{q}/' for q in C.QUIZZES):
         pg = b.new_page(viewport={'width': 1440, 'height': 900}); sizes = []
         pg.on('response', lambda r: sizes.append(int(r.headers.get('content-length', 0) or 0)) if '127.0.0.1' in r.url else None)
         pg.goto(base + p, wait_until='networkidle'); pg.wait_for_timeout(300)
         kb = sum(sizes) // 1024
-        (rep.warn if kb > C.MAX_FIRST_SCREEN_KB else rep.ok)(S, f'{p}: первый экран {kb} КБ')
+        (rep.warn if kb > C.MAX_FIRST_SCREEN_KB else rep.ok)(S, f'{p}: первый экран {kb} КБ', 'WGT-02')
         if p in C.ROLE_PAGES:
             eager = pg.evaluate("[...document.images].filter(i=>i.getBoundingClientRect().top>innerHeight*1.5&&i.loading!=='lazy').map(i=>i.getAttribute('src'))")
-            for e in eager: rep.warn(S, f'{p}: картинка ниже первого экрана без ленивой подгрузки: {e}')
+            for e in eager: rep.warn(S, f'{p}: картинка ниже первого экрана без ленивой подгрузки: {e}', 'WGT-03')
         pg.close()
+    rep.done(S, ['WGT-01', 'WGT-02', 'WGT-03'])
 
 def main():
     ap = argparse.ArgumentParser()
@@ -475,8 +528,10 @@ def main():
         rows = [r for r in rep.rows if r[0] == st]
         if rows:
             lines.append(f'## {st} ({len(rows)})')
-            lines += [f'- [{r[1]}] {r[2]}' for r in rows]; lines.append('')
+            lines += [f'- [{r[1]}] ' + (f'{r[3]}: ' if r[3] else '') + r[2] for r in rows]; lines.append('')
     (out / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+    # итог по ID для таблицы «Регресс АЦМ — каталог проверок»: {ID: {result, notes}}
+    (out / 'results.json').write_text(json.dumps({'target': a.target, 'sections': secs, 'checks': rep.by_id()}, ensure_ascii=False, indent=1), encoding='utf-8')
     print('\n'.join(lines))
     sys.exit(1 if rep.failed() else 0)
 
