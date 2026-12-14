@@ -1,7 +1,10 @@
 """Что проверяет регресс. Меняйте этот файл, когда на сайте появляются новые страницы, тесты или известные ошибки."""
 
 # Страницы относительно корня сайта (для тестового сайта перед ними добавится staging/)
-PAGES = ['', 'roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'cookies/', 'privacy/']
+PAGES = ['', 'roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'cookies/', 'privacy/', 'practicum/sanga/']
+
+# Закрытый тест «Санга в команде»: на него не должно быть ссылок с других страниц, поиск его не индексирует
+SANGA = 'practicum/sanga/'
 
 # Страницы, у которых внизу должен быть блок «Три роли лидера»
 NAV_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/']

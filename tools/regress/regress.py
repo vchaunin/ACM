@@ -4,7 +4,7 @@
   python3 tools/regress/regress.py                 # полный прогон тестового сайта (staging/)
   python3 tools/regress/regress.py --quick         # без прохождения тестов и cookie
   python3 tools/regress/regress.py --target prod   # корень репозитория (то, что уже на проде)
-  python3 tools/regress/regress.py --only quizzes  # один раздел: static, pages, visual, quizzes, consent, og, weight
+  python3 tools/regress/regress.py --only quizzes  # один раздел: static, pages, visual, quizzes, consent, og, weight, sanga
 
 Отчёт: <out>/report.md, галерея скриншотов: <out>/gallery.html (по умолчанию out=/tmp/acm-regress).
 Код выхода 1, если есть ошибки (FAIL). Предупреждения (WARN) выкатку не блокируют.
@@ -292,6 +292,118 @@ def sec_consent(base, b):
                 chk(not goals, f'{qn}: после отказа цели не отправляются')
             ctx.close()
 
+# ---------- 5б. закрытый тест «Санга в команде» (в демо-режиме, данные только в браузере) ----------
+def sec_sanga(base, b, site):
+    S = 'Санга'
+    url = base + C.SANGA
+    page_file = site / C.SANGA / 'index.html'
+    src = page_file.read_text(encoding='utf-8')
+    chk = lambda cond, msg: rep.ok(S, msg) if cond else rep.fail(S, 'НЕ ' + msg)
+    chk('noindex' in src, 'страница закрыта от поисковиков (noindex)')
+    refs = [str(f.relative_to(site)) for f in site.rglob('*.html') if f != page_file and 'practicum/sanga' in f.read_text(encoding='utf-8', errors='ignore')]
+    chk(not refs, 'на тест нет ссылок с других страниц' + (f' (есть в {refs})' if refs else ''))
+    if re.search(r"const API_URL='[^']+'", src):
+        rep.warn(S, 'подключена настоящая таблица (API_URL): сценарии в браузере пропущены, чтобы не писать тестовые данные')
+        return
+    errs = []
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.clock.install()
+    DB = "JSON.parse(localStorage.getItem('sanga_demo_db'))"
+    def setteam(code, **kw):
+        pg.evaluate("([c,k])=>{const d=%s;Object.assign(d.teams[c],k);localStorage.setItem('sanga_demo_db',JSON.stringify(d))}" % DB, [code, kw])
+    def answer(picks):
+        for i, v in enumerate(picks):
+            pg.wait_for_selector('#quiz.on .opt'); pg.locator('#q .opt').nth(v).click(); pg.clock.run_for(300); pg.wait_for_timeout(30)
+    def open_hash(h):
+        pg.goto(url + h); pg.reload(); pg.wait_for_timeout(300)
+    def no_overflow(where):
+        w = pg.evaluate('document.documentElement.scrollWidth')
+        if w > 391: rep.fail(S, f'{where}: страница шире экрана ({w}px)')
+    # 1. создание
+    pg.goto(url); pg.wait_for_selector('#create.on')
+    chk(pg.locator('#prevBars .par').count() == 5 and pg.text_content('#prevSum').strip() != '', 'на первой странице есть превью результата')
+    pg.click('#createBtn'); chk(pg.text_content('#createErr') != '', 'пустая форма показывает ошибку')
+    pg.fill('#fLeader', 'Лидер'); pg.fill('#fTeam', '<b>Кухня</b>'); pg.fill('#fEmail', 'a@b.ru'); pg.fill('#fSize', '6'); pg.check('#fAgree')
+    pg.click('#createBtn'); pg.clock.run_for(400); pg.wait_for_selector('#created.on')
+    team_link = pg.text_content('#cdTeamLink'); key_link = pg.text_content('#cdLeaderLink')
+    code, key = team_link.split('#t=')[1], key_link.split('#r=')[1]
+    chk(team_link in pg.text_content('#cdInvite'), 'текст-приглашение содержит ссылку для команды')
+    no_overflow('создание')
+    # 2. севак: тест, двойной клик, результат, повторный заход
+    open_hash('#t=' + code); pg.wait_for_selector('#intro.on')
+    chk('<b>' in pg.text_content('#inTeam'), 'название команды выводится как текст, а не HTML')
+    pg.click('#inStart'); answer([1] * 13)
+    pg.wait_for_selector('#quiz.on .opt'); pg.locator('#q .opt').nth(1).click(); pg.clock.run_for(240)
+    try: pg.locator('#q .opt').nth(2).click(timeout=300)
+    except Exception: pass
+    pg.clock.run_for(800); pg.wait_for_selector('#result.on')
+    chk(len(pg.evaluate(DB)['teams'][code]['rows']) == 1, 'двойной клик на последнем вопросе даёт один ответ')
+    chk(pg.locator('#resPars .par').count() == 5 and pg.locator('#resSteps .cta').count() == 1, 'севак видит свой профиль и шаг')
+    no_overflow('результат севака')
+    open_hash('#t=' + code); pg.wait_for_selector('#intro.on')
+    chk(pg.is_visible('#inMine') and not pg.is_visible('#inStart'), 'при повторном заходе предлагается свой результат, «Начать» скрыта')
+    # 3. лидер: меньше 4 ответов
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on')
+    chk(pg.locator('#ldActions button').first.is_disabled(), 'при <4 ответах завершить тест нельзя')
+    chk(pg.locator('#report .rz').count() == 0, 'пока тест открыт, статистики нет')
+    # 4. автообновление
+    setteam(code, rows=[[2] * 14] * 4)
+    pg.clock.run_for(61000); pg.wait_for_timeout(300)
+    chk(pg.text_content('#ldCount') == '4' and not pg.locator('#ldActions button').first.is_disabled(), 'число ответивших обновляется само, кнопка завершения включается')
+    # 5. тест лидера: свои формулировки
+    pg.click('#ldPred'); answer([3] * 10)
+    chk('с вами' in pg.text_content('#q h2'), 'в тесте лидера свои формулировки вопросов')
+    answer([3] * 4); pg.wait_for_selector('#leader.on')
+    # 6. срок прошёл, <4 → продление
+    setteam(code, rows=[[2] * 14] * 3, deadline=0)
+    open_hash('#r=' + key); pg.wait_for_selector('#leader.on')
+    chk('Продлить' in pg.text_content('#ldActions'), 'после срока при <4 ответах предлагается продлить')
+    pg.locator('#ldActions button').first.click(); pg.clock.run_for(400); pg.wait_for_timeout(200)
+    chk(not pg.evaluate(DB)['teams'][code]['closedAt'] and pg.evaluate(DB)['teams'][code]['deadline'] > 0, 'продление открывает тест снова')
+    # 7. отчёт: три разных команды
+    rows_a = [[3,2,2,3,2,3,2,3,3,3,3,2,3,3],[2,1,1,1,1,2,1,2,2,2,2,0,2,2],[1,0,0,0,1,0,1,1,1,1,0,0,1,4],[0,0,0,1,1,1,1,2,1,2,4,0,4,4],[2,2,1,2,1,1,0,1,0,1,1,1,1,1]]
+    cases = [
+        ('лидер выше команды', [3,3,2,3,2,3,2,3,3,3,3,3,3,3], rows_a, ['заметно лучше', 'Средние цифры прячут']),
+        ('сильная команда', [3,2,2,3,2,3,3,3,3,3,3,2,3,3], [[3,3,2,3,2,3,3,3,3,3,3,2,3,3],[3,2,2,3,3,3,2,3,3,3,2,3,3,3],[2,2,2,2,2,3,2,2,3,3,3,2,3,2],[3,3,3,3,2,3,3,3,2,3,3,3,2,3]], ['живая санга', 'сильна по всем']),
+        ('неровная, лидер строже', [2,1,1,2,1,1,0,1,1,1,1,1,1,1], [[3,3,2,3,3,3,0,1,1,3,1,0,2,4],[3,3,2,3,3,3,1,1,2,3,1,0,2,4],[3,2,1,3,2,3,1,0,1,2,0,0,1,4],[3,3,3,3,3,2,0,1,1,3,1,1,2,3]], ['Картина неровная', 'Кришны на них мало', 'строже']),
+    ]
+    for name, pred, rows, must in cases:
+        setteam(code, rows=rows, pred=pred, closedAt=1, deadline=9e15)
+        open_hash('#r=' + key); pg.wait_for_selector('#leader.on'); pg.wait_for_timeout(200)
+        txt = pg.text_content('#report')
+        miss = [m for m in must if m not in txt]
+        chk(not miss, f'разбор «{name}»' + (f': нет {miss}' if miss else ''))
+        if txt.count('чувствуют себя своими') and 'лишними' in pg.text_content('.rz'):
+            rep.fail(S, f'разбор «{name}»: «чувствуют себя своими» рядом с сигналом «лишние»')
+    chk(pg.locator('#report .rz p').count() >= 4, 'разбор отчёта из нескольких абзацев')
+    chk(pg.locator('#report .keep .par').count() == 1 and pg.locator('#report .par').count() == 5, 'профиль из 5 параметров')
+    chk(pg.locator('#report .track .pred').count() == 5, 'ответы лидера отмечены на профиле')
+    chk(pg.locator('#report .dist, #report .dq').count() == 0, 'нет ответов по каждому вопросу')
+    prompt = pg.text_content('#aiText')
+    chk('Знание соратников: команда' in prompt and '(мой ответ)' not in prompt and '— 0' not in prompt, 'промпт для ИИ без распределения ответов')
+    chk('Скачать PDF' in pg.text_content('#ldActions'), 'есть кнопка «Скачать PDF»')
+    pg.emulate_media(media='print')
+    hidden = pg.evaluate("['#ldLinkCard','#ldActions','.ai','#ldPredCard'].every(s=>{const e=document.querySelector(s);return !e||getComputedStyle(e).display==='none'})")
+    chk(hidden, 'при печати скрыты ссылки, кнопки и блок ИИ')
+    pg.emulate_media(media='screen')
+    no_overflow('отчёт лидера')
+    # 8. пример отчёта
+    open_hash('#example'); pg.wait_for_selector('#example.on')
+    chk(pg.locator('#exReport .rz').count() == 1 and pg.locator('#exReport .par').count() == 5, 'пример отчёта открывается')
+    no_overflow('пример отчёта')
+    # 9. битые ссылки
+    open_hash('#t=nope12345'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка команды → сообщение')
+    open_hash('#r=nope1234567890'); chk(pg.evaluate("document.querySelector('.screen.on').id") == 'msg', 'неверная ссылка лидера → сообщение')
+    # 10. тёмная тема
+    dctx = b.new_context(viewport={'width': 360, 'height': 780}, color_scheme='dark', reduced_motion='reduce')
+    dp = dctx.new_page(); dp.on('pageerror', lambda e: errs.append(str(e)))
+    dp.goto(url + '#example'); dp.wait_for_timeout(600)
+    chk(dp.evaluate('document.documentElement.scrollWidth') <= 361, 'тёмная тема 360px: страница не шире экрана')
+    dctx.close()
+    chk(not errs, 'без ошибок JavaScript' + (f': {errs[:3]}' if errs else ''))
+    ctx.close()
+
 # ---------- 6. превью ----------
 def sec_og(site):
     S = 'Превью'
@@ -342,7 +454,7 @@ def main():
     out = Path(a.out); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
     src = ROOT / 'staging' if a.target == 'staging' else ROOT
     base, site = serve(src)
-    secs = ['static', 'pages', 'visual', 'og', 'weight'] + ([] if a.quick else ['quizzes', 'consent'])
+    secs = ['static', 'pages', 'visual', 'og', 'weight'] + ([] if a.quick else ['quizzes', 'consent', 'sanga'])
     if a.only: secs = a.only.split(',')
     from playwright.sync_api import sync_playwright
     t0 = time.time()
@@ -355,6 +467,7 @@ def main():
         if 'weight' in secs: sec_weight(base, b, site)
         if 'quizzes' in secs: sec_quizzes(base, b)
         if 'consent' in secs: sec_consent(base, b)
+        if 'sanga' in secs: sec_sanga(base, b, site)
         b.close()
     if a.save_baseline and (out / 'shots').exists(): save_baseline(out)
     lines = [f'# Регресс: {a.target}, {time.strftime("%Y-%m-%d %H:%M")}, {int(time.time() - t0)} c', '']
