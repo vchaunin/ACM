@@ -210,7 +210,7 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
     <h3>Шкалы Заботника</h3>
     <p class="small muted" style="margin-top:0">Белая черта посередине — граница уровня «Сильный». Первые три шкалы определяют ваш тип. «Свой ресурс» на тип не влияет, но показывает, хватит ли вам сил надолго.</p>
     <div id="scales"></div>
-    <div class="risk" id="shadow" hidden><b>Тень: забота, которая переходит в спасательство</b><span id="shadowText"></span></div>
+    <div class="risk" id="shadow" hidden><span id="shadowText"></span></div>
     <div class="risk" id="risk" hidden><img src="../../assets/img/c-res.webp" alt="Поздний вечер, уставший Заботник на встрече, а за стеклом длинная очередь пингвинов" loading="lazy" style="display:block;width:100%;max-width:420px;border-radius:10px;margin:0 0 10px"><b>Ваш собственный ресурс на исходе</b>Заботник, который выгорает, никого не обогреет. Поэтому навык «Беречь свой ресурс и границы» стоит первым в списке ниже, даже если в остальном вы сильны.</div>
   </section>
 
@@ -569,9 +569,9 @@ const IMG={cgu:['c-r-gardener','Заботник вяжет вместе с мо
  low:['c-r-start','Очередь к Заботнику, а он за стеклом уткнулся лицом в стену']};
 const setImg=k=>{const x=IMG[k];$('lvlImg').src='../../assets/img/'+x[0]+'.webp?v=4';$('lvlImg').alt=x[1]};
 const SHADOW={
- s2:{t:'Вы снимаете с человека требования надолго, чтобы ему было легче. Это тепло без прямоты — разрушительная эмпатия: человек не растёт, а команда несёт его ношу.',
+ s2:{me:'забота иногда переходит в спасательство',h:'Тень: забота, которая переходит в спасательство',sk:'5',t:'Вы снимаете с человека требования надолго, чтобы ему было легче. Это тепло без прямоты — разрушительная эмпатия: человек не растёт, а команда несёт его ношу.',
   p:'Проведите с ним честный разговор и вместе с Руководителем снизьте нагрузку на конкретный срок, с датой сверки.',e:'5',en:'Ким Скотт, «Радикальная прямота»'},
- s4:{t:'В глубоких вопросах веры вы отвечаете сами вместо гуру севаки. Ваш опыт ценен, но здесь лучшая забота — помочь человеку прийти с вопросом к своему гуру.',
+ s4:{me:'в глубоких вопросах веры я иногда отвечаю сам вместо гуру севаки',h:'Тень: ответы вместо гуру',sk:'4',t:'В глубоких вопросах веры вы отвечаете сами вместо гуру севаки. Ваш опыт ценен, но здесь лучшая забота — помочь человеку прийти с вопросом к своему гуру.',
   p:'Закончите следующий такой разговор вопросом: «Как ты сформулируешь это своему гуру или старшему преданному, которому доверяешь?»',e:'greenleaf',en:'Роберт Гринлиф, «Слуга как лидер»'}};
 // src — главный источник, ch — что именно читать, try — практика месяца (совпадает с «С чего начать» в тексте), deep — если хочется глубже
 const SK={
@@ -701,17 +701,17 @@ function finish(){
   lowRes=S.res<1.5;
   const key=(S.care>=1.5?'c':'')+(S.grow>=1.5?'g':'')+(S.cult>=1.5?'u':'');
   const M=MX[key];invite=key!=='';
-  ctx='Мой результат: «'+M.t+'». Опора в трудном — «'+LV[lvlIdx(S.care)]+'», катализатор роста — «'+LV[lvlIdx(S.grow)]+'», хранитель культуры заботы — «'+LV[lvlIdx(S.cult)]+'», свой ресурс — «'+LV[lvlIdx(S.res)]+'»'+(sh.length?'. Тест заметил у меня тень роли: забота иногда переходит в спасательство':'')+(mode==='mentor'?'. Я наставник: ко мне приходят подопечные из разных проектов':'')+(mode==='past'?'. Сейчас я не забочусь о команде, но делал это раньше':'')+'.';
+  ctx='Мой результат: «'+M.t+'». Опора в трудном — «'+LV[lvlIdx(S.care)]+'», катализатор роста — «'+LV[lvlIdx(S.grow)]+'», хранитель культуры заботы — «'+LV[lvlIdx(S.cult)]+'», свой ресурс — «'+LV[lvlIdx(S.res)]+'»'+(sh.length?'. Тест заметил у меня тень роли: '+sh.map(k=>SHADOW[k].me).join('; '):'')+(mode==='mentor'?'. Я наставник: ко мне приходят подопечные из разных проектов':'')+(mode==='past'?'. Сейчас я не забочусь о команде, но делал это раньше':'')+'.';
   $('lvl').textContent=M.t;setImg(key);
   let x=key===''&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с навыков ниже.':M.x;
   if(MAIN.some(k=>Math.abs(S[k]-1.5)<.25))x+=' Одна из шкал близко к границе: пара ответов могла бы сдвинуть результат.';
   if(mode==='past')x+=' Это оценка по прошлому опыту: если снова будете заботиться о команде, пройдите тест заново.';
   $('lvlText').textContent=x;
   $('scaleCard').hidden=false;$('risk').hidden=!lowRes;if(lowRes&&!$('risk').querySelector('details'))$('risk').insertAdjacentHTML('beforeend',essay('maslach','Суть за 4 минуты: Маслач о выгорании'));
-  $('shadow').hidden=!sh.length;$('shadowText').innerHTML=sh.map(k=>'<p style="margin:6px 0">'+SHADOW[k].t+'</p><p style="margin:6px 0"><b>Практика:</b> '+SHADOW[k].p+'</p>'+essay(SHADOW[k].e,'Суть за 4 минуты: '+SHADOW[k].en)).join('');
+  $('shadow').hidden=!sh.length;$('shadowText').innerHTML=sh.map((k,n)=>'<div'+(n?' style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)"':'')+'><b>'+SHADOW[k].h+'</b><p style="margin:6px 0">'+SHADOW[k].t+'</p><p style="margin:6px 0"><b>Практика:</b> '+SHADOW[k].p+'</p><p style="margin:6px 0" class="small">Как развивать: навык «'+SK[SHADOW[k].sk].n+'» ниже.</p></div>').join('');
   $('scales').innerHTML=[...MAIN,'res'].map(k=>{const v=S[k];return '<div class="ax"'+(k==='res'?' style="border-top:2px dashed var(--line);margin-top:6px"':'')+'><div class="name"><span>'+AX[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+AX[k].c+'"></i></div><p>'+AX[k].d+'</p></div>'}).join('');
   const weak=MAIN.slice().sort((p,q)=>S[p]-S[q])[0];
-  const first=[];if(lowRes)first.push('3');if(sh.length)first.push('5');
+  const first=[];if(lowRes)first.push('3');sh.forEach(k=>{const n=SHADOW[k].sk;if(!first.includes(n))first.push(n)});
   const cand=Object.keys(SV).filter(s=>SK[s].a===weak&&!first.includes(s)).map(s=>({k:s,v:SV[s]})).sort((p,q)=>p.v-q.v).filter(x=>x.v<3);
   grow=first.map(k=>({k,v:SV[k]})).concat(cand).slice(0,Math.max(2,first.length));
   if(!grow.length)grow=[{k:'7',v:SV[7]}];
@@ -753,7 +753,7 @@ function finish(){
  head(lead?'🌳':'🌱',$('lvl').textContent);para($('lvlText').textContent);
  if(lead){head('📊','Шкалы Заботника');
   list([...MAIN,'res'].map(k=>({p:AX[k].n+' — **'+LV[lvlIdx(S[k])]+'** ('+fmt(S[k])+' из 3)',h:esc(AX[k].n)+' — <b>'+LV[lvlIdx(S[k])]+'</b> ('+fmt(S[k])+' из 3)'})));
-  if(sh.length)para('Есть тень роли: забота иногда переходит в спасательство.');
+  if(sh.length)para('Есть тень роли: '+sh.map(k=>SHADOW[k].me).join('; ')+'.');
   if(lowRes)para('Собственный ресурс на исходе.')}
  head('🌿',$('natTitle').textContent);para($('natText').textContent.split('. ')[0]+'.');
  head('📚','Что развиваю');
