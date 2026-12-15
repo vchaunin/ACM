@@ -10,7 +10,7 @@
 ID проверок — из таблицы «Регресс АЦМ — каталог проверок»; строки для неё печатает tools/regress/to_sheet.py.
 Код выхода 1, если есть ошибки (FAIL). Предупреждения (WARN) выкатку не блокируют.
 """
-import argparse, functools, http.server, json, os, re, shutil, socketserver, sys, tempfile, threading, time
+import argparse, functools, http.server, itertools, json, os, re, shutil, socketserver, sys, tempfile, threading, time, urllib.parse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import config as C
@@ -187,8 +187,8 @@ def save_baseline(out):
     for f in (out / 'shots').glob('*-full.png'): shutil.copy(f, BASELINE / f.name)
 
 # ---------- 3. тесты: все результаты ----------
-QID = {'visionary': 'QUIZ-VIS', 'manager': 'QUIZ-MAN'}  # префиксы ID в таблице
-GID = {'visionary': {'granted': 'CK-08', 'denied': 'CK-09'}, 'manager': {'granted': 'CK-10', 'denied': 'CK-11'}}
+QID = {'visionary': 'QUIZ-VIS', 'manager': 'QUIZ-MAN', 'carer': 'QUIZ-CAR'}  # префиксы ID в таблице
+GID = {'visionary': {'granted': 'CK-08', 'denied': 'CK-09'}, 'manager': {'granted': 'CK-10', 'denied': 'CK-11'}, 'carer': {'granted': 'CK-12', 'denied': 'CK-13'}}
 PICK_JS = """(T)=>{const Q=window.__acmQuiz,f=Q.flow[Q.i],P1=Q.P1,COUNT=Q.COUNT,STAGE=Q.STAGE,qOpts=Q.qOpts;
  if(f.t==='gate')return {t:'one',v:T.mode};
  if(f.t==='stage')return {t:'one',v:String(STAGE.o[0][0])};
@@ -217,15 +217,17 @@ def run_quiz(pg, url, T):
         pg.wait_for_timeout(330)
     return False
 
-def sec_quizzes(base, b):
+def sec_quizzes(base, b, site):
     S = 'Тесты'
     for qn, q in C.QUIZZES.items():
         url = base + f'quizzes/{qn}/'
-        a, c = q['scales']
-        cases = [(f'{x}/{y}', {'mode': 'now', a: x, c: y, 'like': 5}) for x in (3, 0) for y in (3, 0)]
-        cases += [(f'нет опыта, природа {l}', {'mode': 'none', 'like': l, a: 0, c: 0}) for l in (5, 3, 1)]
-        cases += [(f'режим {m}', {'mode': m, a: 3, c: 3, 'like': 4}) for m in q['extra_modes']]
-        cases += [('служу один', {'mode': 'now', a: 2, c: 2, 'like': 4, 'solo': 1})]
+        sc, dflt = q['scales'], q.get('defaults', {})
+        mk = lambda vals, **kw: {**dflt, **dict(zip(sc, vals)), **kw}
+        cases = [('/'.join(map(str, v)), mk(v, mode='now', like=5)) for v in itertools.product((3, 0), repeat=len(sc))]
+        cases += [(f'нет опыта, природа {l}', mk((0,) * len(sc), mode='none', like=l)) for l in (5, 3, 1)]
+        cases += [(f'режим {m}', mk((3,) * len(sc), mode=m, like=4)) for m in q['extra_modes']]
+        if q.get('solo', True): cases += [('служу один', mk((2,) * len(sc), mode='now', like=4, solo=1))]
+        if q.get('checks'): cases += [('низкий ресурс', mk((3,) * len(sc), mode='now', like=4, res=0))]
         got = set()
         for label, T in cases:
             ctx = b.new_context(viewport={'width': 1280, 'height': 900}, reduced_motion='reduce',
@@ -250,11 +252,34 @@ def sec_quizzes(base, b):
                 rep.fail(S, f'{name}: нет оговорки про прошлый опыт', QID[qn] + '-02')
             if T.get('solo') and not any('к вам пока не относится' in n for n in notes) and 'к вам пока не относится' not in text:
                 rep.fail(S, f'{name}: нет оговорки «служу один»', QID[qn] + '-02')
+            if q.get('checks'):
+                st = pg.evaluate("({risk:!document.getElementById('risk').hidden,shadow:!document.getElementById('shadow').hidden,"
+                                 "ess:[...document.querySelectorAll('details.essay summary')].map(s=>s.closest('details').querySelector('.body').textContent.slice(0,80))})")
+                if T.get('res') == 0 and not st['risk']: rep.fail(S, f'{name}: нет предупреждения о низком ресурсе', QID[qn] + '-04')
+                if T.get('care') == 0 and T['mode'] == 'now' and not st['shadow']: rep.fail(S, f'{name}: не показалась тень роли', QID[qn] + '-04')
+                if len(st['ess']) != len(set(st['ess'])): rep.fail(S, f'{name}: «Суть за 4 минуты» повторяется на странице', QID[qn] + '-04')
+            # поделиться в Telegram: ссылка на страницу результата с превью
+            share = pg.evaluate("document.getElementById('shareTg').href")
+            m = re.search(r'url=([^&]+)', share or '')
+            surl = urllib.parse.unquote(m.group(1)) if m else ''
+            stext = urllib.parse.unquote(re.search(r'text=([^&]*)', share).group(1)) if 'text=' in (share or '') else ''
+            rm = re.search(r'quizzes/' + qn + r'/r/([\w-]+)/$', surl)
+            if not rm: rep.fail(S, f'{name}: «Поделиться» ведёт не на страницу результата ({surl[:80]})', 'QUIZ-SHR-01')
+            else:
+                rpage = Path(site) / 'quizzes' / qn / 'r' / rm.group(1)
+                if not (rpage / 'index.html').exists() or not (rpage / 'preview.jpg').exists():
+                    rep.fail(S, f'{name}: нет страницы или картинки результата r/{rm.group(1)}/', 'QUIZ-SHR-01')
+                elif title.split(' — ')[0] not in (rpage / 'index.html').read_text(encoding='utf-8'):
+                    rep.fail(S, f'{name}: страница r/{rm.group(1)}/ про другой результат', 'QUIZ-SHR-01')
+            if len(stext) < 200 or '**' in stext: rep.fail(S, f'{name}: текст «Поделиться» пустой или с разметкой', 'QUIZ-SHR-01')
             # копирование и «пройти заново»
             if pg.locator('#copy').count() and pg.locator('#copy').is_visible():
                 pg.click('#copy'); pg.wait_for_timeout(300)
                 clip = pg.evaluate('navigator.clipboard.readText().catch(()=>"")')
+                html_ = pg.evaluate("document.getElementById('copy').dataset.h||''")
                 if title not in clip: rep.warn(S, f'{name}: в скопированном результате нет заголовка', QID[qn] + '-02')
+                if '\n\n' not in clip or '<b>' not in html_ or re.search(r'(^|\s)_[^_\n]+_', clip):
+                    rep.fail(S, f'{name}: скопированный результат без пустых строк, без жирного или с «_»', 'QUIZ-SHR-02')
             pg.click('#again'); pg.wait_for_timeout(400)
             if pg.locator('#again').is_visible(): rep.fail(S, f'{name}: «Пройти заново» не сбросил тест', QID[qn] + '-03')
             for e in errs: rep.fail(S, f'{name}: ошибка {e[:140]}', QID[qn] + '-02')
@@ -262,7 +287,8 @@ def sec_quizzes(base, b):
         missing = [t for t in q['titles'] if t not in got]
         if missing: rep.fail(S, f'{qn}: не удалось получить результаты {missing}', QID[qn] + '-01')
         else: rep.ok(S, f'{qn}: все {len(q["titles"])} результатов показываются', QID[qn] + '-01')
-        rep.done(S, [QID[qn] + '-02', QID[qn] + '-03'])
+        rep.done(S, [QID[qn] + '-02', QID[qn] + '-03'] + ([QID[qn] + '-04'] if q.get('checks') else []))
+    rep.done(S, ['QUIZ-SHR-01', 'QUIZ-SHR-02'])
 
 # ---------- 4–5. cookie и цели Метрики ----------
 def sec_consent(base, b):
@@ -303,7 +329,7 @@ def sec_consent(base, b):
                                 "window.__goals=[];Object.defineProperty(window,'ym',{configurable:true,set(f){this.__ym=f},get(){const g=this.__ym;return g?function(){if(arguments[1]==='reachGoal')window.__goals.push(arguments[2]);return g.apply(this,arguments)}:undefined}});" % consent)
             pg = ctx.new_page()
             sc = C.QUIZZES[qn]['scales']
-            run_quiz(pg, base + f'quizzes/{qn}/', {'mode': 'now', sc[0]: 3, sc[1]: 3, 'like': 5})
+            run_quiz(pg, base + f'quizzes/{qn}/', {**C.QUIZZES[qn].get('defaults', {}), **{k: 3 for k in sc}, 'mode': 'now', 'like': 5})
             goals = pg.evaluate('window.__goals')
             if consent == 'granted':
                 miss = [g for g in C.GOALS if g not in goals]
@@ -518,7 +544,7 @@ def main():
         if 'pages' in secs: sec_pages(base, b)
         if 'visual' in secs: sec_visual(base, b, out)
         if 'weight' in secs: sec_weight(base, b, site)
-        if 'quizzes' in secs: sec_quizzes(base, b)
+        if 'quizzes' in secs: sec_quizzes(base, b, site)
         if 'consent' in secs: sec_consent(base, b)
         if 'sanga' in secs: sec_sanga(base, b, site)
         b.close()
