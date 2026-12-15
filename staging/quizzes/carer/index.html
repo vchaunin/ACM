@@ -88,8 +88,8 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
   <h2 class="learn-h">Что вы узнаете</h2>
   <div class="learn">
     <div class="lc"><img src="../../assets/img/c-care.webp" alt="Заботник внимательно слушает собеседника" loading="lazy"><div><h3><span class="hl care">Опору в трудном</span></h3><p>Слышите ли вы людей, принимаете ли их и поддерживаете в трудном</p></div></div>
-    <div class="lc"><img src="../../assets/img/c-grow.webp" alt="Заботник страхует молодого пингвина, который учится новому" loading="lazy"><div><h3><span class="hl grow">Катализатор роста</span></h3><p>Помогаете ли расти по природе и говорить трудную правду с заботой</p></div></div>
-    <div class="lc"><img src="../../assets/img/c-culture.webp" alt="Пингвины греют друг друга, Заботник рядом" loading="lazy"><div><h3><span class="hl cult">Культуру заботы</span></h3><p>Живёт ли забота в команде без вас: санги, примирение, признание</p></div></div>
+    <div class="lc"><img src="../../assets/img/c-grow.webp" alt="Заботник держит зеркало, в отражении малыш в поварском колпаке" loading="lazy"><div><h3><span class="hl grow">Катализатор роста</span></h3><p>Помогаете ли расти по природе и говорить трудную правду с заботой</p></div></div>
+    <div class="lc"><img src="../../assets/img/c-culture.webp" alt="В метель пингвины стоят тесной стаей и греют друг друга" loading="lazy"><div><h3><span class="hl cult">Культуру заботы</span></h3><p>Живёт ли забота в команде без вас: санги, примирение, признание</p></div></div>
   </div>
   <p class="center muted" style="margin-top:16px;max-width:52ch">А ещё — хватит ли вам самому сил надолго и не переходит ли ваша забота в спасательство</p>
   <div class="row" style="justify-content:center;margin-top:30px"><button class="btn big-btn" id="go2">Пройти тест</button></div>
@@ -143,6 +143,7 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
   <style>
   .res-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
   .big{font-size:clamp(44px,6.4vw,62px)}
+  .frame{background:var(--paper);border-radius:18px;padding:8px;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(29,43,90,.35)}.frame img{display:block;width:100%;height:auto;border-radius:12px}
   .badge{aspect-ratio:1;border-radius:28px;display:grid;place-items:center;background:var(--paper);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(29,43,90,.35);position:relative;overflow:hidden}
   .badge svg{width:88%;height:88%}
   section.card{background:var(--paper);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line)}
@@ -194,7 +195,7 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
   .share .btn.ghost{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bg) 35%,transparent)}
   .toast{font-size:14px;min-height:20px;margin-top:8px}
   footer{margin-top:36px;font-size:14px;color:var(--soft);text-align:center}
-  @media(max-width:600px){.res-head{grid-template-columns:1fr;gap:14px}.res-head .badge{order:-1;max-width:220px}}
+  @media(max-width:600px){.res-head{grid-template-columns:1fr;gap:14px}.res-head .frame{order:-1}}
   </style>
   <div class="res-head">
     <div>
@@ -202,7 +203,7 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
       <h2 class="big" id="lvl"></h2>
       <p id="lvlText"></p>
     </div>
-    <div class="badge" id="badge" aria-hidden="true"></div>
+    <div class="frame"><img id="lvlImg" alt=""></div>
   </div>
 
   <section class="card" id="scaleCard">
@@ -210,7 +211,7 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
     <p class="small muted" style="margin-top:0">Белая черта посередине — граница уровня «Сильный». Первые три шкалы определяют ваш тип. «Свой ресурс» на тип не влияет, но показывает, хватит ли вам сил надолго.</p>
     <div id="scales"></div>
     <div class="risk" id="shadow" hidden><b>Тень: забота, которая переходит в спасательство</b><span id="shadowText"></span></div>
-    <div class="risk" id="risk" hidden><b>Ваш собственный ресурс на исходе</b>Заботник, который выгорает, никого не обогреет. Поэтому навык «Беречь свой ресурс и границы» стоит первым в списке ниже, даже если в остальном вы сильны.</div>
+    <div class="risk" id="risk" hidden><img src="../../assets/img/c-res.webp" alt="Поздний вечер, уставший Заботник на встрече, а за стеклом длинная очередь пингвинов" loading="lazy" style="display:block;width:100%;max-width:420px;border-radius:10px;margin:0 0 10px"><b>Ваш собственный ресурс на исходе</b>Заботник, который выгорает, никого не обогреет. Поэтому навык «Беречь свой ресурс и границы» стоит первым в списке ниже, даже если в остальном вы сильны.</div>
   </section>
 
   <section class="card invite" id="invite" hidden>
@@ -555,6 +556,18 @@ const MX={
  u:{t:'Душа санги',x:'Команда собирается, в ней тепло, люди знают друг друга. Но до глубокого разговора один на один дело доходит редко, поэтому личные драмы и рост остаются незамеченными.'},
  '':{t:'Начало пути',x:'Начните с самого главного: встреч один на один, где вы больше слушаете, чем говорите. Из них вырастает и опора, и рост, и культура заботы.'}
 };
+const IMG={cgu:['c-r-gardener','Заботник вяжет вместе с молодыми пингвинами, один гордо показывает свой первый шарф'],
+ cg:['c-r-mentor','Заботник отмечает карандашом рост молодого пингвина на дверном косяке'],
+ cu:['c-r-hearth','Пингвин с коробкой вещей уходит, но его зовут обратно в тёплый офис'],
+ gu:['c-r-workshop','За кулисами Заботник вручает подарок пингвину-монтажнику, пока на сцене кланяется артист'],
+ c:['c-r-shoulder','Заботник обнимает расстроенного пингвина, уронившего поднос'],
+ g:['c-r-coach','Молодой пингвин поднимает штангу, Заботник страхует рядом'],
+ u:['c-r-sanga','Пингвины поют у огня на крыше, Заботник играет на гитаре'],
+ '':['c-r-start','Пингвины переходят улицу, Заботник ведёт малыша'],
+ high:['c-n-high','Заботник и севака в кафе смеются вместе с наставником по видеосвязи'],
+ mid:['c-n-mid','Заботник на остановке между двумя надувшимися пингвинами протягивает им горячие стаканчики'],
+ low:['c-r-start','Пингвины переходят улицу, Заботник ведёт малыша']};
+const setImg=k=>{const x=IMG[k];$('lvlImg').src='../../assets/img/'+x[0]+'.webp';$('lvlImg').alt=x[1]};
 const SHADOW={
  s2:{t:'Вы снимаете с человека требования надолго, чтобы ему было легче. Это тепло без прямоты — разрушительная эмпатия: человек не растёт, а команда несёт его ношу.',
   p:'Проведите с ним честный разговор и вместе с Руководителем снизьте нагрузку на конкретный срок, с датой сверки.',e:'5',en:'Ким Скотт, «Радикальная прямота»'},
@@ -689,7 +702,7 @@ function finish(){
   const key=(S.care>=1.5?'c':'')+(S.grow>=1.5?'g':'')+(S.cult>=1.5?'u':'');
   const M=MX[key];invite=key!=='';
   ctx='Мой результат: «'+M.t+'». Опора в трудном — «'+LV[lvlIdx(S.care)]+'», катализатор роста — «'+LV[lvlIdx(S.grow)]+'», хранитель культуры заботы — «'+LV[lvlIdx(S.cult)]+'», свой ресурс — «'+LV[lvlIdx(S.res)]+'»'+(sh.length?'. Тест заметил у меня тень роли: забота иногда переходит в спасательство':'')+(mode==='mentor'?'. Я наставник: ко мне приходят подопечные из разных проектов':'')+(mode==='past'?'. Сейчас я не забочусь о команде, но делал это раньше':'')+'.';
-  $('lvl').textContent=M.t;
+  $('lvl').textContent=M.t;setImg(key);
   let x=key===''&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с навыков ниже.':M.x;
   if(MAIN.some(k=>Math.abs(S[k]-1.5)<.25))x+=' Одна из шкал близко к границе: пара ответов могла бы сдвинуть результат.';
   if(mode==='past')x+=' Это оценка по прошлому опыту: если снова будете заботиться о команде, пройдите тест заново.';
@@ -706,7 +719,7 @@ function finish(){
   $('growTitle').textContent=top&&!first.length?'Куда расти дальше':'Что развивать в ближайшие 3 месяца'+(first.length?'':' — '+AX[weak].n.toLowerCase());
   share=M.t+' (опора — «'+LV[lvlIdx(S.care)]+'», рост — «'+LV[lvlIdx(S.grow)]+'», культура заботы — «'+LV[lvlIdx(S.cult)]+'»)';
  }else{
-  $('lvl').textContent=natHead;
+  $('lvl').textContent=natHead;setImg(nk);
   $('lvlText').innerHTML={high:'Признаки говорят, что роль ваша. Когда появится возможность заботиться о людях в служении, хотя бы о двух-трёх севаках, берите: навыки этой роли растут только в деле.',
    mid:'Забота может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: встреч один на один, где вы больше слушаете, чем говорите.',
    low:'Похоже, ваша сила в другой роли — Визионера или Руководителя. Пройдите <a href="'+VIS_URL+'" target="_blank" rel="noopener">тест про Визионера</a>. Минимум навыков Заботника всё равно пригодится любому лидеру.'}[nk];
@@ -715,7 +728,6 @@ function finish(){
   $('growTitle').textContent='С чего начать';
   share=natHead;
  }
- $('badge').innerHTML=badge(S);
  $('roleEssay').innerHTML=essay('greenleaf','Суть за 4 минуты: «Слуга как лидер»');
  $('natTitle').textContent=lead?natHead:'Ваша ли это роль';
  $('natText').textContent=natText;
