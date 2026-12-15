@@ -53,15 +53,17 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
 .ship-in{position:relative;max-width:1440px;margin:0 auto}
 .ship-in img{display:block;width:100%;height:auto}
 .tag{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:700;font-size:clamp(17px,2.6vw,34px);line-height:1.1;padding:.05em .35em;border-radius:.3em;color:#1d2b5a;white-space:nowrap;box-shadow:0 2px 0 rgba(29,43,90,.15)}
-.tag.lead{background:#fbe089;outline:3px solid #e0607a}.tag.dim{background:#e6e1d4;opacity:.85}
+.tag.fire{background:#f8c8cf}.tag.see{background:#bfdcf4}.tag.mean{background:#fbe089}
 .center{text-align:center;margin-inline:auto}
 .lead-p{font-size:clamp(17px,2.2vw,19px);max-width:46ch;margin-top:22px}
 .learn-h{margin-top:46px;text-align:center}
 .learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.lc{background:var(--paper);border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35);border-top:8px solid var(--c)}
+.lc{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35)}
+.lc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
+.lc>div{padding:14px 16px 18px}
 .lc h3{font-size:28px;margin-bottom:6px}
 .lc p{margin:0;font-size:15.5px;color:var(--soft)}
-@media(max-width:600px){.learn{grid-template-columns:1fr}.btn{width:100%}.cta .meta{width:100%;justify-content:center}}
+@media(max-width:600px){.learn{grid-template-columns:1fr}.lc{display:grid;grid-template-columns:110px minmax(0,1fr)}.lc img{height:100%;aspect-ratio:auto}.lc>div{padding:12px 14px}.lc h3{font-size:25px}.btn{width:100%}.cta .meta{width:100%;justify-content:center}}
 </style>
 <main class="wrap">
 
@@ -76,22 +78,21 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
   <figure class="bleed">
     <div class="ship-in">
       <img src="../../assets/img/ship.webp" width="1280" height="539" alt="Три пингвина на корабле: Визионер на носу смотрит вдаль, Руководитель держит штурвал и карту, Заботник укрывает пледом промокшего товарища">
-      <span class="tag dim" style="left:71.5%;top:4%">Визионер</span>
-      <span class="tag dim" style="left:25%;top:15%">Руководитель</span>
-      <span class="tag lead" style="left:1.5%;top:26%">Заботник</span>
+      <span class="tag fire" style="left:71.5%;top:4%">Визионер</span>
+      <span class="tag see" style="left:25%;top:15%">Руководитель</span>
+      <span class="tag mean" style="left:1.5%;top:26%">Заботник</span>
     </div>
   </figure>
   <p class="lead-p center">Визионер зовёт и направляет, Руководитель создаёт среду сотрудничества, а Заботник — причина, по которой севаки не уходят. Этот тест — про него</p>
 
   <h2 class="learn-h">Что вы узнаете</h2>
   <div class="learn">
-    <div class="lc" style="--c:var(--care)"><h3><span class="hl care">Опору в трудном</span></h3><p>Слышите ли вы людей, принимаете ли их и поддерживаете в трудном</p></div>
-    <div class="lc" style="--c:var(--grow)"><h3><span class="hl grow">Катализатор роста</span></h3><p>Помогаете ли расти по природе и говорить трудную правду с заботой</p></div>
-    <div class="lc" style="--c:var(--cult)"><h3><span class="hl cult">Культуру заботы</span></h3><p>Живёт ли забота в команде без вас: санги, примирение, признание</p></div>
+    <div class="lc"><img src="../../assets/img/c-care.webp" alt="Заботник внимательно слушает собеседника" loading="lazy"><div><h3><span class="hl care">Опору в трудном</span></h3><p>Слышите ли вы людей, принимаете ли их и поддерживаете в трудном</p></div></div>
+    <div class="lc"><img src="../../assets/img/c-grow.webp" alt="Заботник страхует молодого пингвина, который учится новому" loading="lazy"><div><h3><span class="hl grow">Катализатор роста</span></h3><p>Помогаете ли расти по природе и говорить трудную правду с заботой</p></div></div>
+    <div class="lc"><img src="../../assets/img/c-culture.webp" alt="Пингвины греют друг друга, Заботник рядом" loading="lazy"><div><h3><span class="hl cult">Культуру заботы</span></h3><p>Живёт ли забота в команде без вас: санги, примирение, признание</p></div></div>
   </div>
   <p class="center muted" style="margin-top:16px;max-width:52ch">А ещё — хватит ли вам самому сил надолго и не переходит ли ваша забота в спасательство</p>
   <div class="row" style="justify-content:center;margin-top:30px"><button class="btn big-btn" id="go2">Пройти тест</button></div>
-  <p class="small muted center" style="margin-top:12px">Ответы никуда не отправляются</p>
 </div>
 
 <div class="screen" id="howto">
