@@ -1,16 +1,16 @@
 """Что проверяет регресс. Меняйте этот файл, когда на сайте появляются новые страницы, тесты или известные ошибки."""
 
 # Страницы относительно корня сайта (для тестового сайта перед ними добавится staging/)
-PAGES = ['', 'roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'cookies/', 'privacy/', 'practicum/sanga/']
+PAGES = ['', 'roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'quizzes/carer/', 'cookies/', 'privacy/', 'practicum/sanga/']
 
 # Закрытый тест «Санга в команде»: на него не должно быть ссылок с других страниц, поиск его не индексирует
 SANGA = 'practicum/sanga/'
 
 # Страницы, у которых внизу должен быть блок «Три роли лидера»
-NAV_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/']
+NAV_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'quizzes/carer/']
 
 # Страницы, у которых должно быть превью для Telegram и соцсетей (согласие и политику не шарят)
-OG_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/']
+OG_PAGES = ['roles/', 'manager/', 'visionary/', 'carer/', 'quizzes/manager/', 'quizzes/visionary/', 'quizzes/carer/']
 
 # Страницы-описания: ссылка «Три роли лидера» на обложке ведёт в обзор roles/, ленивая подгрузка картинок
 ROLE_PAGES = ['manager/', 'visionary/', 'carer/']

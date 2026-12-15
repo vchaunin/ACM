@@ -8,7 +8,7 @@
    {r:'Руководитель',d:'строит среду, где команда работает сама',c:'#3D7FB8',img:'assets/img/nav-manager3.webp',pos:'50% 50%',mp:'50% 50%',
     a:[{id:'test-manager',t:'Пройти тест',u:'quizzes/manager/'},{id:'page-manager',t:'Читать описание',u:'manager/'}]},
    {r:'Заботник',d:'бережёт людей и отношения в команде',c:'#6FA36B',img:'assets/img/nav-carer.webp',pos:'50% 50%',mp:'52% 50%',
-    a:[{id:'test-carer',t:'Пройти тест',u:''},{id:'page-carer',t:'Читать описание',u:'carer/'}]}];
+    a:[{id:'test-carer',t:'Пройти тест',u:'quizzes/carer/'},{id:'page-carer',t:'Читать описание',u:'carer/'}]}];
   var css='#acm-nav{container-type:inline-size;margin:44px 0 8px;font-family:Manrope,system-ui,sans-serif;text-align:left}'+
   '#acm-nav .an-h{font:700 clamp(30px,3.2vw,38px)/1.2 Caveat,cursive;margin:0 0 18px;text-align:center;color:var(--ink,#1B2440)}'+
   '#acm-nav .an-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}'+

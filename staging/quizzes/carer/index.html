@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Насколько вы Заботник? · Тест АЦМ</title>
+<meta name="description" content="26 вопросов о том, как вы поддерживаете людей, помогаете им расти и растите культуру заботы. В результате — ваш профиль, природа роли и навыки для роста с книгами и ИИ-наставником.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Насколько вы Заботник? Тест для лидеров">
+<meta property="og:description" content="26 вопросов о том, как вы поддерживаете людей, помогаете им расти и растите культуру заботы. В результате — ваш профиль, природа роли и навыки для роста.">
+<meta property="og:image" content="https://vchaunin.github.io/ACM/carer/img/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://vchaunin.github.io/ACM/quizzes/carer/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/fonts/fonts.css">
+<style>
+/* Тест «Заботник». Стиль общий с тестом «Визионер»: бумага, чернила, три маркера. Оси: опора (розовый), рост (зелёный), культура (жёлтый) */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf9f4,#141b31);--paper:light-dark(#ffffff,#1c2542);--ink:light-dark(#1d2b5a,#eef0f7);--soft:light-dark(#5a6488,#a9b1cc);
+--line:light-dark(#e6e1d4,#2c3658);--sun:light-dark(#f2a71b,#f5b947);
+--hl-care:light-dark(#f8c8cf,#6e3443);--hl-grow:light-dark(#c9e8cf,#2f5a3c);--hl-cult:light-dark(#fbe089,#6b5a1e);
+--care:#e0607a;--grow:#3f9a5c;--cult:#e3a812}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) 64px}
+h1,h2,h3{font-family:Caveat,"Segoe Print",cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,8vw,68px)}h2{font-size:clamp(34px,5.5vw,46px)}h3{font-size:30px}
+p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
+.hl{display:inline;padding:0 .18em;border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.care{background:var(--hl-care)}.hl.grow{background:var(--hl-grow)}.hl.cult{background:var(--hl-cult)}
+.underline{background:linear-gradient(transparent 62%,color-mix(in srgb,var(--sun) 70%,transparent) 62%,color-mix(in srgb,var(--sun) 70%,transparent) 90%,transparent 90%)}
+.btn{appearance:none;border:0;cursor:pointer;font:600 17px/1 Manrope,sans-serif;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.kicker{font-size:15px;color:var(--soft);margin-bottom:6px}
+.hook{font-size:clamp(19px,2.6vw,23px);margin:14px 0 0;max-width:36ch;text-wrap:balance}
+.cta{margin-top:24px;gap:18px}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:var(--soft);font-size:15px}
+.big-btn{min-height:58px;padding:0 34px;font-size:18px}
+.bleed{margin:40px calc(50% - 50vw) 0}
+.ship-in{position:relative;max-width:1440px;margin:0 auto}
+.ship-in img{display:block;width:100%;height:auto}
+.tag{position:absolute;font-family:Caveat,"Segoe Print",cursive;font-weight:700;font-size:clamp(17px,2.6vw,34px);line-height:1.1;padding:.05em .35em;border-radius:.3em;color:#1d2b5a;white-space:nowrap;box-shadow:0 2px 0 rgba(29,43,90,.15)}
+.tag.lead{background:#fbe089;outline:3px solid #e0607a}.tag.dim{background:#e6e1d4;opacity:.85}
+.center{text-align:center;margin-inline:auto}
+.lead-p{font-size:clamp(17px,2.2vw,19px);max-width:46ch;margin-top:22px}
+.learn-h{margin-top:46px;text-align:center}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.lc{background:var(--paper);border-radius:18px;padding:18px 18px 20px;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35);border-top:8px solid var(--c)}
+.lc h3{font-size:28px;margin-bottom:6px}
+.lc p{margin:0;font-size:15.5px;color:var(--soft)}
+@media(max-width:600px){.learn{grid-template-columns:1fr}.btn{width:100%}.cta .meta{width:100%;justify-content:center}}
+</style>
+<main class="wrap">
+
+<div class="screen on" id="start">
+  <div class="kicker">Атма-центричный менеджмент · три роли лидера</div>
+  <h1>Насколько вы <span class="underline">Заботник?</span></h1>
+  <p class="hook">Вы тёплое плечо, личный наставник или садовник, у которого забота растёт сама?</p>
+  <div class="row cta">
+    <button class="btn big-btn" id="go">Пройти тест</button>
+    <span class="meta"><span>26 вопросов</span><span>9–10 минут</span></span>
+  </div>
+  <figure class="bleed">
+    <div class="ship-in">
+      <img src="../../assets/img/ship.webp" width="1280" height="539" alt="Три пингвина на корабле: Визионер на носу смотрит вдаль, Руководитель держит штурвал и карту, Заботник укрывает пледом промокшего товарища">
+      <span class="tag dim" style="left:71.5%;top:4%">Визионер</span>
+      <span class="tag dim" style="left:25%;top:15%">Руководитель</span>
+      <span class="tag lead" style="left:1.5%;top:26%">Заботник</span>
+    </div>
+  </figure>
+  <p class="lead-p center">Визионер зовёт и направляет, Руководитель создаёт среду сотрудничества, а Заботник — причина, по которой севаки не уходят. Этот тест — про него</p>
+
+  <h2 class="learn-h">Что вы узнаете</h2>
+  <div class="learn">
+    <div class="lc" style="--c:var(--care)"><h3><span class="hl care">Опору в трудном</span></h3><p>Слышите ли вы людей, принимаете ли их и поддерживаете в трудном</p></div>
+    <div class="lc" style="--c:var(--grow)"><h3><span class="hl grow">Катализатор роста</span></h3><p>Помогаете ли расти по природе и говорить трудную правду с заботой</p></div>
+    <div class="lc" style="--c:var(--cult)"><h3><span class="hl cult">Культуру заботы</span></h3><p>Живёт ли забота в команде без вас: санги, примирение, признание</p></div>
+  </div>
+  <p class="center muted" style="margin-top:16px;max-width:52ch">А ещё — хватит ли вам самому сил надолго и не переходит ли ваша забота в спасательство</p>
+  <div class="row" style="justify-content:center;margin-top:30px"><button class="btn big-btn" id="go2">Пройти тест</button></div>
+  <p class="small muted center" style="margin-top:12px">Ответы никуда не отправляются</p>
+</div>
+
+<div class="screen" id="howto">
+  <h2>Как отвечать</h2>
+  <style>.howto{background:var(--paper);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:inset 0 0 0 1px var(--line)}.howto p:first-child{margin-top:0}.howto p:last-child{margin-bottom:0}</style>
+  <div class="howto">
+    <p><b>Это честный разговор с собой.</b> Здесь видно, какой ответ «сильнее», и это нормально: вы отвечаете не для оценки, а чтобы понять, где вы сейчас.</p>
+    <p><b>Если сомневаетесь между двумя вариантами, выбирайте более скромный.</b></p>
+    <p>Отвечайте о том, что есть сейчас, а не о том, как бы вы сделали. Честный нулевой вариант — тоже хороший ответ.</p>
+    <p>В нескольких вопросах нужно представить, что ответили бы ваши севаки. Отвечайте, как думаете на самом деле.</p>
+  </div>
+  <div class="row" style="margin-top:24px"><button class="btn big-btn" id="begin">Понятно, начать</button></div>
+</div>
+
+<div class="screen" id="quiz">
+  <style>
+  .top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:9px;transition:width .3s}
+  .count{font-size:14px;color:var(--soft);white-space:nowrap}
+  .back{appearance:none;background:none;border:0;color:var(--soft);font:500 15px Manrope,sans-serif;cursor:pointer;min-height:44px;padding:0 6px}
+  .back:disabled{visibility:hidden}
+  .axis{display:inline-block;font-family:Caveat,cursive;font-weight:700;font-size:24px;padding:0 .35em;border-radius:.3em;margin-bottom:10px}
+  .qhint{font-size:15px;color:var(--soft);margin:10px 0 22px}
+  .past{font-size:14px;color:var(--soft);margin:-2px 0 12px}
+  .q h2{font-family:Manrope,sans-serif;font-weight:700;font-size:clamp(22px,3.4vw,28px);line-height:1.3}
+  .opts{display:grid;gap:12px}
+  .opt{appearance:none;text-align:left;cursor:pointer;width:100%;font:500 17px/1.45 Manrope,sans-serif;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:16px 18px;min-height:60px;transition:border-color .15s,background .15s}
+  @media(hover:hover){.opt:hover{border-color:var(--soft)}}
+  .opt::first-letter{text-transform:uppercase}
+  .opt.sel{border-color:var(--ink);background:color-mix(in srgb,var(--sun) 16%,var(--paper))}
+  .likert{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .likert .opt{text-align:center;padding:0;height:64px;min-height:0;font:700 22px Manrope,sans-serif}
+  .likert .opt.sel{background:var(--ink);color:var(--bg)}
+  .lends{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:13px;line-height:1.3;color:var(--soft);margin-top:10px}
+  .lends span:nth-child(1){grid-column:1/3}.lends span:nth-child(2){grid-column:3;text-align:center;white-space:nowrap}.lends span:nth-child(3){grid-column:4/6;text-align:right}
+  @media(max-width:600px){.likert{gap:6px}.likert .opt{height:56px;font-size:20px}}
+  </style>
+  <div class="top">
+    <button class="back" id="back" aria-label="Назад">← Назад</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="q" id="q" aria-live="polite"></div>
+</div>
+
+<div class="screen" id="result">
+  <style>
+  .res-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:8px}
+  .big{font-size:clamp(44px,6.4vw,62px)}
+  .badge{aspect-ratio:1;border-radius:28px;display:grid;place-items:center;background:var(--paper);box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(29,43,90,.35);position:relative;overflow:hidden}
+  .badge svg{width:88%;height:88%}
+  section.card{background:var(--paper);border-radius:22px;padding:clamp(20px,3.5vw,32px);margin-top:22px;box-shadow:0 1px 0 var(--line)}
+  section.card h3{margin-bottom:10px}
+  .ax{padding:14px 0;border-top:1px solid var(--line)}.ax:first-child{border-top:0}
+  .ax .name{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px}
+  .ax .name span:first-child{font-family:Caveat,cursive;font-weight:700;font-size:28px}
+  .ax .val{font-size:13.5px;color:var(--soft)}
+  .track{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 4px;position:relative}
+  .track i{display:block;height:100%;border-radius:9px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .track::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--bg)}
+  .ax p{margin:2px 0 0;font-size:14.5px;color:var(--soft)}
+  .risk{margin-top:18px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--hl-care) 70%,transparent);font-size:15.5px}
+  .risk b{display:block;margin-bottom:2px}
+  .signs{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:10px}
+  .signs li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;font-size:16px}
+  .signs li i{font-style:normal;width:40px;height:30px;border-radius:15px;display:grid;place-items:center;font-weight:700;font-size:12.5px;background:var(--line)}
+  .signs li i.y{background:var(--hl-cult)}.signs li i.p{background:color-mix(in srgb,var(--hl-cult) 45%,var(--line))}
+  .skills{display:grid;gap:12px;margin-top:12px}
+  .skill{padding:18px 20px;border-radius:14px;background:var(--bg);border-left:6px solid var(--c,var(--line))}
+  .skill h4{margin:0 0 4px;font-size:18px}.skill h4 .val{font-weight:500;font-size:14px;color:var(--soft)}
+  .skill .why{font-size:15px;color:var(--soft);margin:4px 0 10px}
+  .skill .lab{font-size:13px;font-weight:700;margin:14px 0 4px;color:var(--soft)}
+  .books{margin:6px 0 0;padding-left:20px;display:grid;gap:8px}.books li{font-size:15px;line-height:1.45}
+  .claude{margin-top:16px;padding:16px;border-radius:14px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+  .claude p{font-size:15px;color:var(--soft);margin:4px 0 12px}
+  .claude .btn{min-height:46px;font-size:15.5px;padding:0 20px}
+  .claude details{margin-top:10px;font-size:14px}.claude summary{cursor:pointer;color:var(--soft)}
+  .claude pre{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--bg);padding:12px;border-radius:10px;max-height:260px;overflow:auto}
+  details.essay{margin:10px 0 4px;border-radius:12px;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+  details.essay>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:600;font-size:15.5px;display:flex;align-items:center;gap:10px;min-height:44px}
+  details.essay>summary::-webkit-details-marker{display:none}
+  details.essay>summary::before{content:"＋";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--hl-cult);font-weight:700}
+  details.essay[open]>summary::before{content:"−"}
+  details.essay .body{padding:0 16px 14px;font-size:15.5px}
+  .essay .one{font-weight:600;margin:0 0 6px}
+  .essay h5{font:700 15px Manrope,sans-serif;margin:16px 0 4px;color:var(--soft)}
+  .essay ul{margin:4px 0;padding-left:20px;display:grid;gap:6px}
+  .essay blockquote{margin:6px 0;padding:10px 14px;border-left:4px solid var(--hl-care);background:var(--bg);border-radius:0 10px 10px 0;font-size:15px}
+  .essay .src{font-size:13.5px;color:var(--soft);margin-top:14px}
+  .skill .read{margin:2px 0 0;font-size:15.5px}
+  .skill .deep{font-size:14px;color:var(--soft);margin:10px 0 0}
+  .risk details.essay{margin-top:10px}
+  section.card.invite{background:color-mix(in srgb,var(--sun) 28%,var(--paper));box-shadow:inset 0 0 0 2px var(--sun)}
+  section.card.share{background:var(--ink);color:var(--bg)}
+  .share .muted{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+  .share a.inl{color:inherit}
+  .share .btn{background:var(--sun);color:#1d2b5a}
+  .share .btn.ghost{background:transparent;color:var(--bg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--bg) 35%,transparent)}
+  .toast{font-size:14px;min-height:20px;margin-top:8px}
+  footer{margin-top:36px;font-size:14px;color:var(--soft);text-align:center}
+  @media(max-width:600px){.res-head{grid-template-columns:1fr;gap:14px}.res-head .badge{order:-1;max-width:220px}}
+  </style>
+  <div class="res-head">
+    <div>
+      <div class="kicker" id="kick">Ваш результат</div>
+      <h2 class="big" id="lvl"></h2>
+      <p id="lvlText"></p>
+    </div>
+    <div class="badge" id="badge" aria-hidden="true"></div>
+  </div>
+
+  <section class="card" id="scaleCard">
+    <h3>Шкалы Заботника</h3>
+    <p class="small muted" style="margin-top:0">Белая черта посередине — граница уровня «Сильный». Первые три шкалы определяют ваш тип. «Свой ресурс» на тип не влияет, но показывает, хватит ли вам сил надолго.</p>
+    <div id="scales"></div>
+    <div class="risk" id="shadow" hidden><b>Тень: забота, которая переходит в спасательство</b><span id="shadowText"></span></div>
+    <div class="risk" id="risk" hidden><b>Ваш собственный ресурс на исходе</b>Заботник, который выгорает, никого не обогреет. Поэтому навык «Беречь свой ресурс и границы» стоит первым в списке ниже, даже если в остальном вы сильны.</div>
+  </section>
+
+  <section class="card invite" id="invite" hidden>
+    <div class="kicker" style="color:inherit;opacity:.75">Приглашение</div>
+    <h3>У вас сильный уровень Заботника</h3>
+    <p>Возможно, вам будет интересно почитать подробнее про лидера-Заботника, Визионера и Руководителя и другие материалы автора атма-центричного менеджмента Винай-Чайтаньи даса</p>
+    <p class="small" style="opacity:.8">Это закрытый канал для лидеров. Ссылку получают только те, кто прошёл тест с уровнем выше базового</p>
+    <a class="btn" id="tg" target="_blank" rel="noopener" style="margin-top:8px">Перейти в канал АЦМ</a>
+  </section>
+
+  <section class="card">
+    <h3 id="natTitle">Ваша ли это роль</h3>
+    <p id="natText"></p>
+    <ul class="signs" id="signs"></ul>
+  </section>
+
+  <section class="card">
+    <h3 id="growTitle">Что развивать в ближайшие 3 месяца</h3>
+    <div class="skills" id="skills"></div>
+  </section>
+
+  <section class="card" id="roleCard">
+    <h3>Главная мысль роли</h3>
+    <p style="margin-top:0">Роберт Гринлиф, автор идеи лидера-слуги, предлагает простую проверку: становятся ли люди рядом с вами сильнее, свободнее и самостоятельнее?</p>
+    <div id="roleEssay"></div>
+  </section>
+
+  <section class="card share">
+    <h3>Поделитесь тестом</h3>
+    <p class="muted">Пусть его пройдут лидеры вашей команды, а потом сравните результаты. Есть и тесты <a class="inl" href="../visionary/">«Насколько вы Визионер?»</a> и <a class="inl" href="../manager/">«Насколько вы Руководитель?»</a></p>
+    <div class="row" style="margin-top:16px">
+      <a class="btn" id="shareTg" target="_blank" rel="noopener">Поделиться в Telegram</a>
+      <button class="btn ghost" id="copy">Скопировать мой результат</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <div class="row" style="justify-content:center;margin-top:26px">
+    <button class="btn ghost" id="again">Пройти заново</button>
+    <a class="btn" id="home" href="#">На главную</a>
+  </div>
+</div>
+
+<div id="acm-nav" data-current="test-carer"></div>
+
+<footer>Тест основан на карте навыков «Заботник» атма-центричного менеджмента · автор подхода — Винай-Чайтанья дас<br><a href="../../privacy/">Политика обработки персональных данных</a> · <a href="../../cookies/">Согласие на cookie</a> · <a href="#" data-cookie-settings style="color: inherit">Настройки cookie</a></footer>
+</main>
+
+<div id="essays" hidden>
+<section data-k="greenleaf">
+<p class="one">Проверка лидера — становятся ли люди рядом с ним сильнее и свободнее.</p>
+<h5>Суть</h5>
+<p>В 1970 году Роберт Гринлиф предложил идею, которая сначала звучит как противоречие: лучшие лидеры сначала слуги и только потом лидеры. Одни идут в лидерство ради влияния, статуса или порядка. У других всё начинается с желания служить, и лидерство вырастает из этого служения. В АЦМ это корень перехода «от начальника к лидеру-слуге». Заботник ближе всех трёх ролей к этой идее, но Гринлиф даёт направление движения, а не экзамен.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Проверка лидера-слуги.</b> Смотрите не на себя, а на людей рядом. Растут ли они? Становятся ли здоровее, мудрее, свободнее, самостоятельнее? Хотят ли сами служить другим?</li>
+<li><b>Сначала слушать.</b> По Гринлифу, настоящий лидер-слуга на любую трудность сначала отвечает слушанием и только потом действием.</li>
+<li><b>Убеждать, а не давить.</b> Лидер-слуга опирается не на власть должности, а на доверие и объяснение. Люди идут за ним потому, что им понятно и важно, а не потому, что «так сказали».</li>
+<li><b>Видеть дальше сегодняшнего дня.</b> Думать о том, что станет с людьми через год, а не только о том, как закрыть задачу.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Севака: «Скажи, браться ли мне за киртан по субботам?»<br>Заботник: «А что тебя туда тянет? А что останавливает?»<br>Через неделю она сама решает и приходит рассказать, почему.</blockquote>
+<h5>Частая ошибка</h5>
+<p>Путать служение с угодливостью. Лидер-слуга не делает всё, что попросят. Иногда служить — значит сказать трудную правду или отказать. Если после вашей заботы человек всё сильнее зависит от вас, это пока опека, а не служение.</p>
+<h5>С чего начать</h5>
+<p>Выберите одного севаку и спросите себя: становится ли он рядом со мной самостоятельнее?</p>
+<p class="src">Robert Greenleaf, The Servant as Leader (1970). Эссе на английском, на русском не издано.</p>
+</section>
+
+<section data-k="1">
+<p class="one">Оставайтесь любопытным чуть дольше, чем хочется: спросите «А что ещё?».</p>
+<h5>Суть</h5>
+<p>Когда к нам приходят с вопросом, мы спешим помочь советом, часто не дослушав. Стэньер показывает, что это ведёт в три ловушки: люди становятся зависимыми от вас, вы тонете в чужих задачах и теряете связь с тем, что действительно важно. Выход — привычка задавать вопросы вместо готовых ответов.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Семь вопросов</b> (в нашем переводе): «Что у тебя на уме?» «А что ещё?» «В чём здесь главная трудность для тебя?» «Чего ты хочешь?» «Чем я могу помочь?» «Если ты говоришь здесь „да", чему ты говоришь „нет"?» «Что из нашего разговора было самым полезным?»</li>
+<li><b>«А что ещё?» — главный вопрос книги.</b> Первый ответ редко самый важный. Спросите два-три раза.</li>
+<li><b>Один вопрос — и тишина.</b> Пауза — не провал, а время подумать.</li>
+<li><b>«Что» вместо «почему».</b> «Почему» звучит как допрос, «что» помогает думать.</li>
+<li><b>Не прятать совет в вопрос.</b> «А ты не пробовал…?» — это всё ещё совет.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Севака: «Не успеваю с раздачей прасада».<br>Заботник: «А что ещё?»<br>Севака: «…Честно, дома тяжело, сплю по пять часов».<br>Это и есть настоящая тема разговора.</blockquote>
+<h5>Частая ошибка</h5>
+<p>Задавать вопросы, уже зная «правильный» ответ, и подводить к нему человека. Это тот же совет, только медленнее. Совет никто не запрещает: просто дайте его после того, как человек выговорился, и спросите, нужен ли он.</p>
+<h5>С чего начать</h5>
+<p>На трёх ближайших встречах 1-1 говорите меньше 40% времени: после каждого ответа спрашивайте «А что ещё?».</p>
+<p class="src">Майкл Бунгей Стэньер, «Коучинг-лидерство. Говори меньше, спрашивай больше и навсегда измени свой стиль управления».</p>
+</section>
+
+<section data-k="2">
+<p class="one">Не лечить, а быть рядом: смотреть, слушать, связывать.</p>
+<h5>Суть</h5>
+<p>Чтобы поддержать человека в беде, не нужно быть психологом. Первая психологическая помощь — это человечное и практическое участие, а не терапия. Руководство ВОЗ писалось для кризисов и катастроф, но те же три действия работают, когда у севаки болезнь, потеря близкого, развод или беда в семье.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Смотреть.</b> Заметить, что человек изменился, закрылся или срывается. Понять, нет ли угрозы здоровью и нужна ли срочная помощь.</li>
+<li><b>Слушать.</b> Подойти, спросить, что ему сейчас нужно, и выслушать столько, сколько он готов рассказать. Не расспрашивать о подробностях, если он не хочет.</li>
+<li><b>Связывать.</b> Помочь с насущным: сон, еда, дети, служение. Связать с теми, кто поможет дальше: близкими, врачом, психологом, старшими преданными.</li>
+<li><b>Специалист нужен сразу,</b> если человек говорит о желании навредить себе или другим, не может заботиться о себе или теряет связь с реальностью.</li>
+<li><b>О себе.</b> Помогающему тоже нужны отдых и человек, с которым можно поделиться тяжёлым.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Заботник: «Гаури, я заметил, что ты последние недели молчишь на синках. Как ты?»<br>Гаури: «Мама в больнице».<br>Заботник: «Что тебе сейчас нужнее всего? Давай поговорим с Руководителем, чтобы снять с тебя часть служения на этот месяц».</blockquote>
+<h5>Частая ошибка</h5>
+<p>Объяснять беду кармой в момент боли. Философия утешает позже, а сейчас человеку нужно, чтобы его услышали. Ещё две ошибки — обещать то, что не сможете сделать, и пересказывать чужую историю другим.</p>
+<h5>С чего начать</h5>
+<p>Составьте свой список, к кому направить человека. Раз в две недели спрашивайте ключевых севаков: «Что у тебя сейчас самое трудное?»</p>
+<p class="src">ВОЗ, «Первая психологическая помощь: руководство для работников на местах». Бесплатно на сайте ВОЗ.</p>
+</section>
+
+<section data-k="3">
+<p class="one">Не бороться с трудным чувством, а дать ему место и сделать шаг по ценностям.</p>
+<h5>Суть</h5>
+<p>Стресс неизбежен, особенно когда носишь чужую боль. Но в нём можно не тонуть. Пособие ВОЗ основано на терапии принятия и ответственности и учит пяти навыкам, каждый — на несколько минут в день. Читать можно по разделу раз в несколько дней.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Заземляться.</b> Когда накрывает, замедлитесь и заметьте свои мысли и чувства. Потом вернитесь в тело: прижмите стопы к полу, выпрямитесь, медленно вдохните. Назовите про себя, что видите и слышите вокруг.</li>
+<li><b>Отцепляться.</b> Трудные мысли цепляют, как крючки: «я всех подвёл». Не спорьте с ними, а называйте: «вот мысль, что я всех подвёл». Мысль останется, но перестанет управлять вами.</li>
+<li><b>Действовать по ценностям.</b> Спросите себя, каким человеком хотите быть даже сейчас, и сделайте маленький шаг в эту сторону.</li>
+<li><b>Быть добрым.</b> К другим и к себе: говорите с собой, как с другом в беде.</li>
+<li><b>Освобождать место.</b> Заметьте чувство, назовите его («это печаль»), позвольте ему быть и дышите. Борьба с чувством часто утомляет больше, чем оно само.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>После тяжёлого разговора Заботник замечает: «Вот мысль, что я не смог ей помочь». Он выходит на пять минут, чувствует стопы, дышит. Потом спрашивает себя: «Каким я хочу быть сейчас?» — и пишет севаке короткое тёплое сообщение.</blockquote>
+<h5>Частая ошибка</h5>
+<p>Считать, что Заботник должен терпеть, а отдыхать стыдно. Если вы носите чужую боль днями, это сигнал не стараться ещё больше, а восстанавливаться.</p>
+<h5>С чего начать</h5>
+<p>Каждый день по 5 минут практикуйте одну технику из пособия. Решите, сколько людей можете вести глубоко, и скажите это число Руководителю.</p>
+<p class="src">ВОЗ, «Важные навыки в периоды стресса: иллюстрированное пособие». Бесплатно на сайте ВОЗ.</p>
+</section>
+
+<section data-k="maslach">
+<p class="one">Выгорание — не слабость человека, а сломанная линия между ним и служением.</p>
+<h5>Суть</h5>
+<p>Кристина Маслач изучает выгорание больше 40 лет и создала главный в мире опросник выгорания. Её вывод: проблема не только в человеке, а в его отношениях с делом. Выгорание похоже на канарейку в шахте: оно предупреждает о беде в среде, и один отдых не лечит, если человек возвращается в тот же расклад.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Три признака.</b> Истощение — сил нет даже после отдыха. Цинизм — раздражение на людей и дело, которые раньше радовали. Ощущение неэффективности — «всё зря».</li>
+<li><b>Шесть линий несоответствия:</b> нагрузка (больше, чем можно выдержать долго); контроль (нет влияния на то, как служить); признание (вклад не замечают); сообщество (нет поддержки и тепла); справедливость (решения кажутся нечестными); ценности (требуют того, что расходится с верой).</li>
+<li><b>Менять расклад, а не только человека.</b> Лучше всего работают изменения в самой среде служения.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Севака выгорает. Заботник спрашивает не «что с тобой не так?», а «что в твоём служении сломалось сильнее всего?». Оказалось, дело в контроле: человеку годами решают за него, как готовить. Вместе с Руководителем ему дают свободу в меню.</blockquote>
+<h5>Частая ошибка</h5>
+<p>Лечить выгорание только отпуском. Человек вернётся в тот же расклад и выгорит снова.</p>
+<h5>С чего начать</h5>
+<p>Наш совет, а не упражнение из книги: найдите одну из шести линий, где несоответствие у вас сильнее всего, и обсудите её с Руководителем.</p>
+<p class="src">Christina Maslach, Michael Leiter, The Burnout Challenge (2022). На английском, на русском не издана.</p>
+</section>
+
+<section data-k="4">
+<p class="one">Человек растёт, когда сам видит ситуацию и сам за неё отвечает.</p>
+<h5>Суть</h5>
+<p>Джон Уитмор — один из основателей коучинга и автор модели GROW, самой распространённой в мире. Он называет два условия роста: осознанность и ответственность. Указание даёт результат сегодня, а осознанность растит человека.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Спрашивать, а не говорить.</b> Открытые вопросы на «что», «когда», «как» заставляют думать, а не обороняться.</li>
+<li><b>Слушать активно.</b> Слышать не только слова, но и сомнения, интонацию, энергию.</li>
+<li><b>Модель GROW как каркас встречи о росте.</b> Цель: чего ты хочешь? Реальность: что происходит сейчас, если по фактам? Что уже пробовал? Варианты: что можно сделать? А что ещё? Воля: что конкретно сделаешь, когда и кто поможет?</li>
+<li><b>Готовность от 1 до 10.</b> Если ниже 7–8, спросите, что поможет её поднять, или уменьшите шаг.</li>
+<li><b>Природа человека.</b> На шаге «Реальность» спросите, какое служение даёт силы, а какое забирает. Ответ подскажет природу лучше любого теста.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Заботник: «Чего ты хочешь в служении через год?»<br>Севака: «Вести уроки для детей».<br>Заботник: «Что уже пробовал?» … «Что сделаешь в этом месяце?»<br>Севака: «Помогу на двух занятиях». — «Насколько готов, от 1 до 10?» — «На девять».</blockquote>
+<h5>Частая ошибка</h5>
+<p>Превращать встречу в допрос по схеме. GROW — каркас, а не анкета: возвращайтесь к цели, если на шаге «Варианты» выяснилось, что она не та.</p>
+<h5>С чего начать</h5>
+<p>Запишите по трём ключевым севакам их следующую ступень роста и сверьте с ними. Проведите одну встречу 1-1 строго по GROW.</p>
+<p class="src">Джон Уитмор, «Коучинг. Основные принципы и практики коучинга и лидерства»: главы о сильных вопросах, активном слушании и модели GROW.</p>
+</section>
+
+<section data-k="5">
+<p class="one">Забота без прямоты — тоже вред, только медленный.</p>
+<h5>Суть</h5>
+<p>Ким Скотт руководила командами в Google и Apple и свела хорошую обратную связь к двум опорам: лично заботиться о человеке и прямо говорить то, что видишь.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Четыре квадранта.</b> Радикальная прямота: и забота, и прямота. Агрессия: прямота без заботы. Разрушительная эмпатия: забота без прямоты, когда мы молчим, «чтобы не ранить» — самая частая ошибка добрых лидеров. Неискренность: ни того, ни другого, когда улыбаемся в лицо и обсуждаем за спиной.</li>
+<li><b>Как говорить:</b> скромно («могу ошибаться»), чтобы помочь, сразу, лично. Говорите о поведении, а не о человеке. Критикуйте наедине, хвалите публично.</li>
+<li><b>Начать с себя.</b> Спросите (в нашем переводе): «Что я могу делать или перестать делать, чтобы тебе было легче со мной служить?» И выдержите паузу.</li>
+<li><b>Хвалить больше и конкретнее.</b> Искренняя похвала даёт трудной правде вес.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Заботник: «Можно скажу, что я вижу? Ты дважды не предупредил, что не придёшь на кухню, и ребятам пришлось готовить вдвоём. Я знаю, ты стараешься. Что мешает предупреждать?»</blockquote>
+<h5>Частая ошибка</h5>
+<p>Копить. Месяц молчать, а потом высказать всё разом. Правда, сказанная сразу и по одному поводу, звучит как помощь. Правда, накопленная за месяц, звучит как приговор.</p>
+<h5>С чего начать</h5>
+<p>За две недели скажите одну отложенную трудную правду, начав со слов «Можно скажу, что я вижу?».</p>
+<p class="src">Ким Скотт, «Радикальная прямота. Как управлять людьми, не теряя человечности»: глава 1 о четырёх квадрантах.</p>
+</section>
+
+<section data-k="6">
+<p class="one">За каждым упрёком — потребность, услышьте её.</p>
+<h5>Суть</h5>
+<p>Маршалл Розенберг заметил, что за обвинением, обидой и гневом всегда стоит неудовлетворённая потребность. Пока люди обвиняют, они не слышат друг друга. Когда начинают говорить о потребностях, решение часто находится само.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Наблюдение без оценки:</b> «ты трижды опоздал», а не «ты безответственный».</li>
+<li><b>Чувства:</b> «я расстроен». Осторожно: «я чувствую, что ты меня игнорируешь» — это уже оценка.</li>
+<li><b>Потребности:</b> «мне важна надёжность». Они общие у всех людей, их легко понять.</li>
+<li><b>Просьба, а не требование:</b> конкретная и выполнимая. Если отказ ведёт к наказанию, это было требование.</li>
+<li><b>Слушать с эмпатией</b> — значит быть рядом. Не утешать, не советовать, не сравнивать («а у меня было хуже»), не расспрашивать и не исправлять.</li>
+<li><b>Медиация двух людей.</b> Сначала каждый должен быть услышан. Потом попросите пересказать, что важно другому. Затем ищите просьбу, которая подойдёт обоим.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>Заботник (каждому отдельно): «Что для тебя здесь важно?»<br>На встрече: «Ты можешь сказать, что, по-твоему, важно для неё?»<br>Севака: «Ей важно, чтобы её предупреждали заранее… А мне важно, чтобы не придирались при всех».</blockquote>
+<h5>Частая ошибка</h5>
+<p>Подменять наблюдение философскими ярлыками. Понятия, сказанные о человеке в споре («у него ложное эго»), закрывают разговор. Наблюдение возвращает к фактам.</p>
+<h5>С чего начать</h5>
+<p>В ближайшем напряжении поговорите с каждой стороной отдельно и спросите: «Что для тебя здесь важно?»</p>
+<p class="src">Маршалл Розенберг, «Язык жизни. Ненасильственное общение».</p>
+</section>
+
+<section data-k="7">
+<p class="one">Люди уходят не из дела, а от ближайшего лидера.</p>
+<h5>Суть</h5>
+<p>Gallup изучил интервью с более чем 80 тысячами руководителей и нашёл 12 вопросов, которые лучше всего отличают сильные команды от слабых. Они выстроены как восхождение: внизу базовое (понятно ли, что от меня ждут), выше признание и принадлежность, на вершине рост. Пока базовое не закрыто, разговоры о миссии не работают.</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Четыре вопроса прямо про Заботника.</b> Отмечали ли мой вклад за последнюю неделю? Есть ли здесь тот, кому я небезразличен как человек? Поддерживает ли кто-то моё развитие? Говорили ли со мной о моём росте за последние полгода?</li>
+<li><b>Признание конкретно.</b> Что человек сделал и что это изменило. Общее «спасибо всем» почти не работает.</li>
+<li><b>Каждому по-своему.</b> Одному важна публичная благодарность, другому — тихий личный разговор.</li>
+<li><b>В вайшнавском проекте это видно ещё сильнее.</b> Севак служит без зарплаты, и держат его смысл и отношения. Признание здесь — уважение к служению, которое человек приносит Кришне.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>На санге Заботник: «Хочу поблагодарить Лалиту. Она три месяца тихо мыла посуду после программ, и благодаря ей мы ни разу не задержались. Лалита, спасибо».</blockquote>
+<h5>Частая ошибка</h5>
+<p>Благодарить только ярких и заметных. Тех, кто служит за кадром, видят реже всего, а уходят они тише всех.</p>
+<h5>С чего начать</h5>
+<p>Спросите трёх севаков, когда в последний раз отмечали их вклад. Проведите сангу без повестки.</p>
+<p class="src">Маркус Бакингем и Курт Коффман, «Сначала нарушьте все правила. Что лучшие в мире менеджеры делают по-другому».</p>
+</section>
+
+<section data-k="8">
+<p class="one">Без доверия нет честного спора, а без спора нет общего дела.</p>
+<h5>Суть</h5>
+<p>Патрик Ленсиони описывает, как ломается команда лидеров. Пять пороков выстроены пирамидой, и каждый вырастает из предыдущего. Для тройки ролей это особенно важно: Визионер, Руководитель и Заботник неизбежно смотрят на дело по-разному. Это ценно, если можно спорить, а без доверия тройка распадается на лагеря «процесс» и «люди».</p>
+<h5>Ключевые идеи</h5>
+<ul>
+<li><b>Пять пороков по порядку:</b> нет доверия — боятся признать ошибку или слабость; страх конфликта — на встрече вежливое согласие, а обсуждение в кулуарах (Ленсиони называет это искусственной гармонией); нет настоящих договорённостей; никто не напоминает другим о договорённостях; общий результат теряется за ролями.</li>
+<li><b>Доверие через уязвимость.</b> «Я не справился», «я не знаю» — с этого начинается доверие в команде лидеров.</li>
+<li><b>Упражнение из книги.</b> Каждый коротко рассказывает о себе: откуда он, что было трудным в детстве. Пять минут таких историй заметно сближают.</li>
+</ul>
+<h5>Как это звучит в служении</h5>
+<blockquote>На встрече лидеров Заботник: «Я против того, чтобы ставить Гопала на два направления. Он сейчас на пределе, нагрузку нужно снизить на месяц».</blockquote>
+<h5>Частая ошибка</h5>
+<p>Молчать на встрече, а потом утешать пострадавших. При этом открытость не означает раскрытия личного: Заботник говорит о нагрузке и о решении, но личное передаёт только с согласия севаки.</p>
+<h5>С чего начать</h5>
+<p>Договоритесь с Руководителем о ежемесячном разговоре о людях. Договоритесь с ключевыми севаками, что из личного можно передавать.</p>
+<p class="src">Патрик Ленсиони, «Пять пороков команды».</p>
+</section>
+</div>
+
+<script>
+{
+const CHANNEL='https://t.me/+UiR5Wc06jrQwMDky'; // только тем, у кого хотя бы одна из трёх основных шкал на уровне «Сильный» и выше
+const QUIZ_URL='https://vchaunin.github.io/ACM/quizzes/carer/';
+const VIS_URL='../visionary/';
+const HOME_URL=''; // адрес главной с тремя тестами; пока пусто — ведёт на старт этого теста
+
+// ---- Аналитика (Яндекс.Метрика) ----
+const YM=114796118;
+const IS_STAGING=/\/staging\//.test(location.pathname);
+const goal=(g,p)=>{try{ym(YM,'reachGoal',g,Object.assign({quiz:'carer'},p||{}))}catch(e){}};
+const vparams=p=>{try{ym(YM,'params',{carer_quiz:p})}catch(e){}};
+// Запись в Google Таблицу для этого теста пока не подключена (нужен отдельный лист)
+const SHEET_URL='';
+const MODE_L={now:'Забочусь сейчас',past:'Заботился в прошлом',mentor:'Наставник',none:'Нет опыта'};
+
+const GATE={q:'Есть ли у вас опыт заботы о людях в служении: встречи один на один, поддержка, помощь в росте?',o:[
+ ['now','Да, сейчас забочусь о севаках в проекте или команде'],
+ ['past','Сейчас нет, но делал это в последние 5 лет'],
+ ['mentor','Я наставник или старший: ко мне приходят подопечные из разных проектов'],
+ ['none','Нет, такого опыта пока не было']]};
+// s: null — вариант не учитывается в оценке
+const COUNT=[['x','Не могу даже предположить',0],['solo','Пока некого спросить',null],['0','Ни один',0],['1','Один',1],['2','Двое',2],['3','Все трое',3]];
+const IMAGINE='Представьте, что вы спросили трёх севаков. Отвечайте, как думаете на самом деле';
+const IMAGINE_M='Представьте, что вы спросили трёх подопечных. Отвечайте, как думаете на самом деле';
+// k: шкала (care, grow, cult — основные; res — свой ресурс); s: навык карты 1–8; o: [балл, текст, тень]
+const P1=[
+ {k:'care',s:1,q:'Вспомните последнюю встречу один на один с севакой. Сколько времени говорили вы?',qM:'Вспомните последнюю встречу с подопечным. Сколько времени говорили вы?',o:[
+  [0,'таких встреч у меня почти не бывает'],[1,'больше половины времени'],[1,'примерно половину'],[2,'меньше 40%: я в основном спрашивал и слушал']]},
+ {k:'care',s:1,q:'Возьмите 5 ключевых севаков. По скольким из них вы уверенно знаете всё из списка ниже?',qM:'Возьмите 5 подопечных. По скольким из них вы уверенно знаете всё из списка ниже?',hint:'Имена супруга и детей, чем человек живёт вне служения, как у него с садханой, что у него сейчас самое трудное',o:[
+  [0,'ни по одному'],[1,'по одному-двум'],[2,'по трём-четырём'],[3,'по всем пятерым']]},
+ {k:'care',s:1,q:'С чем к вам приходят севаки?',qM:'С чем к вам приходят подопечные?',o:[
+  [0,'только с рабочими вопросами'],[1,'иногда делятся личным, если я сам спрошу'],[2,'приходят и «просто поговорить»'],[3,'приходят с самым трудным, даже те, с кем у меня непростые отношения']]},
+ {k:'care',s:2,q:'Вспомните, когда у кого-то из севаков последний раз начался тяжёлый период. Когда вы об этом узнали?',qM:'Вспомните, когда у кого-то из подопечных последний раз начался тяжёлый период. Когда вы об этом узнали?',o:[
+  [0,'когда он уже сорвался или ушёл'],[1,'когда это стало заметно всем'],[2,'раньше, чем это сказалось на его служении'],[3,'в самом начале: он сам пришёл ко мне']]},
+ {k:'care',s:2,q:'Человеку явно нужна помощь психолога, врача или старшего. Что вы делаете?',o:[
+  [0,'стараюсь справиться сам'],[1,'поддерживаю как могу, но не знаю, к кому направить'],[2,'знаю, к кому направить, и мягко предлагаю'],[3,'направляю и остаюсь на связи, пока он проходит трудное']]},
+ {k:'care',s:2,q:'Севака третий месяц не выполняет договорённости из-за трудностей дома. Что вы делаете?',qM:'Подопечный третий месяц не выполняет договорённости в своём служении из-за трудностей дома. Что вы делаете?',o:[
+  [0,'пока ничего: ему и так тяжело, не до этого',1],[1,'договариваюсь с Руководителем, что требования к нему сняты, без срока',1],[2,'честно говорю с ним о том, что вижу, и вместе с Руководителем снижаем нагрузку на конкретный срок'],[3,'мы обсудили это ещё в начале, и у нас есть план возвращения']]},
+ {k:'grow',s:4,q:'Как часто у вас бывают встречи один на один с ключевыми севаками?',qM:'Как часто вы встречаетесь с подопечными один на один?',o:[
+  [0,'только когда что-то случилось'],[1,'время от времени, без ритма'],[2,'примерно раз в месяц с каждым'],[3,'раз в месяц с каждым, а с теми, кто хочет расти, чаще']]},
+ {k:'grow',s:4,count:1,q:'«Какая у тебя следующая ступень роста?» Сначала мысленно назовите её для каждого из трёх ключевых севаков. Сколько из трёх скажут то же самое?',qM:'«Какая у тебя следующая ступень роста?» Сначала мысленно назовите её для каждого из трёх подопечных. Сколько из трёх скажут то же самое?'},
+ {k:'grow',s:4,q:'Помогли ли вы за последний год кому-то перейти в служение, которое больше подходит ему по природе?',o:[
+  [0,'нет, люди служат там, где нужнее проекту'],[1,'нет, но я вижу, кто не на своём месте'],[2,'да, одному человеку'],[3,'да, нескольким, и кого-то отпустил в другой проект, где ему лучше']]},
+ {k:'grow',s:4,q:'Севака делится глубоко личным: сомнениями в вере или кризисом в духовной практике, с которым не справляется сам. Что вы делаете?',qM:'Подопечный делится глубоко личным: сомнениями в вере или кризисом в духовной практике, с которым не справляется сам. Что вы делаете?',hint:'Речь не об обычных вопросах о садхане: их Заботник вполне может обсуждать сам. Речь о том, что касается веры и отношений с гуру',o:[
+  [0,'даю наставления, как ему быть',1],[1,'отвечаю, как понимаю сам',1],[2,'выслушиваю, делюсь своим опытом и предлагаю обсудить это с его шикша- или дикша-гуру'],[3,'помогаю ему сформулировать вопрос к гуру, а потом обсуждаем, что меняется в его служении']]},
+ {k:'grow',s:5,q:'Когда вы последний раз сказали кому-то трудную правду о его служении или поведении?',o:[
+  [0,'не помню: стараюсь не ранить'],[1,'давно'],[1,'за последние 2 месяца, но отношения после этого испортились'],[2,'за последние 2 месяца: человек принял, отношения целы'],[3,'за последние 2 месяца, и после этого человек изменил поведение']]},
+ {k:'grow',s:5,q:'Вы видите проблему в том, как севака служит. Что вы обычно делаете?',qM:'Вы видите проблему в том, как подопечный служит. Что вы обычно делаете?',o:[
+  [0,'жду: может, само пройдёт'],[0,'обсуждаю с Руководителем или другими, но не с ним'],[1,'говорю ему, когда проблема стала очевидна всем'],[2,'говорю рано, наедине, о конкретном поведении и его последствиях']]},
+ {k:'cult',s:6,q:'Между двумя севаками напряжение, задеты чувства. Что вы обычно делаете?',qM:'Ваш подопечный в напряжении с кем-то из своей команды, задеты чувства. Что вы обычно делаете?',o:[
+  [0,'не вмешиваюсь: «мы же вайшнавы, само пройдёт»'],[1,'говорю с каждым отдельно и стараюсь успокоить'],[2,'провожу встречу, где каждый называет свои потребности и слышит потребности другого'],[3,'чаще люди договариваются сами, а меня зовут в трудных случаях']]},
+ {k:'cult',s:6,q:'Чем закончились последние личные конфликты в команде?',qM:'Чем закончились последние личные конфликты ваших подопечных?',o:[
+  [0,'кто-то ушёл, или люди до сих пор не разговаривают'],[1,'затихли, но осадок остался'],[2,'договорились и продолжают служить вместе'],[3,'договорились, и отношения стали ближе, чем были'],[null,'конфликтов не было, или я о них не знаю']]},
+ {k:'cult',s:7,q:'Как живут санги или неформальные встречи команды?',qM:'Есть ли у ваших подопечных санга или круг, где они поддерживают друг друга?',o:[
+  [0,'их нет, или они отменяются «из-за срочного»'],[1,'бывают время от времени'],[2,'хотя бы раз в месяц, и люди приходят с радостью'],[3,'их ведут сами севаки, даже без меня']]},
+ {k:'cult',s:7,count:1,q:'«Когда в последний раз кто-то отметил твой вклад?» Сколько из трёх вспомнят случай за последние 3 месяца?'},
+ {k:'cult',s:7,q:'Кто, кроме вас, замечает, что кому-то в команде тяжело?',qM:'Кто, кроме вас, замечает, что кому-то из ваших подопечных тяжело?',o:[
+  [0,'никто: только я'],[1,'кто-то замечает, если я попрошу'],[2,'некоторые севаки замечают сами и поддерживают'],[3,'это норма команды: новичок чувствует это с первого дня']]},
+ {k:'cult',s:8,q:'Руководитель принимает решение, которое сильно касается конкретного человека. Как это обычно происходит?',qM:'Вы на связи с лидерами проектов, где служат ваши подопечные?',
+  oM:[[0,'нет, даже не знаю, кто там Руководитель или Заботник'],[1,'знаю их, но связываемся, только когда что-то случилось'],[2,'с согласия подопечного сверяемся о его росте и нагрузке'],[3,'регулярно на связи, и человек получает согласованную поддержку']],
+  o:[[0,'узнаю о решении последним'],[1,'узнаю вовремя, но потом утешаю пострадавших'],[2,'он сначала спрашивает меня, и моё «нет» по человеку принимается'],[3,'мы вместе ищем решение, которое бережёт и человека, и проект'],[null,'Руководителя нет, я совмещаю роли']]},
+ {k:'cult',s:8,q:'Вспомните последние 2 случая, когда интересы проекта расходились с тем, что нужно человеку для роста. Что выбирали?',o:[
+  [0,'проект: человек подождёт'],[1,'по-разному, чаще проект'],[2,'человека, хотя проект от этого пострадал'],[3,'человека, а для проекта вместе с Руководителем нашли другое решение']]},
+ {k:'res',s:3,q:'Как вы себя чувствуете через сутки после тяжёлого разговора?',o:[
+  [0,'несу чужую боль в себе ещё несколько дней'],[1,'на следующий день мне ещё тяжело'],[2,'через сутки я в ресурсе'],[3,'восстанавливаюсь в тот же день: знаю, что мне помогает']]},
+ {k:'res',s:3,q:'Как часто забота о людях съедает вашу садхану, сон или время с семьёй?',o:[
+  [0,'почти каждую неделю'],[1,'примерно раз в месяц'],[2,'несколько раз в год'],[3,'почти никогда']]}
+];
+// r: утверждение считается в обратную сторону
+const P2=[
+ {t:'Разговор один на один о жизни человека меня наполняет, а не выматывает'},
+ {t:'Люди сами приходят ко мне поделиться личным, даже когда я не спрашиваю'},
+ {t:'Когда приходится выбирать между задачей и человеком, я обычно выбираю человека'},
+ {t:'Подробности чужой жизни мне обычно не очень интересны',r:1}];
+const MAIN=['care','grow','cult'];
+const AX={care:{n:'Опора в трудном',c:'var(--care)',d:'слышать и принимать человека, поддерживать и защищать в трудном'},
+ grow:{n:'Катализатор роста',c:'var(--grow)',d:'1-1 о росте по природе и трудная правда с заботой'},
+ cult:{n:'Хранитель культуры заботы',c:'var(--cult)',d:'примирение, санги и признание, связка с Руководителем'},
+ res:{n:'Свой ресурс',c:'var(--soft)',d:'хватит ли вам сил надолго; на тип не влияет'}};
+const MX={
+ cgu:{t:'Садовник',x:'Вы и обогреваете, и помогаете расти, и забота живёт в команде без вас. Следующий шаг уровня «Мастер» — растить других Заботников и связывать их с наставниками севаков, чтобы забота держалась и в большом проекте.'},
+ cg:{t:'Личный наставник',x:'Вы глубоко ведёте каждого: и поддерживаете, и помогаете расти. Но всё держится на вас лично. Если людей станет больше или вы устанете, забота провиснет. Следующий шаг — санги, примирение и культура, где севаки заботятся друг о друге.'},
+ cu:{t:'Очаг',x:'В команде тепло и безопасно, люди не уходят. Чтобы им было не только хорошо, но и куда расти, добавьте встречи 1-1 о следующей ступени и трудную правду с заботой.'},
+ gu:{t:'Мастерская без тепла',x:'Люди растут, и среда живая. Но личной опоры в трудные времена не хватает: о драмах узнают поздно, а рост без тепла ощущается как давление. Добавьте слушания и раннего внимания к тем, кому тяжело.'},
+ c:{t:'Тёплое плечо',x:'К вам идут с трудным, и рядом с вами безопасно. Но пока вы больше утешаете, чем помогаете расти, и забота держится на вас одном. Следующий шаг — встречи 1-1 о росте и санги, которые греют и без вас.'},
+ g:{t:'Строгий тренер',x:'Вы умеете помогать людям расти и говорить трудную правду. Но без тепла и принятия рост может ощущаться как давление, а культура заботы пока не сложилась. Добавьте слушания и интереса к жизни человека за пределами служения.'},
+ u:{t:'Душа санги',x:'Команда собирается, в ней тепло, люди знают друг друга. Но до глубокого разговора один на один дело доходит редко, поэтому личные драмы и рост остаются незамеченными.'},
+ '':{t:'Начало пути',x:'Начните с самого главного: встреч один на один, где вы больше слушаете, чем говорите. Из них вырастает и опора, и рост, и культура заботы.'}
+};
+const SHADOW={
+ s2:{t:'Вы снимаете с человека требования надолго, чтобы ему было легче. Это тепло без прямоты — разрушительная эмпатия: человек не растёт, а команда несёт его ношу.',
+  p:'Проведите с ним честный разговор и вместе с Руководителем снизьте нагрузку на конкретный срок, с датой сверки.',e:'5',en:'Ким Скотт, «Радикальная прямота»'},
+ s4:{t:'В глубоких вопросах веры вы отвечаете сами вместо гуру севаки. Ваш опыт ценен, но здесь лучшая забота — помочь человеку прийти с вопросом к своему гуру.',
+  p:'Закончите следующий такой разговор вопросом: «Как ты сформулируешь это своему гуру или старшему преданному, которому доверяешь?»',e:'greenleaf',en:'Роберт Гринлиф, «Слуга как лидер»'}};
+// src — главный источник, ch — что именно читать, try — практика месяца (совпадает с «С чего начать» в тексте), deep — если хочется глубже
+const SK={
+ 1:{a:'care',n:'Слышать и принимать человека',d:'На встречах 1-1 больше слушать, чем говорить, принимать человека, даже когда не принимаешь поступок, и хранить доверенное',
+  src:'Майкл Бунгей Стэньер, «Коучинг-лидерство»',ch:'вопросы «Что у тебя на уме?» и «А что ещё?»',
+  try:'На трёх ближайших встречах 1-1 говорите меньше 40% времени: после каждого ответа спрашивайте «А что ещё?».',
+  deep:'Карл Роджерс, «Взгляд на психотерапию. Становление человека»: глава о характеристиках помогающих отношений'},
+ 2:{a:'care',n:'Поддерживать и защищать в трудном',d:'Рано замечать драму, помогать её пройти и вовремя направлять к специалисту',
+  src:'ВОЗ, «Первая психологическая помощь: руководство для работников на местах»',ch:'три принципа: смотреть, слушать, связывать (бесплатно на сайте ВОЗ)',
+  try:'Составьте свой список, к кому направить человека. Раз в две недели спрашивайте ключевых севаков: «Что у тебя сейчас самое трудное?»',
+  deep:'Карл Роджерс, «Взгляд на психотерапию. Становление человека»: безусловное принятие'},
+ 3:{a:'res',n:'Беречь свой ресурс и границы',d:'Отдавать заботу из полноты, а не из последних сил, и держать границы',
+  src:'ВОЗ, «Важные навыки в периоды стресса: иллюстрированное пособие»',ch:'пять коротких разделов, по одному в несколько дней (бесплатно на сайте ВОЗ)',
+  try:'Каждый день по 5 минут практикуйте одну технику из пособия. Решите, сколько людей можете вести глубоко, и скажите это число Руководителю.',
+  deep:'Кристина Маслач и Майкл Лейтер, The Burnout Challenge (на английском): шесть причин выгорания'},
+ 4:{a:'grow',n:'Помогать расти по природе',d:'Регулярные 1-1 о росте и помощь в поиске служения по природе. Глубокие вопросы духовной жизни — к шикша- и дикша-гуру',
+  src:'Джон Уитмор, «Коучинг. Основные принципы и практики коучинга и лидерства»',ch:'главы о сильных вопросах, активном слушании и модели GROW',
+  try:'Запишите по трём ключевым севакам их следующую ступень роста и сверьте с ними. Проведите одну встречу 1-1 строго по GROW.',
+  deep:'Маркус Бакингем и Дональд Клифтон, «Открой свои сильные стороны»'},
+ 5:{a:'grow',n:'Говорить трудную правду с заботой',d:'Забота без прямоты — разрушительная эмпатия. Прямота без заботы — агрессия',
+  src:'Ким Скотт, «Радикальная прямота. Как управлять людьми, не теряя человечности»',ch:'глава 1 о четырёх квадрантах',
+  try:'За две недели скажите одну отложенную трудную правду, начав со слов «Можно скажу, что я вижу?».',
+  deep:'Дуглас Стоун, Брюс Паттон, Шейла Хин, «Неудобные разговоры»: три разговора внутри одного'},
+ 6:{a:'cult',n:'Медиировать личные конфликты',d:'Помогать сторонам назвать свои потребности и услышать потребности друг друга',
+  src:'Маршалл Розенберг, «Язык жизни. Ненасильственное общение»',ch:'четыре компонента ННО и эмпатическое слушание',
+  try:'В ближайшем напряжении поговорите с каждой стороной отдельно и спросите: «Что для тебя здесь важно?»',
+  deep:'Роджер Фишер и Уильям Юри, «Путь к согласию, или Переговоры без поражения»: интересы, а не позиции'},
+ 7:{a:'cult',n:'Растить культуру заботы',d:'Санги, признание вклада и севаки, которые замечают друг друга, чтобы забота жила без вас',
+  src:'Маркус Бакингем и Курт Коффман, «Сначала нарушьте все правила»',ch:'12 вопросов Gallup, особенно о признании, заботе о человеке и его развитии',
+  try:'Спросите трёх севаков, когда в последний раз отмечали их вклад. Проведите сангу без повестки.',
+  deep:'Эми Эдмондсон, «Работа без страха»: как лидер создаёт психологическую безопасность. «Нектар наставлений», текст 4: шесть любовных обменов'},
+ 8:{a:'cult',n:'Работать в паре с Руководителем, Визионером и наставником',d:'Приносить лидерам знание о людях, беречь доверие севаки и сверяться с его наставником',
+  src:'Патрик Ленсиони, «Пять пороков команды»',ch:'доверие и здоровый конфликт в основании пирамиды',
+  try:'Договоритесь с Руководителем о ежемесячном разговоре о людях. Договоритесь с ключевыми севаками, что из личного можно передавать.',
+  tryM:'С согласия одного подопечного свяжитесь с Руководителем или Заботником его проекта и договоритесь, как вместе поддерживать его рост.',
+  deep:''}
+};
+const essay=(k,label)=>{const el=document.querySelector('#essays [data-k="'+k+'"]');return el?'<details class="essay"><summary>'+(label||'Суть за 4 минуты')+'</summary><div class="body">'+el.innerHTML+'</div></details>':''};
+const tryOf=K=>mode==='mentor'&&K.tryM?K.tryM:K.try;
+const LV=['Старт','База','Сильный','Мастер'];
+const $=id=>document.getElementById(id);
+let mode=null,a1=new Array(P1.length).fill(null),a2=new Array(P2.length).fill(null),flow=[],i=0,timer=null;
+
+function buildFlow(){flow=[{t:'gate'}];if(mode!=='none')P1.forEach((_,j)=>flow.push({t:'p1',j}));P2.forEach((_,j)=>flow.push({t:'p2',j}))}
+function show(id){for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id===id);window.scrollTo({top:0})}
+const opt=(v,html,sel)=>'<button class="opt'+(sel?' sel':'')+'" data-v="'+v+'">'+html+'</button>';
+const qText=q=>mode==='mentor'&&q.qM?q.qM:q.q;
+const qOpts=q=>mode==='mentor'&&q.oM?q.oM:q.o;
+const axTag=k=>'<span class="axis '+(k==='res'?'" style="background:var(--line)':'hl '+k)+'">'+AX[k].n+'</span>';
+
+function render(){
+ const f=flow[i];
+ $('prog').style.width=(i/flow.length*100)+'%';
+ $('count').textContent=(i+1)+' из '+flow.length;
+ $('back').disabled=i===0;
+ let h='';
+ if(f.t==='gate'){
+  h='<h2>'+GATE.q+'</h2><p class="qhint">Подойдёт и прошлый опыт, и наставничество без своей команды</p><div class="opts">'+GATE.o.map(o=>opt(o[0],o[1],mode===o[0])).join('')+'</div>';
+ }else if(f.t==='p1'){
+  const q=P1[f.j],cur=a1[f.j];
+  h=axTag(q.k);
+  if(mode==='past')h+='<p class="past">Вспоминаете команду, о которой заботились раньше. «Сейчас» и «последние месяцы» — это тот период.</p>';
+  if(mode==='mentor')h+='<p class="past">«Команда» — круг людей, о которых вы заботитесь.</p>';
+  if(q.count){
+   h+='<p class="qhint" style="margin:0 0 8px">'+(mode==='mentor'?IMAGINE_M:IMAGINE)+'</p><h2>'+qText(q)+'</h2><div class="opts" style="margin-top:22px">'+COUNT.map(o=>opt(o[0],o[1],cur&&cur.v===o[0])).join('')+'</div>';
+  }else{
+   h+='<h2>'+qText(q)+'</h2><p class="qhint">'+(q.hint?q.hint+'. ':'')+'Выберите вариант, который точнее всего описывает, как есть</p><div class="opts">'+qOpts(q).map((o,n)=>opt(n,o[1],cur&&cur.v===n)).join('')+'</div>';
+  }
+ }else{
+  h='<span class="axis" style="background:var(--line)">Ваша природа</span><h2>'+P2[f.j].t+'</h2><p class="qhint">Насколько это про вас?</p><div class="likert">'+[1,2,3,4,5].map(n=>'<button class="opt'+(a2[f.j]===n?' sel':'')+'" data-v="'+n+'" aria-label="'+n+' из 5">'+n+'</button>').join('')+'</div><div class="lends"><span>совсем не про меня</span><span>по-разному</span><span>точно про меня</span></div>';
+ }
+ $('q').innerHTML=h;
+ if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+}
+function advance(){if(i<flow.length-1){i++;render();vparams({'Дошли до шага':String(i+1).padStart(2,'0')+' из '+flow.length})}else finish()}
+function pick(v){
+ if(timer)return;
+ const f=flow[i];
+ if(f.t==='gate'){if(mode!==v){mode=v;a1=new Array(P1.length).fill(null);buildFlow()}}
+ else if(f.t==='p1'){const q=P1[f.j];
+  if(q.count)a1[f.j]={v,s:COUNT.find(c=>c[0]===v)[2]};
+  else{const o=qOpts(q)[+v];a1[f.j]={v:+v,s:o[0],sh:!!o[2]}}}
+ else a2[f.j]=+v;
+ for(const b of $('q').querySelectorAll('.opt'))b.classList.toggle('sel',String(b.dataset.v)===String(v));
+ timer=setTimeout(()=>{timer=null;advance()},260);
+}
+
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+const fmt=x=>x.toFixed(1).replace('.',',');
+const lvlIdx=x=>x<.75?0:x<1.5?1:x<2.4?2:3;
+const natV=j=>P2[j].r?(5-a2[j])/4:(a2[j]-1)/4;
+
+function badge(S){
+ const pos={care:[100,78],grow:[64,138],cult:[136,138]},col={care:'#e0607a',grow:'#3f9a5c',cult:'#e3a812'};
+ let g='';
+ for(const k of MAIN){const [x,y]=pos[k],r=18+Math.min(S?S[k]:0,3)/3*30;
+  g+='<circle cx="'+x+'" cy="'+y+'" r="48" fill="none" stroke="'+col[k]+'" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/><circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" fill="'+col[k]+'" opacity=".78"/>'}
+ return '<svg viewBox="0 0 200 200">'+g+'</svg>';
+}
+
+function makePrompt(k,ctx){const S=SK[k];
+ return 'Ты — мой наставник по лидерству в подходе «Атма-центричный менеджмент» (АЦМ) для вайшнавских команд. '+
+ 'Я прошёл тест «Насколько вы Заботник?». '+ctx+' Хочу подтянуть навык «'+S.n+'»: '+S.d.charAt(0).toLowerCase()+S.d.slice(1)+'.\n\n'+
+ 'Создай для меня небольшую программу обучения на 4–6 недель и веди меня по ней:\n'+
+ '1. Сначала задай 3–5 уточняющих вопросов по одному: о моём служении и людях, о которых я забочусь, что я уже пробовал, сколько времени в неделю готов уделять.\n'+
+ '2. Затем предложи план: модули по неделям, в каждом — короткая суть, практика с реальными людьми из моего служения и вопрос для размышления. Главный источник: '+S.src+' — '+S.ch+'.'+(S.deep?' Если понадобится глубже: '+S.deep+'.':'')+' Практику первого месяца я уже выбрал: «'+tryOf(S)+'» — встрои её в план. Покажи план и дождись моего согласия.\n'+
+ '3. После согласия веди меня по плану по одному шагу: давай задание, жди мой отчёт о практике, давай обратную связь и только потом переходи дальше.\n'+
+ '4. В конце каждого занятия пиши короткую сводку: где мы сейчас в плане и что следующее.\n'+
+ '5. Когда я напишу «давай продолжим обучение», напомни, где мы остановились, и продолжи со следующего шага. Если я вставлю сводку в новый чат — продолжи с неё.\n'+
+ '6. В конце программы предложи мне пройти тест заново ('+QUIZ_URL+') и сравнить результат по этому навыку.\n\n'+
+ 'Говори просто и по-русски, учитывай вайшнавский контекст: служение, севаки, садхана, наставники и гуру. Глубокие вопросы духовной жизни оставляй гуру, а психотерапию — специалистам. Не перегружай теорией — главное практика.'}
+
+function finish(){
+ const lead=mode!=='none';
+ const nat=Math.round(P2.reduce((s,_,j)=>s+natV(j),0)*2)/2;
+ const nk=nat>=3?'high':nat>=1.5?'mid':'low';
+ const natHead={high:'Заботник по природе',mid:'Заботник — ваша вторая роль',low:'Заботник — не ваша природная роль'}[nk];
+ const natText='Признаков роли: '+String(nat).replace('.',',')+' из 4. '+{high:'Это ваша роль: растите её навыки до уровня «Сильный» и дальше.',mid:'Это ваша вторая роль: держите навыки крепко, особенно встречи 1-1, и опирайтесь на них, когда людям тяжело.',low:'Держите навыки хотя бы на уровне «База» и найдите партнёра-Заботника: того, к кому люди и так ходят за теплом.'}[nk];
+ $('kick').textContent=mode==='past'?'Ваш результат · по прошлому опыту':'Ваш результат';
+ let share,grow=[],invite=false,ctx='',S=null,lowRes=false,sh=[];
+ if(lead){
+  const val=j=>a1[j]?a1[j].s:0; // пропущенный вопрос считается как 0, вариант «не учитывается» — null
+  S={};for(const k of [...MAIN,'res'])S[k]=avg(P1.map((q,j)=>q.k===k?val(j):null).filter(x=>x!==null&&x!==undefined));
+  const per={};P1.forEach((q,j)=>{const v=val(j);if(v!==null&&v!==undefined)(per[q.s]=per[q.s]||[]).push(v)});
+  const SV={};for(const s in per)SV[s]=avg(per[s]);
+  P1.forEach((q,j)=>{if(a1[j]&&a1[j].sh&&!sh.includes('s'+q.s))sh.push('s'+q.s)});
+  lowRes=S.res<1.5;
+  const key=(S.care>=1.5?'c':'')+(S.grow>=1.5?'g':'')+(S.cult>=1.5?'u':'');
+  const M=MX[key];invite=key!=='';
+  ctx='Мой результат: «'+M.t+'». Опора в трудном — «'+LV[lvlIdx(S.care)]+'», катализатор роста — «'+LV[lvlIdx(S.grow)]+'», хранитель культуры заботы — «'+LV[lvlIdx(S.cult)]+'», свой ресурс — «'+LV[lvlIdx(S.res)]+'»'+(sh.length?'. Тест заметил у меня тень роли: забота иногда переходит в спасательство':'')+(mode==='mentor'?'. Я наставник: ко мне приходят подопечные из разных проектов':'')+(mode==='past'?'. Сейчас я не забочусь о команде, но делал это раньше':'')+'.';
+  $('lvl').textContent=M.t;
+  let x=key===''&&nk==='high'?'Роль ваша по природе, а навыки только начинают расти. Это лучшая стартовая позиция: учиться тому, что наполняет, — в радость. Начните с навыков ниже.':M.x;
+  if(MAIN.some(k=>Math.abs(S[k]-1.5)<.25))x+=' Одна из шкал близко к границе: пара ответов могла бы сдвинуть результат.';
+  if(mode==='past')x+=' Это оценка по прошлому опыту: если снова будете заботиться о команде, пройдите тест заново.';
+  $('lvlText').textContent=x;
+  $('scaleCard').hidden=false;$('risk').hidden=!lowRes;if(lowRes&&!$('risk').querySelector('details'))$('risk').insertAdjacentHTML('beforeend',essay('maslach','Суть за 4 минуты: Маслач о выгорании'));
+  $('shadow').hidden=!sh.length;$('shadowText').innerHTML=sh.map(k=>'<p style="margin:6px 0">'+SHADOW[k].t+'</p><p style="margin:6px 0"><b>Практика:</b> '+SHADOW[k].p+'</p>'+essay(SHADOW[k].e,'Суть за 4 минуты: '+SHADOW[k].en)).join('');
+  $('scales').innerHTML=[...MAIN,'res'].map(k=>{const v=S[k];return '<div class="ax"'+(k==='res'?' style="border-top:2px dashed var(--line);margin-top:6px"':'')+'><div class="name"><span>'+AX[k].n+'</span><span class="val"><b>'+LV[lvlIdx(v)]+'</b> · '+fmt(v)+' из 3</span></div><div class="track"><i data-w="'+(v/3*100)+'" style="background:'+AX[k].c+'"></i></div><p>'+AX[k].d+'</p></div>'}).join('');
+  const weak=MAIN.slice().sort((p,q)=>S[p]-S[q])[0];
+  const first=[];if(lowRes)first.push('3');if(sh.length)first.push('5');
+  const cand=Object.keys(SV).filter(s=>SK[s].a===weak&&!first.includes(s)).map(s=>({k:s,v:SV[s]})).sort((p,q)=>p.v-q.v).filter(x=>x.v<3);
+  grow=first.map(k=>({k,v:SV[k]})).concat(cand).slice(0,Math.max(2,first.length));
+  if(!grow.length)grow=[{k:'7',v:SV[7]}];
+  const top=Math.min(S.care,S.grow,S.cult)>=2.4;
+  $('growTitle').textContent=top&&!first.length?'Куда расти дальше':'Что развивать в ближайшие 3 месяца'+(first.length?'':' — '+AX[weak].n.toLowerCase());
+  share=M.t+' (опора — «'+LV[lvlIdx(S.care)]+'», рост — «'+LV[lvlIdx(S.grow)]+'», культура заботы — «'+LV[lvlIdx(S.cult)]+'»)';
+ }else{
+  $('lvl').textContent=natHead;
+  $('lvlText').innerHTML={high:'Признаки говорят, что роль ваша. Когда появится возможность заботиться о людях в служении, хотя бы о двух-трёх севаках, берите: навыки этой роли растут только в деле.',
+   mid:'Забота может стать вашей опорой, хотя наполняет вас не больше других ролей. Начните с базы: встреч один на один, где вы больше слушаете, чем говорите.',
+   low:'Похоже, ваша сила в другой роли — Визионера или Руководителя. Пройдите <a href="'+VIS_URL+'" target="_blank" rel="noopener">тест про Визионера</a>. Минимум навыков Заботника всё равно пригодится любому лидеру.'}[nk];
+  $('scaleCard').hidden=true;
+  grow=[{k:'1'},{k:'4'}];ctx='Мой результат: «'+natHead+'». Опыта заботы о людях в служении пока нет — хочу подготовиться.';
+  $('growTitle').textContent='С чего начать';
+  share=natHead;
+ }
+ $('badge').innerHTML=badge(S);
+ $('roleEssay').innerHTML=essay('greenleaf','Суть за 4 минуты: «Слуга как лидер»');
+ $('natTitle').textContent=lead?natHead:'Ваша ли это роль';
+ $('natText').textContent=natText;
+ $('signs').innerHTML=P2.map((s,j)=>{const v=a2[j],w=natV(j)*4+1;return '<li><i class="'+(w>=4?'y':w===3?'p':'n')+'">'+v+'/5</i><span>'+s.t+(s.r?' <span class="muted small">(обратное утверждение: чем ниже, тем больше про роль)</span>':'')+'</span></li>'}).join('');
+ const PR={};grow.forEach(g=>PR[g.k]=makePrompt(g.k,ctx));
+ const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+ $('skills').innerHTML=grow.map(g=>{const K=SK[g.k];
+  return '<div class="skill" style="--c:'+AX[K.a].c+'"><h4>'+K.n+(g.v!==undefined?' <span class="val">· у вас '+fmt(g.v)+' из 3</span>':'')+'</h4><p class="why">'+K.d+'</p>'+
+   '<div class="lab">Что прочитать:</div><p class="read"><b>'+K.src+'</b> — '+K.ch+'</p>'+essay(g.k)+
+   '<div class="lab">Практика на месяц:</div><p style="margin:0;font-size:15.5px">'+tryOf(K)+'</p>'+
+   (K.deep?'<p class="deep">Если хочется глубже: '+K.deep+'</p>':'')+
+   '<div class="claude"><b>Учиться с ИИ-помощником</b><p>Скопируйте промпт и вставьте его в ИИ-ассистент, которым пользуетесь. Он задаст пару вопросов, предложит план на 4–6 недель и будет вести по нему. Вернуться можно в любой момент: напишите в том же чате «давай продолжим обучение»</p>'+
+   '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
+   '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+esc(PR[g.k])+'</pre></details></div></div>'}).join('');
+
+ const txt='Прошёл тест АЦМ «Насколько вы Заботник?»: '+share+'. А вы?';
+ $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
+ const P=[],H=[];
+ const head=(emo,t)=>{P.push('',emo+' **'+t+'**');H.push('<p><b>'+emo+' '+esc(t)+'</b></p>')};
+ const para=t=>{P.push(t);H.push('<p>'+esc(t)+'</p>')};
+ const list=items=>{items.forEach(x=>P.push('• '+x.p));H.push('<ul>'+items.map(x=>'<li>'+x.h+'</li>').join('')+'</ul>')};
+ P.push('🧣 **Тест «Насколько вы Заботник?»**');H.push('<p><b>🧣 Тест «Насколько вы Заботник?»</b></p>');
+ head(lead?'🌳':'🌱',$('lvl').textContent);para($('lvlText').textContent);
+ if(lead){head('📊','Шкалы Заботника');
+  list([...MAIN,'res'].map(k=>({p:AX[k].n+' — **'+LV[lvlIdx(S[k])]+'** ('+fmt(S[k])+' из 3)',h:esc(AX[k].n)+' — <b>'+LV[lvlIdx(S[k])]+'</b> ('+fmt(S[k])+' из 3)'})));
+  if(sh.length)para('Есть тень роли: забота иногда переходит в спасательство.');
+  if(lowRes)para('Собственный ресурс на исходе.')}
+ head('🌿',$('natTitle').textContent);para($('natText').textContent.split('. ')[0]+'.');
+ head('📚','Что развиваю');
+ list(grow.map(g=>({p:SK[g.k].n,h:esc(SK[g.k].n)})));
+ P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
+ $('copy').dataset.t=P.join('\n');$('copy').dataset.h=H.join('');
+ $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+ $('toast').textContent='';
+ show('result');
+ vparams({'Итог':$('lvl').textContent,'Режим':MODE_L[mode]||mode,'Тень':sh.length?'да':'нет','Ресурс низкий':lowRes?'да':'нет'});
+ goal('quiz_finish',{result:$('lvl').textContent});
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const b of document.querySelectorAll('.track i'))b.style.width=b.dataset.w+'%'}));
+}
+
+function reset(){mode=null;a1=new Array(P1.length).fill(null);a2=new Array(P2.length).fill(null);i=0;buildFlow()}
+const startQuiz=()=>{reset();show('howto');goal('quiz_open')};
+$('go').addEventListener('click',startQuiz);$('go2').addEventListener('click',startQuiz);
+$('begin').addEventListener('click',()=>{goal('quiz_start');show('quiz');render()});
+$('again').addEventListener('click',()=>{goal('quiz_again');reset();show('quiz');render()});
+$('home').addEventListener('click',e=>{if(!HOME_URL){e.preventDefault();reset();show('start')}});
+if(HOME_URL)$('home').href=HOME_URL;
+$('back').addEventListener('click',()=>{if(i>0&&!timer){i--;render()}});
+$('q').addEventListener('click',e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.v)});
+document.addEventListener('keydown',e=>{
+ if(!$('quiz').classList.contains('on'))return;
+ const n=parseInt(e.key,10),bs=$('q').querySelectorAll('.opt');
+ if(n>=1&&n<=bs.length)pick(bs[n-1].dataset.v);
+});
+$('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;goal('copy_prompt',{skill:SK[b.dataset.copy].n});
+ const k=b.dataset.copy,t=$('skills').querySelector('[data-t="'+k+'"]'),txt=b.closest('.claude').querySelector('pre').textContent;
+ try{await navigator.clipboard.writeText(txt);t.textContent='Промпт скопирован — вставьте его в новый чат с ИИ-ассистентом'}
+ catch(err){t.textContent='Не получилось скопировать автоматически: откройте «Посмотреть промпт» и скопируйте вручную'}});
+$('copy').addEventListener('click',async()=>{goal('copy_result');
+ const t=$('copy').dataset.t,h=$('copy').dataset.h;
+ try{
+  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<meta charset="utf-8">'+h],{type:'text/html'})})])}
+  else await navigator.clipboard.writeText(t);$('toast').textContent='Результат скопирован целиком — сохраните его в заметки или отправьте себе'}
+ catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
+});
+$('shareTg').addEventListener('click',()=>goal('share_telegram'));
+$('tg').addEventListener('click',()=>goal('channel_click'));
+if(IS_STAGING){const b=document.createElement('div');b.textContent='Тестовая версия · статистика не собирается';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#e0607a;color:#fff;font:600 13px/28px Manrope,sans-serif;text-align:center';document.body.appendChild(b);document.body.style.paddingTop='28px'}
+buildFlow();
+// служебный доступ только для чтения: им пользуется регресс (tools/regress)
+window.__acmQuiz={get flow(){return flow},get i(){return i},get mode(){return mode},get timer(){return timer},P1,P2,COUNT,qOpts:q=>qOpts(q)};
+}
+</script>
+<script src="../../assets/roles-nav.js?v=202612154" defer></script>
+<script src="../../assets/consent.js?v=20261207" defer></script>
+</body>
+</html>
