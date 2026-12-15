@@ -561,8 +561,6 @@ function finish(){
    '<div class="row"><button class="btn" data-copy="'+g.k+'">Скопировать промпт</button></div>'+
    '<div class="toast" data-t="'+g.k+'"></div><details><summary>Посмотреть промпт</summary><pre>'+PR[g.k].replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre></details></div></div>'}).join('');
 
- const txt='Мой результат в тесте АЦМ «Насколько вы Визионер?»: '+share+'. Интересно, что получится у вас: 17 вопросов, 5–7 минут';
- $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(QUIZ_URL)+'&text='+encodeURIComponent(txt);
  // Результат для копирования: HTML (жирный, списки) + текст с **разметкой** для Telegram
  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
  const P=[],H=[];
@@ -583,8 +581,21 @@ function finish(){
   list(S.b.map(b=>({p:'**'+b[1]+'**, '+b[0]+' — '+b[2],h:'<b>'+esc(b[1])+'</b>, '+esc(b[0])+' — '+esc(b[2])})));
   P.push('','_Попробуйте:_ '+S.try);H.push('<p><i>Попробуйте:</i> '+esc(S.try)+'</p>')});
  P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
- $('copy').dataset.t=P.join('\n');$('copy').dataset.h=P.map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|:|$)/g,'$1<i>$2</i>')).join('<br>');
- $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+ $('copy').dataset.t=P.join('\n').replace(/(^|\s)_([^_\n]+)_(?=\s|:|$)/gm,'$1$2');$('copy').dataset.h=P.map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|:|$)/g,'$1<i>$2</i>')).join('<br>');
+ // Поделиться в Telegram: ссылка на страницу результата (своя картинка в превью) и рассказ простыми словами
+ {const SH={"role": "Визионер — это лидер, который видит, куда должен прийти проект через несколько лет, и зажигает этим людей.", "sc": {"Сила видения": "зажигать людей образом будущего", "Инструменты": "оформлять видение так, чтобы оно работало и без меня (текст, стратегия, приоритеты)"}, "t": {"arch": "моё видение и зажигает людей, и живёт без меня.", "fire": "я умею зажигать людей, но видение пока держится на мне и не записано так, чтобы жить без меня.", "hearth": "видение оформлено аккуратно, но пока не зажигает людей.", "start": "я только начинаю формулировать и рассказывать видение."}, "nat": {"high": "По природе это моя роль: она меня наполняет.", "mid": "По природе это моя вторая роль: она мне по силам, но наполняет не больше других.", "low": "По природе это не моя роль, моя сила скорее в роли Руководителя или Заботника."}};
+  const k=lead?Object.keys(MX).find(x=>MX[x].t===$('lvl').textContent):null,rid=lead?(k||'start'):'n-'+nk;
+  const T=[lead?'Мой результат в тесте АЦМ «Насколько вы Визионер?»: «'+$('lvl').textContent+'».':'Мой результат в тесте АЦМ «Насколько вы Визионер?».','',SH.role];
+  const join=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a[a.length-1]:a[0];
+  if(lead){const lv=(()=>{const o={};$('scales').querySelectorAll('.qual').forEach(q=>o[q.querySelector('.name span').textContent]=parseFloat(q.querySelector('.val').textContent.split('·')[1].replace(',','.')));return o})(),good=Object.keys(lv).filter(x=>lv[x]>=1.5).map(x=>SH.sc[x]),weak=Object.keys(lv).filter(x=>lv[x]<1.5).map(x=>SH.sc[x]);
+   T.push('','Мой тип — «'+$('lvl').textContent+'»: '+SH.t[k||'start']);
+   if(good.length)T.push('','💪 Получается: '+join(good)+'.');
+   if(weak.length)T.push((good.length?'':'\n')+'🌱 Над чем работаю: '+join(weak)+'.');
+   T.push('','🌿 '+SH.nat[nk])}
+  else T.push('','Опыта в этой роли у меня пока нет, поэтому тест посмотрел только на склонности. '+SH.nat[nk]);
+  T.push('','В тесте 17 вопросов, 5–7 минут. В конце — ваш тип, сильные стороны и зоны роста, книги и практика под ваш уровень. Интересно, что получится у вас 👇');
+  const SHARE_URL=new URL('r/'+rid+'/',location.href.split(/[?#]/)[0]).href;
+  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))} $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
 
  {const ans={};
@@ -643,7 +654,7 @@ buildFlow();
 window.__acmQuiz={get flow(){return flow},get i(){return i},get mode(){return mode},get timer(){return timer},P1,P2,COUNT,qOpts};
 }
 </script>
-<script src="../../assets/roles-nav.js?v=202612153" defer></script>
+<script src="../../assets/roles-nav.js?v=202612154" defer></script>
 <script src="../../assets/consent.js?v=20261207" defer></script>
 </body>
 </html>
