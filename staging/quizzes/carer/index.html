@@ -632,7 +632,7 @@ function render(){
   h='<h2>'+GATE.q+'</h2><p class="qhint">Подойдёт и прошлый опыт, и наставничество без своей команды</p><div class="opts">'+GATE.o.map(o=>opt(o[0],o[1],mode===o[0])).join('')+'</div>';
  }else if(f.t==='p1'){
   const q=P1[f.j],cur=a1[f.j];
-  h=axTag(q.k);
+  h='';
   if(mode==='past')h+='<p class="past">Вспоминаете команду, о которой заботились раньше. «Сейчас» и «последние месяцы» — это тот период.</p>';
   if(mode==='mentor')h+='<p class="past">«Команда» — круг людей, о которых вы заботитесь.</p>';
   if(q.count){
