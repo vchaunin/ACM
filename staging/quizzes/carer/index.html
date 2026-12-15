@@ -61,7 +61,10 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
 .lc{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px -20px rgba(29,43,90,.35)}
 .lc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center top}
 .lc>div{padding:14px 16px 18px}
-.lc h3{font-size:21px;margin-bottom:6px}
+.lc h3{font-size:21px;margin-bottom:8px;line-height:1.25;white-space:nowrap}
+.lc h3 .hl{display:inline;font-weight:700;color:#1d2b5a;padding:.06em .25em;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+@media(max-width:360px){.lc h3{font-size:21px!important}.lc{grid-template-columns:92px minmax(0,1fr)!important}}
+.lc h3 .hl.care{background:#f8c8cf}.lc h3 .hl.grow{background:#c6e6bd}.lc h3 .hl.cult{background:#fbe089}
 .lc p{margin:0;font-size:15.5px;color:var(--soft)}
 @media(max-width:600px){.learn{grid-template-columns:1fr}.lc{display:grid;grid-template-columns:110px minmax(0,1fr)}.lc img{height:100%;aspect-ratio:auto}.lc>div{padding:12px 14px}.lc h3{font-size:25px}.btn{width:100%}.cta .meta{width:100%;justify-content:center}}
 </style>
@@ -77,10 +80,8 @@ p{margin:.6em 0}.muted{color:var(--soft)}.small{font-size:14px}
   </div>
   <figure class="bleed">
     <div class="ship-in">
-      <img src="../../assets/img/c-hero.webp" width="1280" height="688" alt="Три пингвина переходят улицу: Визионер показывает путь, Руководитель сверяется с компасом, Заботник в красном шарфе ведёт малыша, чья тень — взрослый пингвин">
-      <span class="tag fire" style="left:3%;top:20%">Визионер</span>
-      <span class="tag see" style="left:25%;top:8%">Руководитель</span>
-      <span class="tag mean" style="left:43%;top:21%">Заботник</span>
+      <img src="../../assets/img/c-hero.webp" width="1200" height="686" alt="Заботник в красном шарфе ведёт малыша через дорогу, а тень малыша уже взрослая">
+      <span class="tag mean" style="left:27%;top:7%">Заботник</span>
     </div>
   </figure>
   <p class="lead-p center">Визионер зовёт и направляет, Руководитель создаёт среду сотрудничества, а Заботник — причина, по которой севаки не уходят. Этот тест — про него</p>
