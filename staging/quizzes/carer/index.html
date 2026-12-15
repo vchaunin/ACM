@@ -764,16 +764,20 @@ function finish(){
   P.push('','**'+(n+1)+'. '+K.n+'**'+sc,K.d+'.','','_Что прочитать:_ **'+K.src+'** — '+K.ch,'','_Практика на месяц:_ '+tryOf(K))});
  P.push('','🔗 Пройти тест: '+QUIZ_URL);
  $('copy').dataset.t=P.join('\n').replace(/(^|\s)_([^_\n]+)_(?=\s|:|$)/gm,'$1$2');$('copy').dataset.h=P.join('\n').split('\n').map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|:|$)/g,'$1<i>$2</i>').replace(/(https:\/\/\S+)/g,'<a href="$1">$1</a>')).join('<br>');
- // Поделиться в Telegram: ссылка на страницу результата (своя картинка в превью) и короткий рассказ о результате
- {const k=lead?Object.keys(MX).find(x=>MX[x].t===$('lvl').textContent):null,rid=lead?(k||'start'):'n-'+nk;
-  const lt=(k?MX[k].x:$('lvlText').textContent).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),tz=lt.split(/(?<=[.!?])\s+/)[0];
-  const T=['Мой результат в тесте АЦМ «Насколько вы Заботник?» — «'+$('lvl').textContent+'».','','Что тест сказал обо мне: «'+tz+'»'];
-  if(lead){T.push('');MAIN.forEach(x=>T.push('• '+AX[x].n+' — '+LV[lvlIdx(S[x])]))}
-  if(lead)T.push('','🌿 '+$('natTitle').textContent);
-  T.push('','Тест показывает, какой вы Заботник: где ваша сила, чего не хватает, и даёт книги и практику под ваш уровень. 26 вопросов, 9–10 минут. Интересно, что получится у вас 👇');
+ // Поделиться в Telegram: ссылка на страницу результата (своя картинка в превью) и рассказ простыми словами
+ {const SH={"role": "Заботник — это лидер, который отвечает за людей в команде: слышит их, поддерживает в трудном и помогает расти.", "sc": {"care": "поддерживать людей в трудном", "grow": "помогать людям расти", "cult": "растить в команде культуру заботы, чтобы она жила и без меня"}, "t": {"cgu": "я и поддерживаю людей, и помогаю им расти, а забота в команде держится и без меня.", "cg": "я глубоко веду каждого человека, но забота пока держится на мне лично.", "cu": "рядом со мной людям тепло и безопасно, но им пока не хватает роста.", "gu": "люди рядом со мной растут, но в трудные времена им не хватает личной поддержки.", "c": "ко мне идут с трудным, но я больше утешаю, чем помогаю расти.", "g": "я помогаю людям расти и говорю трудную правду, но тепла пока не хватает.", "u": "команда рядом со мной дружная, но до глубоких разговоров один на один дело доходит редко.", "start": "я только начинаю заботиться о людях в команде."}, "nat": {"high": "По природе это моя роль: она меня наполняет.", "mid": "По природе это моя вторая роль: она мне по силам, но наполняет не больше других.", "low": "По природе это не моя роль, моя сила скорее в роли Визионера или Руководителя."}};
+  const k=lead?Object.keys(MX).find(x=>MX[x].t===$('lvl').textContent):null,rid=lead?(k||'start'):'n-'+nk;
+  const T=[lead?'Мой результат в тесте АЦМ «Насколько вы Заботник?»: «'+$('lvl').textContent+'».':'Мой результат в тесте АЦМ «Насколько вы Заботник?».','',SH.role];
+  const join=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a[a.length-1]:a[0];
+  if(lead){const lv={care:S.care,grow:S.grow,cult:S.cult},good=Object.keys(lv).filter(x=>lv[x]>=1.5).map(x=>SH.sc[x]),weak=Object.keys(lv).filter(x=>lv[x]<1.5).map(x=>SH.sc[x]);
+   T.push('','Мой тип — «'+$('lvl').textContent+'»: '+SH.t[k||'start']);
+   if(good.length)T.push('','💪 Получается: '+join(good)+'.');
+   if(weak.length)T.push((good.length?'':'\n')+'🌱 Над чем работаю: '+join(weak)+'.');
+   T.push('','🌿 '+SH.nat[nk])}
+  else T.push('','Опыта в этой роли у меня пока нет, поэтому тест посмотрел только на склонности. '+SH.nat[nk]);
+  T.push('','В тесте 26 вопросов, 9–10 минут. В конце — ваш тип, сильные стороны и зоны роста, книги и практика под ваш уровень. Интересно, что получится у вас 👇');
   const SHARE_URL=new URL('r/'+rid+'/',location.href.split(/[?#]/)[0]).href;
-  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))}
- $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))} $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
  show('result');
  vparams({'Итог':$('lvl').textContent,'Режим':MODE_L[mode]||mode,'Тень':sh.length?'да':'нет','Ресурс низкий':lowRes?'да':'нет'});

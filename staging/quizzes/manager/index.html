@@ -580,16 +580,20 @@ function finish(){
   P.push('','_Попробуйте:_ '+tryFor(g.k));H.push('<p><i>Попробуйте:</i> '+esc(tryFor(g.k))+'</p>')});
  P.push('','🔗 Пройти тест: '+QUIZ_URL);H.push('<p>🔗 Пройти тест: <a href="'+QUIZ_URL+'">'+QUIZ_URL+'</a></p>');
  $('copy').dataset.t=P.join('\n').replace(/(^|\s)_([^_\n]+)_(?=\s|:|$)/gm,'$1$2');$('copy').dataset.h=P.map(l=>esc(l).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\s)_([^_]+)_(?=\s|:|$)/g,'$1<i>$2</i>')).join('<br>');
- // Поделиться в Telegram: ссылка на страницу результата (своя картинка в превью) и короткий рассказ о результате
- {const k=lead?Object.keys(MX).find(x=>MX[x].t===$('lvl').textContent):null,rid=lead?(k||'start'):'n-'+nk;
-  const lt=(k?MX[k].x:$('lvlText').textContent).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim(),tz=lt.split(/(?<=[.!?])\s+/)[0];
-  const T=['Мой результат в тесте АЦМ «Насколько вы Руководитель?» — «'+$('lvl').textContent+'».','','Что тест сказал обо мне: «'+tz+'»'];
-  if(lead&&!$('scaleCard').hidden){T.push('');$('scales').querySelectorAll('.qual').forEach(q=>T.push('• '+q.querySelector('.name span').textContent+' — '+q.querySelector('.val b').textContent))}
-  if(lead)T.push('','🌿 '+$('natTitle').textContent);
-  T.push('','Тест показывает, какой вы Руководитель: где ваша сила, чего не хватает, и даёт книги и практику под ваш уровень. 18 вопросов, 6–8 минут. Интересно, что получится у вас 👇');
+ // Поделиться в Telegram: ссылка на страницу результата (своя картинка в превью) и рассказ простыми словами
+ {const SH={"role": "Руководитель — это лидер, который превращает замысел в понятный план и ритм работы, чтобы команда двигалась сама.", "sc": {"Опоры": "наводить порядок (приоритеты, доска задач, регулярные встречи)", "Самоорганизация": "отпускать контроль, чтобы команда решала сама"}, "t": {"arch": "работа идёт так, что меня почти не замечают, а команда сама держит курс.", "wall": "при мне в проекте порядок и ясность, но всё держится на мне.", "warm": "в команде доверие и свобода, но не хватает порядка: задачи зависают, главное размыто.", "start": "я только начинаю организовывать работу команды."}, "nat": {"high": "По природе это моя роль: она меня наполняет.", "mid": "По природе это моя вторая роль: она мне по силам, но наполняет не больше других.", "low": "По природе это не моя роль, моя сила скорее в роли Визионера или Заботника."}};
+  const k=lead?Object.keys(MX).find(x=>MX[x].t===$('lvl').textContent):null,rid=lead?(k||'start'):'n-'+nk;
+  const T=[lead?'Мой результат в тесте АЦМ «Насколько вы Руководитель?»: «'+$('lvl').textContent+'».':'Мой результат в тесте АЦМ «Насколько вы Руководитель?».','',SH.role];
+  const join=a=>a.length>1?a.slice(0,-1).join(', ')+' и '+a[a.length-1]:a[0];
+  if(lead){const lv=(()=>{const o={};$('scales').querySelectorAll('.qual').forEach(q=>o[q.querySelector('.name span').textContent]=parseFloat(q.querySelector('.val').textContent.split('·')[1].replace(',','.')));return o})(),good=Object.keys(lv).filter(x=>lv[x]>=1.5).map(x=>SH.sc[x]),weak=Object.keys(lv).filter(x=>lv[x]<1.5).map(x=>SH.sc[x]);
+   T.push('','Мой тип — «'+$('lvl').textContent+'»: '+SH.t[k||'start']);
+   if(good.length)T.push('','💪 Получается: '+join(good)+'.');
+   if(weak.length)T.push((good.length?'':'\n')+'🌱 Над чем работаю: '+join(weak)+'.');
+   T.push('','🌿 '+SH.nat[nk])}
+  else T.push('','Опыта в этой роли у меня пока нет, поэтому тест посмотрел только на склонности. '+SH.nat[nk]);
+  T.push('','В тесте 18 вопросов, 6–8 минут. В конце — ваш тип, сильные стороны и зоны роста, книги и практика под ваш уровень. Интересно, что получится у вас 👇');
   const SHARE_URL=new URL('r/'+rid+'/',location.href.split(/[?#]/)[0]).href;
-  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))}
- $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
+  $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))} $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
 
  {const ans={};
