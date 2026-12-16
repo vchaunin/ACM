@@ -278,8 +278,8 @@ def sec_quizzes(base, b, site):
                 clip = pg.evaluate('navigator.clipboard.readText().catch(()=>"")')
                 html_ = pg.evaluate("document.getElementById('copy').dataset.h||''")
                 if title not in clip: rep.warn(S, f'{name}: в скопированном результате нет заголовка', QID[qn] + '-02')
-                if '\n\n' not in clip or '<b>' not in html_ or re.search(r'(^|\s)_[^_\n]+_', clip):
-                    rep.fail(S, f'{name}: скопированный результат без пустых строк, без жирного или с «_»', 'QUIZ-SHR-02')
+                if '\n\n' not in clip or not re.search(r'\*\*[^*\n]+\*\*', clip) or re.search(r'(^|\s)_[^_\n]+_', clip):
+                    rep.fail(S, f'{name}: скопированный результат без пустых строк, без **жирного** или с «_»', 'QUIZ-SHR-02')
             pg.click('#again'); pg.wait_for_timeout(400)
             if pg.locator('#again').is_visible(): rep.fail(S, f'{name}: «Пройти заново» не сбросил тест', QID[qn] + '-03')
             for e in errs: rep.fail(S, f'{name}: ошибка {e[:140]}', QID[qn] + '-02')

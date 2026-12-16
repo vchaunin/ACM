@@ -640,7 +640,7 @@ $('skills').addEventListener('click',async e=>{const b=e.target.closest('[data-c
 $('copy').addEventListener('click',async()=>{goal('copy_result');
  const t=$('copy').dataset.t,h=$('copy').dataset.h;
  try{
-  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'}),'text/html':new Blob(['<meta charset="utf-8">'+h],{type:'text/html'})})])}
+  if(window.ClipboardItem&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([t],{type:'text/plain'})})])} /* только текст: Telegram выбрасывает жирный из HTML, а **так** превращает в жирный при отправке */
   else await navigator.clipboard.writeText(t);$('toast').textContent='Результат скопирован целиком — сохраните его в заметки или отправьте себе'}
  catch(err){$('toast').textContent='Не получилось скопировать автоматически — выделите текст результата на странице вручную'}
 });
