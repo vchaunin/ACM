@@ -5,6 +5,7 @@
   index.html  — og-теги (заголовок, описание, картинка) и переход на сам тест;
   preview.jpg — картинка 1200×630 с названием результата.
 Telegram показывает превью по og-тегам ссылки, поэтому у каждого результата своя ссылка.
+Переход на тест — только скриптом: meta refresh и canonical Telegram выполняет и берёт превью самого теста.
 
 Запуск из корня репозитория:  python3 tools/share/build.py
 Тексты и картинки берутся из самих страниц тестов (tools/share/extract.js), так что после
@@ -76,9 +77,7 @@ PAGE = '''<!DOCTYPE html>
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="../../">
-<meta http-equiv="refresh" content="0; url=../../">
-<script>location.replace('../../'+location.search)</script>
+<script>location.replace('../../')</script>
 </head><body style="font-family:sans-serif;padding:24px"><p><a href="../../">Пройти тест «{title}»</a></p></body></html>
 '''
 

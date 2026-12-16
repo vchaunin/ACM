@@ -592,7 +592,7 @@ function finish(){
    T.push('','🌿 '+SH.nat[nk])}
   else T.push('','Опыта в этой роли у меня пока нет, поэтому тест посмотрел только на склонности. '+SH.nat[nk]);
   T.push('','В тесте 18 вопросов, 6–8 минут. В конце — ваш тип, сильные стороны и зоны роста, книги и практика под ваш уровень. Интересно, что получится у вас 👇');
-  const SHARE_URL=new URL('r/'+rid+'/',location.href.split(/[?#]/)[0]).href;
+  const SHARE_URL=new URL('r/'+rid+'/?v=2',location.href.split(/[?#]/)[0]).href;
   $('shareTg').href='https://t.me/share/url?url='+encodeURIComponent(SHARE_URL)+'&text='+encodeURIComponent(T.join('\n'))} $('invite').hidden=!invite;if(invite)$('tg').href=CHANNEL;
  $('toast').textContent='';
 

@@ -263,7 +263,7 @@ def sec_quizzes(base, b, site):
             m = re.search(r'url=([^&]+)', share or '')
             surl = urllib.parse.unquote(m.group(1)) if m else ''
             stext = urllib.parse.unquote(re.search(r'text=([^&]*)', share).group(1)) if 'text=' in (share or '') else ''
-            rm = re.search(r'quizzes/' + qn + r'/r/([\w-]+)/$', surl)
+            rm = re.search(r'quizzes/' + qn + r'/r/([\w-]+)/(\?v=\d+)?$', surl)
             if not rm: rep.fail(S, f'{name}: «Поделиться» ведёт не на страницу результата ({surl[:80]})', 'QUIZ-SHR-01')
             else:
                 rpage = Path(site) / 'quizzes' / qn / 'r' / rm.group(1)
