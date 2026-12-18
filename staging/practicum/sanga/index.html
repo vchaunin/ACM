@@ -437,7 +437,7 @@ async function api(action,data){
 // ===== Утилиты =====
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const base=location.href.split('#')[0];
+const base=location.origin+location.pathname;
 const teamUrl=c=>base+'#t='+c, leaderUrl=k=>base+'#r='+k;
 const fmtDate=ms=>new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const invite=(team,dl)=>'Дорогие преданные, пройдите, пожалуйста, короткий анонимный тест «Санга в команде» для нашей команды «'+team+'». 14 вопросов, около 5 минут. Ответы анонимные, я увижу только общую картину. Открыт до '+fmtDate(dl)+': ';
