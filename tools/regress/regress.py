@@ -348,11 +348,15 @@ def sec_sanga(base, b, site):
     chk('noindex' in src, 'страница закрыта от поисковиков (noindex)', 'SAN-01')
     refs = [str(f.relative_to(site)) for f in site.rglob('*.html') if f != page_file and 'practicum/sanga' in f.read_text(encoding='utf-8', errors='ignore')]
     chk(not refs, 'на тест нет ссылок с других страниц' + (f' (есть в {refs})' if refs else ''), 'SAN-02')
-    if re.search(r"const API_URL='[^']+'", src):
-        rep.warn(S, 'подключена настоящая таблица (API_URL): сценарии в браузере пропущены, чтобы не писать тестовые данные')
-        return
+    real = re.search(r"const API_URL='([^']+)'", src)
     errs = []
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce')
+    if real:
+        # Подключён настоящий сервер: сценарии гоняем в демо-режиме (подменяем API_URL на пустой), чтобы не писать тестовые данные
+        chk(real.group(1).startswith('https://script.google.com/macros/s/') and real.group(1).endswith('/exec'), 'API_URL — адрес веб-приложения Apps Script (/exec)')
+        demo_src = src.replace(real.group(0), "const API_URL=''")
+        ctx.route(lambda u: u.split('#')[0].split('?')[0].rstrip('/').endswith(C.SANGA.rstrip('/')),
+                  lambda r: r.fulfill(status=200, body=demo_src, content_type='text/html; charset=utf-8'))
     pg = ctx.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.clock.install()
     DB = "JSON.parse(localStorage.getItem('sanga_demo_db'))"
